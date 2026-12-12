@@ -1,75 +1,81 @@
 # Deploying Craft Gateway on Coolify
 
-Coolify deploys from the repository, so the Docker image is built on the
-Coolify host from this source.
+The deployment needs no configuration. The compose file builds the image from
+this repository, the container generates its own session secret, and the
+database is SQLite in a named volume.
 
 ## 1. Create the resource
 
 1. **New Resource → Public Repository → GitHub**
 2. Select `A-L-L-A-H/craft-gateway`, branch `main`.
 3. **Docker Compose** as the build pack.
-4. Compose file: `docker-compose.coolify.yml`.
+4. Compose file: `docker-compose.yml` (the default, nothing to change).
 
-The compose file builds the image from the repository root, so no extra
-Dockerfile path is needed.
+The image is built on the Coolify host from the repository, so no registry
+account and no image pull are involved.
 
 ## 2. Environment variables
 
-Paste these into the **Environment Variables** tab. The three marked required
-have no default and the stack refuses to start without them.
+None are required. The compose file passes every variable through with an
+empty default, and the container entrypoint fills in what the application
+needs:
 
-| Variable | Required | Example |
-| --- | --- | --- |
-| `SESSION_SECRET` | yes | `openssl rand -hex 32` |
-| `POSTGRES_PASSWORD` | yes | any strong password |
-| `REDIS_PASSWORD` | yes | any strong password |
-| `PORT` | no | `3000` |
-| `POSTGRES_DB` | no | `craft_gateway` |
-| `POSTGRES_USER` | no | `craft` |
-| `FRONTEND_BASE_URL` | no | `https://gateway.example.com` |
-| `TZ` | no | `Asia/Jakarta` |
-| `DEFAULT_LANGUAGE` | no | `en`, `zh-CN`, `zh-TW` |
-| `NODE_NAME` | no | `craft-gateway-node-1` |
-| `SESSION_COOKIE_SECURE` | no | `true` when served over HTTPS |
-| `SESSION_COOKIE_TRUSTED_URL` | when `SESSION_COOKIE_SECURE=true` | `https://gateway.example.com` |
-| `TRUSTED_PROXIES` | no | `10.0.0.0/8` |
-| `SMTP_SERVER`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` | no | leave empty to disable email |
+- `SESSION_SECRET` is generated once and stored in the data volume as
+  `/data/.session_secret`, so sessions survive a restart or a redeploy. Set
+  it yourself only when you want to control the value, for example to share
+  one secret across several instances.
+- `SESSION_COOKIE_SECURE` defaults to `auto`.
 
-`SESSION_SECRET` is not optional in practice: the app exits with a fatal
-error when it is left at the default value `random_string`.
+The optional variables are worth setting when you know them:
 
-## 3. Domain and HTTPS
+| Variable | Effect |
+| --- | --- |
+| `PORT` | Published port, default `3000` |
+| `FRONTEND_BASE_URL` | Public URL, used in emails and notifications |
+| `TZ` | Timezone for logs, emails and notifications, default `UTC` |
+| `DEFAULT_LANGUAGE` | `en`, `zh-CN` or `zh-TW`, default `en` |
+| `NODE_NAME` | Name of this instance in audit logs |
+| `SESSION_COOKIE_SECURE` | `auto` (default), `true` or `false` |
+| `SQL_DSN` | PostgreSQL or MySQL DSN; leave empty to use SQLite |
+| `REDIS_CONN_STRING` | Redis URL; leave empty to run without Redis |
 
-Point the domain at the published port. When the deployment is behind
-Coolify's proxy, set `SESSION_COOKIE_SECURE=true` and
-`SESSION_COOKIE_TRUSTED_URL` to the exact public HTTPS origin, otherwise
-session refresh requests are rejected.
+## 3. HTTPS and the reverse proxy
+
+Coolify terminates TLS in front of the container, so the browser speaks HTTPS
+while the application sees a plain HTTP connection. The `auto` cookie mode
+handles that: a request counts as secure when it arrives from a trusted proxy
+that reports `X-Forwarded-Proto: https`, and the refresh cookie then carries
+the `Secure` attribute and the Origin guard checks the browser origin.
+
+A client that sends `X-Forwarded-Proto: https` itself is not believed,
+because the request did not come from a trusted proxy address. The default
+trusted proxy list covers loopback, RFC 1918 and IPv6 ULA ranges, which
+includes the Coolify proxy on a private network.
+
+Set `SESSION_COOKIE_SECURE=true` and `SESSION_COOKIE_TRUSTED_URL` only when
+you want to name the public origins explicitly, for example when the proxy
+sits outside the trusted ranges.
 
 ## 4. Storage
 
-All state lives in named volumes, so it survives redeploys:
+One named volume holds everything that matters:
 
 | Volume | Path in container | Holds |
 | --- | --- | --- |
-| `gateway_data` | `/data` | SQLite database, uploads, avatar cache |
-| `gateway_logs` | `/app/logs` | Application log files |
-| `postgres_data` | `/var/lib/postgresql/data` | Primary PostgreSQL database |
-| `redis_data` | `/data` | Redis cache and quota counters |
+| `craft-gateway-data` | `/data` | SQLite database, session secret, uploads, logs |
 
-Back up `gateway_data` and `postgres_data` together; the two hold the state
-that cannot be rebuilt from the image.
+Back up that volume. It is the only state that cannot be rebuilt from the
+image.
 
 ## 5. First run
 
 Open the domain and create the root administrator account. The instance
-starts unauthenticated until an admin account exists.
+starts without an administrator until one exists.
 
 ## Deploying without Coolify
 
-The same compose file works locally:
-
 ```bash
-cp .env.coolify.example .env
-# fill in SESSION_SECRET, POSTGRES_PASSWORD, REDIS_PASSWORD
-docker compose -f docker-compose.coolify.yml up -d
+docker compose up -d
 ```
+
+The same file works locally; it picks port 3000 and needs no `.env`.

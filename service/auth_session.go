@@ -322,6 +322,18 @@ func ListLoginSessions(userID int, currentSID string) ([]LoginSessionView, error
 	return views, nil
 }
 
+// sessionCookieSecureFor reports whether the refresh cookie must carry the
+// Secure attribute for this request. With SESSION_COOKIE_SECURE=auto the
+// answer depends on how the request reached the browser: a reverse proxy that
+// terminates TLS reports https, a plain HTTP request does not. The fixed
+// modes keep their deployment-wide answer.
+func sessionCookieSecureFor(request *http.Request) bool {
+	if common.SessionCookieAutoMode {
+		return common.IsSecureRequest(request)
+	}
+	return common.SessionCookieSecure
+}
+
 func WriteRefreshCookie(c *gin.Context, rawToken string) {
 	expiresAt := time.Now().Add(LoginSessionTTL)
 	if sid, _, ok := splitRefreshToken(rawToken); ok {
@@ -337,7 +349,7 @@ func WriteRefreshCookie(c *gin.Context, rawToken string) {
 		MaxAge:   maxAge,
 		Expires:  expiresAt,
 		HttpOnly: true,
-		Secure:   common.SessionCookieSecure,
+		Secure:   sessionCookieSecureFor(c.Request),
 		SameSite: http.SameSiteStrictMode,
 	})
 	writeSessionHintCookie(c, maxAge, expiresAt)
@@ -351,7 +363,7 @@ func ClearRefreshCookie(c *gin.Context) {
 		MaxAge:   -1,
 		Expires:  time.Unix(1, 0),
 		HttpOnly: true,
-		Secure:   common.SessionCookieSecure,
+		Secure:   sessionCookieSecureFor(c.Request),
 		SameSite: http.SameSiteStrictMode,
 	})
 	clearSessionHintCookie(c)
@@ -382,7 +394,7 @@ func writeSessionHintCookie(c *gin.Context, maxAge int, expiresAt time.Time) {
 		MaxAge:   maxAge,
 		Expires:  expiresAt,
 		HttpOnly: false,
-		Secure:   common.SessionCookieSecure,
+		Secure:   sessionCookieSecureFor(c.Request),
 		SameSite: http.SameSiteStrictMode,
 	})
 }
@@ -395,7 +407,7 @@ func clearSessionHintCookie(c *gin.Context) {
 		MaxAge:   -1,
 		Expires:  time.Unix(1, 0),
 		HttpOnly: false,
-		Secure:   common.SessionCookieSecure,
+		Secure:   sessionCookieSecureFor(c.Request),
 		SameSite: http.SameSiteStrictMode,
 	})
 }

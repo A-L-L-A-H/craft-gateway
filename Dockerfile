@@ -39,6 +39,9 @@ RUN apt-get update \
 
 COPY --from=builder2 /build/craft-gateway /
 COPY LICENSE NOTICE THIRD-PARTY-LICENSES.md /licenses/
+COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
 EXPOSE 3000
 WORKDIR /data
-ENTRYPOINT ["/craft-gateway"]
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
+CMD []

@@ -3,6 +3,7 @@ package common
 import (
 	"errors"
 	"fmt"
+	"net/netip"
 	"strings"
 
 	"github.com/gin-gonic/gin"
@@ -51,4 +52,29 @@ func ConfigureTrustedProxies(engine *gin.Engine, trustedProxies []string) error 
 		return fmt.Errorf("invalid TRUSTED_PROXIES: %w", err)
 	}
 	return nil
+}
+
+// ResolveTrustedProxyPrefixes parses the same proxy list into prefixes, so the
+// session cookie guard can tell whether a request really came from the proxy
+// that is allowed to speak for the client. A plain address becomes a
+// single-host prefix.
+func ResolveTrustedProxyPrefixes(trustedProxies []string) ([]netip.Prefix, error) {
+	prefixes := make([]netip.Prefix, 0, len(trustedProxies))
+	for _, entry := range trustedProxies {
+		entry = strings.TrimSpace(entry)
+		if entry == "" {
+			continue
+		}
+		if prefix, err := netip.ParsePrefix(entry); err == nil {
+			prefixes = append(prefixes, prefix.Masked())
+			continue
+		}
+		address, err := netip.ParseAddr(entry)
+		if err != nil {
+			return nil, fmt.Errorf("invalid TRUSTED_PROXIES entry %q: %w", entry, err)
+		}
+		address = address.Unmap()
+		prefixes = append(prefixes, netip.PrefixFrom(address, address.BitLen()).Masked())
+	}
+	return prefixes, nil
 }

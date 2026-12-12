@@ -98,11 +98,13 @@ refresh/logout 的 Origin 防护与 Refresh Cookie 的 Secure 模式绑定：
 - 未配置 `SESSION_COOKIE_SECURE` 或显式设为 `false` 时，Refresh Cookie 可用于本地 HTTP，refresh/logout 的 OriginGuard 关闭，并且不得配置 `SESSION_COOKIE_TRUSTED_URL`。这使 `http://localhost` 上不同端口的 Rsbuild/Vite 开发代理可以正常转发请求。该模式仅用于可信的本地开发环境，不应暴露到公网。
 - `SESSION_COOKIE_SECURE=true` 时，Refresh Cookie 仅通过 HTTPS 发送，同时启用严格 OriginGuard。`POST /api/user/auth/refresh` 和 `POST /api/user/auth/logout` 会校验浏览器的 `Origin`；缺少 `Origin` 时只接受合法的单一 `Referer` 作为回退。允许来源包括请求自身的精确 Origin，以及 `SESSION_COOKIE_TRUSTED_URL` 中配置的精确 Origin。
 
-Secure 模式的 Origin 校验不信任客户端直接发送的 `X-Forwarded-Proto`。TLS 在反向代理终止时，应将面板的公开 HTTPS Origin 明确写入 `SESSION_COOKIE_TRUSTED_URL`。
+- `SESSION_COOKIE_SECURE=auto` 时，传输协议按请求判定：连接本身是 TLS，或请求来自受信任代理并由其声明 `X-Forwarded-Proto: https` 时，该请求视为安全。Refresh Cookie 随之带上 `Secure` 属性，OriginGuard 始终启用。此模式适合 TLS 在反向代理终止的部署（例如 Coolify），无需配置公开 Origin。
+
+Secure 模式的 Origin 校验不信任客户端直接发送的 `X-Forwarded-Proto`：只有来自受信任代理地址（默认信任回环、RFC 1918 与 IPv6 ULA 网段）的请求，其转发协议才会被采信。TLS 在反向代理终止时，可使用 `auto` 模式，或将面板的公开 HTTPS Origin 明确写入 `SESSION_COOKIE_TRUSTED_URL`。
 
 `SESSION_COOKIE_TRUSTED_URL` 现在具有明确的新语义：它是 refresh/logout Cookie 端点的可信 Origin 列表，不是 CORS 白名单。配置规则如下：
 
-- 仅在 `SESSION_COOKIE_SECURE=true` 时配置；多个值用英文逗号分隔。
+- 仅在 `SESSION_COOKIE_SECURE=true` 或 `auto` 时配置；多个值用英文逗号分隔。在 `auto` 模式下它是可选的额外来源。
 - 每项必须是精确的 HTTPS Origin，例如 `https://panel.example.com` 或 `https://panel.example.com:8443`。
 - 不接受通配符、路径、查询参数、用户信息或域名后缀匹配。
 - 不会修改 relay、旧 billing dashboard、`/api/usage/token` 或 `/api/log/token` 的 CORS 行为。浏览器使用 `sk-` key 直连 relay 的场景保持不变。

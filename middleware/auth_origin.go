@@ -17,7 +17,7 @@ import (
 // relay routes.
 func SessionCookieOriginGuard() gin.HandlerFunc {
 	return func(c *gin.Context) {
-		if !common.SessionCookieSecure {
+		if !common.SessionCookieSecure && !common.SessionCookieAutoMode {
 			c.Next()
 			return
 		}
@@ -59,8 +59,14 @@ func requestBrowserOrigin(request *http.Request) (string, bool) {
 }
 
 func isAllowedSessionOrigin(request *http.Request, origin string) bool {
+	// In auto mode the scheme follows the request, so a proxy that reports
+	// https makes the request's own origin the https one and the browser
+	// origin matches it. In the fixed modes the scheme is decided by the
+	// deployment, not by the request.
 	requestScheme := "http"
-	if request.TLS != nil {
+	if common.SessionCookieAutoMode {
+		requestScheme = common.RequestScheme(request)
+	} else if request.TLS != nil {
 		requestScheme = "https"
 	}
 	requestOrigin, err := common.NormalizeOrigin(requestScheme + "://" + request.Host)

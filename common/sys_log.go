@@ -70,7 +70,7 @@ func LogStartupSuccess(startTime time.Time, host, port string) {
 	LogWriterMu.RLock()
 	defer LogWriterMu.RUnlock()
 
-	if SessionCookieSecure == false {
+	if SessionCookieSecure == false && !SessionCookieAutoMode {
 		// Warn when the local HTTP compatibility mode disables cookie transport
 		// security and refresh/logout Origin validation.
 		fmt.Fprintf(gin.DefaultWriter, "\n")
