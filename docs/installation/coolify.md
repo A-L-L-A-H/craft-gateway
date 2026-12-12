@@ -30,7 +30,6 @@ The optional variables are worth setting when you know them:
 
 | Variable | Effect |
 | --- | --- |
-| `PORT` | Published port, default `3000` |
 | `FRONTEND_BASE_URL` | Public URL, used in emails and notifications |
 | `TZ` | Timezone for logs, emails and notifications, default `UTC` |
 | `DEFAULT_LANGUAGE` | `en`, `zh-CN` or `zh-TW`, default `en` |
@@ -56,7 +55,14 @@ Set `SESSION_COOKIE_SECURE=true` and `SESSION_COOKIE_TRUSTED_URL` only when
 you want to name the public origins explicitly, for example when the proxy
 sits outside the trusted ranges.
 
-## 4. Storage
+## 4. Network
+
+The container publishes no host port. It only exposes port 3000 on the
+internal Docker network, so the reverse proxy reaches it while the instance
+stays unreachable directly from the host or the internet. Only the configured
+domain is a way in.
+
+## 5. Storage
 
 One named volume holds everything that matters:
 
@@ -67,7 +73,7 @@ One named volume holds everything that matters:
 Back up that volume. It is the only state that cannot be rebuilt from the
 image.
 
-## 5. First run
+## 6. First run
 
 Open the domain and create the root administrator account. The instance
 starts without an administrator until one exists.
@@ -78,4 +84,16 @@ starts without an administrator until one exists.
 docker compose up -d
 ```
 
-The same file works locally; it picks port 3000 and needs no `.env`.
+The same file works locally and needs no `.env`. Because it publishes no
+host port, reach it through the Docker network, for example:
+
+```bash
+docker compose exec craft-gateway wget -q -O - http://localhost:3000/api/status
+```
+
+To try it from your machine, add a temporary host binding, or run the dev
+stack instead, which publishes port 3000 for the Vite proxy:
+
+```bash
+docker compose -f docker-compose.dev.yml up -d
+```

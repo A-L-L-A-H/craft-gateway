@@ -14,8 +14,11 @@ services:
       dockerfile: Dockerfile
     restart: always
     command: --log-dir /data/logs
-    ports:
-      - "${PORT:-3000}:3000"
+    # Only reachable from the reverse proxy on the internal network. The
+    # container does not publish a host port, so the instance cannot be
+    # reached directly, only through the configured domain.
+    expose:
+      - "3000"
     volumes:
       - craft-gateway-data:/data
     environment:
