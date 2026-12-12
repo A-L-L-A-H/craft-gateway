@@ -5,7 +5,13 @@ COPY web/package.json web/bun.lock ./
 RUN bun install --frozen-lockfile
 COPY ./web ./
 COPY ./VERSION /build/VERSION
-RUN DISABLE_ESLINT_PLUGIN='true' VITE_REACT_APP_VERSION=$(cat /build/VERSION) bun run build
+# VERSION is empty in a plain checkout (CI fills it with the release tag).
+# .git is excluded from the build context, so the fallback is a build arg.
+ARG APP_VERSION=""
+RUN VERSION_VALUE="$(cat /build/VERSION | tr -d '[:space:]')"; \
+    if [ -z "$VERSION_VALUE" ]; then VERSION_VALUE="${APP_VERSION:-dev}"; fi; \
+    echo "$VERSION_VALUE" > /build/VERSION; \
+    DISABLE_ESLINT_PLUGIN='true' VITE_REACT_APP_VERSION="$VERSION_VALUE" bun run build
 
 FROM golang:1.26.10-alpine@sha256:9ce231b28998b32e116927c61aa5c406183061d4f3f2d61b292c88e7f6bdf7ca AS builder2
 ENV GO111MODULE=on CGO_ENABLED=0 GOWORK=off
@@ -28,7 +34,7 @@ RUN go mod download
 
 COPY . .
 COPY --from=builder /build/web/dist ./web/dist
-RUN go build -pgo="$(go list -m -f '{{.Dir}}' github.com/MoeForge/moejs)/default.pgo" -ldflags "-s -w -X 'github.com/A-L-L-A-H/craft-gateway/common.Version=$(cat VERSION)'" -o craft-gateway
+RUN go build -pgo="$(go list -m -f '{{.Dir}}' github.com/MoeForge/moejs)/default.pgo" -ldflags "-s -w -X 'github.com/A-L-L-A-H/craft-gateway/common.Version=$(cat /build/VERSION)'" -o craft-gateway
 
 FROM debian:bookworm-slim@sha256:f06537653ac770703bc45b4b113475bd402f451e85223f0f2837acbf89ab020a
 

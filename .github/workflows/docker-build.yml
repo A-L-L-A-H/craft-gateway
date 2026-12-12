@@ -79,6 +79,10 @@ jobs:
         with:
           context: .
           platforms: ${{ matrix.platform }}
+          # The VERSION file is written from the tag above; the arg is the
+          # fallback for a checkout that has no tag.
+          build-args: |
+            APP_VERSION=${{ env.TAG }}
           push: true
           tags: |
             allah/craft-gateway:${{ env.TAG }}-${{ matrix.arch }}
