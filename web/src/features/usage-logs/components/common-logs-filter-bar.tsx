@@ -43,6 +43,7 @@ import {
 import { getGroups } from '@/features/users/api'
 import { useMediaQuery } from '@/hooks'
 import { getUserGroups } from '@/lib/api'
+import { queryKeys } from '@/lib/query-keys'
 import { requireServerSuccess } from '@/lib/server-error-message'
 
 import { LOG_TYPE_ALL_VALUE, LOG_TYPE_FILTERS } from '../constants'
@@ -129,12 +130,12 @@ export function CommonLogsFilterBar<TData>(
   const { sensitiveVisible, setSensitiveVisible } = useUsageLogsContext()
   const fetchingLogs = useIsFetching({ queryKey: ['logs'] })
   const { data: adminGroups } = useQuery({
-    queryKey: ['groups'],
+    queryKey: queryKeys.group.all(),
     queryFn: async () => requireServerSuccess(await getGroups()),
     enabled: isAdmin,
   })
   const { data: userGroups } = useQuery({
-    queryKey: ['user-groups'],
+    queryKey: queryKeys.group.userGroups(),
     queryFn: async () => requireServerSuccess(await getUserGroups()),
     enabled: !isAdmin,
   })

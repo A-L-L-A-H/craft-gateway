@@ -39,6 +39,7 @@ import { Progress } from '@/components/ui/progress'
 import { Spinner } from '@/components/ui/spinner'
 import { toIntlLocale } from '@/i18n/languages'
 import { formatNumber } from '@/lib/format'
+import { queryKeys } from '@/lib/query-keys'
 
 import { listTaskPlugins } from '../api'
 import {
@@ -93,7 +94,7 @@ export function MarketplaceUpdatesDialog(
           meta: { errorToast: false },
         }),
         client.fetchQuery({
-          queryKey: ['task-plugins'],
+          queryKey: queryKeys.taskPlugin.all(),
           queryFn: listTaskPlugins,
           staleTime: 0,
           retry: false,

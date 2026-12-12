@@ -37,6 +37,7 @@ import { Switch } from '@/components/ui/switch'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { NodeSyncIndicator } from '@/features/system-info/components/node-sync-indicator'
 import { handleServerError } from '@/lib/handle-server-error'
+import { queryKeys } from '@/lib/query-keys'
 
 import {
   getTaskPluginEnabledOption,
@@ -68,7 +69,7 @@ export function TaskPlugins() {
     queryFn: getTaskPluginEnabledOption,
   })
   const pluginsQuery = useQuery({
-    queryKey: ['task-plugins'],
+    queryKey: queryKeys.taskPlugin.all(),
     queryFn: listTaskPlugins,
   })
   const enabledMutation = useMutation({

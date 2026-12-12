@@ -37,6 +37,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { handleServerError } from '@/lib/handle-server-error'
+import { queryKeys } from '@/lib/query-keys'
 
 import { listMarketplaceSources, updateMarketplaceSources } from '../api'
 import { marketplaceSourceKind } from '../lib/marketplace'
@@ -64,7 +65,7 @@ export function MarketplaceSourcesDialog(props: MarketplaceSourcesDialogProps) {
     return `row-${nextRowId.current}`
   }
   const sourcesQuery = useQuery({
-    queryKey: ['task-plugin-marketplace-sources'],
+    queryKey: queryKeys.taskPlugin.marketplaceSources(),
     queryFn: listMarketplaceSources,
     enabled: props.open,
   })

@@ -33,6 +33,7 @@ import {
   ADMIN_PERMISSION_RESOURCES,
   hasPermission,
 } from '@/lib/admin-permissions'
+import { queryKeys } from '@/lib/query-keys'
 import {
   getServerErrorMessage,
   requireServerSuccess,
@@ -76,7 +77,7 @@ export function PluginLoginCallback(props: { pluginKey: string }) {
     ADMIN_PERMISSION_ACTIONS.BIND
   )
   const optionsQuery = useQuery({
-    queryKey: ['task-plugin-options'],
+    queryKey: queryKeys.taskPlugin.options(),
     queryFn: async () => requireServerSuccess(await getTaskPluginOptions()),
     enabled: canBind,
     staleTime: 60 * 1000,

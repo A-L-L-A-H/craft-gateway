@@ -123,6 +123,7 @@ import {
 } from '@/lib/channel-connection-info'
 import { handleServerError } from '@/lib/handle-server-error'
 import { resolveLocalizedText } from '@/lib/localized-text'
+import { queryKeys } from '@/lib/query-keys'
 import { ROLE } from '@/lib/roles'
 import {
   requireServerSuccess,
@@ -602,7 +603,7 @@ export function ChannelMutateDrawer({
 
   // Fetch available groups
   const { data: groupsData, isLoading: isLoadingGroups } = useQuery({
-    queryKey: ['groups'],
+    queryKey: queryKeys.group.all(),
     queryFn: async () => requireServerSuccess(await getGroups()),
     enabled: open && !showProviderPicker,
   })
@@ -824,7 +825,7 @@ export function ChannelMutateDrawer({
     [currentType]
   )
   const taskPluginOptionsQuery = useQuery({
-    queryKey: ['task-plugin-options'],
+    queryKey: queryKeys.taskPlugin.options(),
     queryFn: async () => requireServerSuccess(await getTaskPluginOptions()),
     enabled: open && canBindTaskPlugin,
     meta: { errorToast: false },

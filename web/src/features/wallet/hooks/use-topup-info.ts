@@ -17,9 +17,11 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 See NOTICE for the origin of this project.
 */
-import { useState, useEffect, useCallback } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { useMemo } from 'react'
 
 import { handleServerError } from '@/lib/handle-server-error'
+import { queryKeys } from '@/lib/query-keys'
 
 import { getTopupInfo } from '../api'
 import {
@@ -167,19 +169,18 @@ function parseDiscountMap(data: unknown): Record<number, number> {
 }
 
 export function useTopupInfo() {
-  const [topupInfo, setTopupInfo] = useState<TopupInfo | null>(null)
-  const [presetAmounts, setPresetAmounts] = useState<PresetAmount[]>([])
-  const [loading, setLoading] = useState(true)
-
-  const fetchTopupInfo = useCallback(async () => {
-    try {
-      setLoading(true)
-
+  const {
+    data: topupInfo = null,
+    isLoading: loading,
+    refetch,
+  } = useQuery({
+    queryKey: queryKeys.wallet.topupInfo(),
+    queryFn: async () => {
       const response = await getTopupInfo()
 
       if (!response.success || !response.data) {
         handleServerError(response)
-        return
+        throw response
       }
 
       const processedData: TopupInfo = {
@@ -196,42 +197,25 @@ export function useTopupInfo() {
         ),
       }
 
-      setTopupInfo(processedData)
+      return processedData
+    },
+  })
 
-      if (processedData.amount_options.length > 0) {
-        const customPresets = mergePresetAmounts(
-          processedData.amount_options,
-          processedData.discount || {}
-        )
-        setPresetAmounts(customPresets)
-      } else {
-        const minTopup = getMinTopupAmount(processedData)
-        const defaultPresets = generatePresetAmounts(minTopup)
-        setPresetAmounts(defaultPresets)
-      }
-    } catch (err) {
-      handleServerError(err)
-    } finally {
-      setLoading(false)
+  const presetAmounts = useMemo<PresetAmount[]>(() => {
+    if (!topupInfo) return []
+    if (topupInfo.amount_options.length > 0) {
+      return mergePresetAmounts(
+        topupInfo.amount_options,
+        topupInfo.discount || {}
+      )
     }
-  }, [])
-
-  useEffect(() => {
-    let cancelled = false
-
-    queueMicrotask(() => {
-      if (!cancelled) void fetchTopupInfo()
-    })
-
-    return () => {
-      cancelled = true
-    }
-  }, [fetchTopupInfo])
+    return generatePresetAmounts(getMinTopupAmount(topupInfo))
+  }, [topupInfo])
 
   return {
     topupInfo,
     presetAmounts,
     loading,
-    refetch: fetchTopupInfo,
+    refetch,
   }
 }

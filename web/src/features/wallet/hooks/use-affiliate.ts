@@ -17,13 +17,15 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 See NOTICE for the origin of this project.
 */
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import i18next from 'i18next'
-import { useState, useEffect, useCallback } from 'react'
+import { useCallback, useMemo } from 'react'
 import { toast } from 'sonner'
 
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard'
 import { getSelf } from '@/lib/api'
 import { handleServerError } from '@/lib/handle-server-error'
+import { queryKeys } from '@/lib/query-keys'
 import {
   getServerMessage,
   requireServerSuccess,
@@ -37,29 +39,25 @@ import { generateAffiliateLink } from '../lib'
 // ============================================================================
 
 export function useAffiliate() {
-  const [affiliateCode, setAffiliateCode] = useState<string>('')
-  const [affiliateLink, setAffiliateLink] = useState<string>('')
-  const [loading, setLoading] = useState(true)
-  const [transferring, setTransferring] = useState(false)
+  const queryClient = useQueryClient()
   const { copyToClipboard } = useCopyToClipboard()
 
-  // Fetch affiliate code
-  const fetchAffiliateCode = useCallback(async () => {
-    try {
-      setLoading(true)
+  const {
+    data: affiliateCode = '',
+    isLoading: loading,
+    refetch,
+  } = useQuery({
+    queryKey: queryKeys.wallet.affiliate(),
+    queryFn: async () => {
       const response = requireServerSuccess(await getAffiliateCode())
+      return response.success && response.data ? response.data : ''
+    },
+  })
 
-      if (response.success && response.data) {
-        setAffiliateCode(response.data)
-        const link = generateAffiliateLink(response.data)
-        setAffiliateLink(link)
-      }
-    } catch (error) {
-      handleServerError(error)
-    } finally {
-      setLoading(false)
-    }
-  }, [])
+  const affiliateLink = useMemo(
+    () => (affiliateCode ? generateAffiliateLink(affiliateCode) : ''),
+    [affiliateCode]
+  )
 
   // Copy affiliate link
   const copyAffiliateLink = useCallback(() => {
@@ -67,40 +65,45 @@ export function useAffiliate() {
   }, [affiliateLink, copyToClipboard])
 
   // Transfer affiliate quota to balance
-  const transferQuota = useCallback(async (quota: number): Promise<boolean> => {
-    try {
-      setTransferring(true)
-      const response = await transferAffiliateQuota({ quota })
-
+  const transferMutation = useMutation({
+    mutationFn: (quota: number) => transferAffiliateQuota({ quota }),
+    onSuccess: async (response) => {
       if (response.success) {
         toast.success(
           getServerMessage(response) || i18next.t('Transfer successful')
         )
         await getSelf()
-        return true
+        await queryClient.invalidateQueries({
+          queryKey: queryKeys.wallet.all(),
+        })
+        return
       }
-
       handleServerError(response, i18next.t('Transfer failed'))
-      return false
-    } catch (_error) {
-      handleServerError(_error, i18next.t('Transfer failed'))
-      return false
-    } finally {
-      setTransferring(false)
-    }
-  }, [])
+    },
+    onError: (error) => {
+      handleServerError(error, i18next.t('Transfer failed'))
+    },
+  })
 
-  useEffect(() => {
-    fetchAffiliateCode()
-  }, [fetchAffiliateCode])
+  const transferQuota = useCallback(
+    async (quota: number): Promise<boolean> => {
+      try {
+        await transferMutation.mutateAsync(quota)
+        return true
+      } catch {
+        return false
+      }
+    },
+    [transferMutation]
+  )
 
   return {
     affiliateCode,
     affiliateLink,
     loading,
-    transferring,
+    transferring: transferMutation.isPending,
     copyAffiliateLink,
     transferQuota,
-    refetch: fetchAffiliateCode,
+    refetch,
   }
 }

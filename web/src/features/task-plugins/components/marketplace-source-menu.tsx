@@ -31,6 +31,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { queryKeys } from '@/lib/query-keys'
 import {
   usePluginSiteStore,
   type PluginSiteChoice,
@@ -120,7 +121,7 @@ export function MarketplaceSourceMenu(props: MarketplaceSourceMenuProps) {
             if (choice.site) {
               setSite(choice.site)
               void queryClient.invalidateQueries({
-                queryKey: ['task-plugin-marketplace'],
+                queryKey: queryKeys.taskPlugin.marketplace(),
               })
             }
             if (choice.source.index_url !== props.selected.index_url) {

@@ -24,6 +24,7 @@ import {
   ADMIN_PERMISSION_RESOURCES,
   hasPermission,
 } from '@/lib/admin-permissions'
+import { queryKeys } from '@/lib/query-keys'
 import { requireServerSuccess } from '@/lib/server-error-message'
 import { useAuthStore } from '@/stores/auth-store'
 
@@ -49,7 +50,7 @@ function useCanBindTaskPlugins() {
 export function useTaskPluginOption(pluginKey?: string) {
   const canBind = useCanBindTaskPlugins()
   const query = useQuery({
-    queryKey: ['task-plugin-options'],
+    queryKey: queryKeys.taskPlugin.options(),
     queryFn: async () => requireServerSuccess(await getTaskPluginOptions()),
     enabled: Boolean(pluginKey) && canBind,
     staleTime: 60 * 1000,

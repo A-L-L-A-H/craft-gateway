@@ -40,6 +40,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { useSystemConfig } from '@/hooks/use-system-config'
 import { handleServerError } from '@/lib/handle-server-error'
 import { accountPasswordSchema } from '@/lib/password-policy'
+import { queryKeys } from '@/lib/query-keys'
 import { requireServerSuccess } from '@/lib/server-error-message'
 import { cn } from '@/lib/utils'
 
@@ -99,7 +100,7 @@ export function SetupWizard() {
     isError,
     refetch,
   } = useQuery({
-    queryKey: ['setup-status'],
+    queryKey: queryKeys.setup.status(),
     queryFn: async () => requireServerSuccess(await getSetupStatus()),
     retry: false,
   })

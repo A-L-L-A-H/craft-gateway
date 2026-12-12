@@ -53,7 +53,8 @@ export function SystemBrand(props: SystemBrandProps) {
 
   const variant = props.variant ?? 'sidebar'
   // The brand name follows the domain, so it wins over the configured name.
-  const name = displayName || status?.system_name || props.defaultName || 'Craft Gateway'
+  const name =
+    displayName || status?.system_name || props.defaultName || 'Craft Gateway'
   const version =
     status?.version || props.defaultVersion || t('Unknown version')
 

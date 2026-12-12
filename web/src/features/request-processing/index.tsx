@@ -56,6 +56,7 @@ import {
   REQUEST_PLUGIN_OPTIONS_QUERY_KEY,
 } from '@/features/task-plugins/lib/request-plugins'
 import type { RequestPluginInstance } from '@/features/task-plugins/types'
+import { queryKeys } from '@/lib/query-keys'
 import {
   getServerErrorMessage,
   requireServerSuccess,
@@ -84,7 +85,7 @@ export function RequestProcessing() {
     queryFn: listRequestPluginOptions,
   })
   const groupsQuery = useQuery({
-    queryKey: ['groups'],
+    queryKey: queryKeys.group.all(),
     queryFn: async () => requireServerSuccess(await getGroups()),
   })
   const modelsQuery = useQuery({

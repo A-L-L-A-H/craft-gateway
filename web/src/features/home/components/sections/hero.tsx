@@ -61,9 +61,7 @@ export function Hero(props: HeroProps) {
       <Button
         variant='outline'
         className='group border-border/50 hover:border-border hover:bg-muted/50 inline-flex h-11 items-center gap-1.5 rounded-lg px-5 text-sm font-medium'
-        render={
-          <a href={docsUrl} target='_blank' rel='noopener noreferrer' />
-        }
+        render={<a href={docsUrl} target='_blank' rel='noopener noreferrer' />}
       >
         <BookOpen className='text-muted-foreground/80 group-hover:text-foreground size-4 transition-colors duration-200' />
         <span>{t('Docs')}</span>
@@ -88,12 +86,12 @@ export function Hero(props: HeroProps) {
         <div className='flex flex-col items-start text-left lg:col-span-6'>
           {/* Live status pill — states something true about the instance, not a slogan */}
           <div
-            className='landing-animate-fade-up mb-5 inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-muted/20 px-3 py-1.5 text-[11px] font-medium text-muted-foreground opacity-0'
+            className='landing-animate-fade-up border-border/60 bg-muted/20 text-muted-foreground mb-5 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-medium opacity-0'
             style={{ animationDelay: '0ms' }}
           >
             <span className='relative flex size-1.5'>
-              <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75' />
-              <span className='relative inline-flex size-1.5 rounded-full bg-success' />
+              <span className='bg-success absolute inline-flex h-full w-full animate-ping rounded-full opacity-75' />
+              <span className='bg-success relative inline-flex size-1.5 rounded-full' />
             </span>
             <span>{t('One endpoint · every provider')}</span>
           </div>

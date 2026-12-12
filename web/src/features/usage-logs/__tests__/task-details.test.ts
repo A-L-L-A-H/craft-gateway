@@ -18,6 +18,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 See NOTICE for the origin of this project.
 */
 import assert from 'node:assert/strict'
+
 import { describe, test } from 'vitest'
 
 import { resolveTaskDetailAccess } from '../lib/task-details'

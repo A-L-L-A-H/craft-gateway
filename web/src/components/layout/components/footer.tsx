@@ -146,7 +146,7 @@ function ProjectAttribution(props: { currentYear: number; inline?: boolean }) {
         href='https://github.com/QuantumNous/new-api'
         target='_blank'
         rel='noopener noreferrer'
-        className='underline underline-offset-2 hover:text-foreground'
+        className='hover:text-foreground underline underline-offset-2'
       >
         new-api
       </a>
@@ -173,7 +173,8 @@ export function Footer(props: FooterProps) {
   } = useSystemConfig()
 
   const displayLogo = systemLogo || props.logo || '/logo.png'
-  const displayName = displayName_ || systemName || props.name || 'Craft Gateway'
+  const displayName =
+    displayName_ || systemName || props.name || 'Craft Gateway'
   const isDemoSiteMode = Boolean(demoSiteEnabled)
   const currentYear = new Date().getFullYear()
 
@@ -205,8 +206,7 @@ export function Footer(props: FooterProps) {
           },
           {
             text: t('footer.columns.docs.links.installation'),
-            href:
-              'https://github.com/A-L-L-A-H/craft-gateway/blob/main/docs/installation/coolify.md',
+            href: 'https://github.com/A-L-L-A-H/craft-gateway/blob/main/docs/installation/coolify.md',
           },
           {
             text: t('footer.columns.docs.links.apiDocs'),

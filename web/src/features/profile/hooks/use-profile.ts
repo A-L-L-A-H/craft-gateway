@@ -17,11 +17,13 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 See NOTICE for the origin of this project.
 */
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import i18next from 'i18next'
-import { useState, useEffect, useCallback } from 'react'
+import { useCallback } from 'react'
 import { toast } from 'sonner'
 
 import { handleServerError } from '@/lib/handle-server-error'
+import { queryKeys } from '@/lib/query-keys'
 
 import { getUserProfile, updateUserProfile, updateUserSettings } from '../api'
 import type {
@@ -35,98 +37,98 @@ import type {
 // ============================================================================
 
 export function useProfile() {
-  const [profile, setProfile] = useState<UserProfile | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [updating, setUpdating] = useState(false)
+  const queryClient = useQueryClient()
 
-  // Fetch user profile (with optional silent mode)
-  const fetchProfile = useCallback(async (silent = false) => {
-    try {
-      if (!silent) {
-        setLoading(true)
-      }
+  const {
+    data: profile = null,
+    isLoading: loading,
+    refetch,
+  } = useQuery({
+    queryKey: queryKeys.profile.detail(),
+    queryFn: async () => {
       const response = await getUserProfile()
-
       if (response.success && response.data) {
-        setProfile(response.data)
-      } else if (!silent) {
-        handleServerError(response, i18next.t('Failed to load profile'))
+        return response.data as UserProfile
       }
-    } catch (error) {
-      if (!silent) {
-        handleServerError(error, i18next.t('Failed to load profile'))
-      }
-    } finally {
-      if (!silent) {
-        setLoading(false)
-      }
-    }
-  }, [])
+      handleServerError(response, i18next.t('Failed to load profile'))
+      return null
+    },
+  })
 
-  // Refresh profile silently (without loading state)
+  // Refresh the profile. A background refresh keeps the current data on
+  // screen, so the page does not flash a loading state.
   const refreshProfile = useCallback(async () => {
-    await fetchProfile(true)
-  }, [fetchProfile])
+    await refetch()
+  }, [refetch])
+
+  const fetchProfile = useCallback(async () => {
+    await refetch()
+  }, [refetch])
 
   // Update user profile
+  const updateMutation = useMutation({
+    mutationFn: (data: UpdateUserRequest) => updateUserProfile(data),
+    onSuccess: async (response) => {
+      if (response.success) {
+        toast.success(i18next.t('Profile updated successfully'))
+        await queryClient.invalidateQueries({
+          queryKey: queryKeys.profile.all(),
+        })
+        return
+      }
+      handleServerError(response, i18next.t('Failed to update profile'))
+    },
+    onError: (error) => {
+      handleServerError(error, i18next.t('Failed to update profile'))
+    },
+  })
+
   const updateProfile = useCallback(
     async (data: UpdateUserRequest): Promise<boolean> => {
       try {
-        setUpdating(true)
-        const response = await updateUserProfile(data)
-
-        if (response.success) {
-          toast.success(i18next.t('Profile updated successfully'))
-          await refreshProfile() // Refresh profile silently
-          return true
-        }
-
-        handleServerError(response, i18next.t('Failed to update profile'))
+        await updateMutation.mutateAsync(data)
+        return true
+      } catch {
         return false
-      } catch (error) {
-        handleServerError(error, i18next.t('Failed to update profile'))
-        return false
-      } finally {
-        setUpdating(false)
       }
     },
-    [refreshProfile]
+    [updateMutation]
   )
 
   // Update user settings
+  const settingsMutation = useMutation({
+    mutationFn: (data: UpdateUserSettingsRequest) => updateUserSettings(data),
+    onSuccess: async (response) => {
+      if (response.success) {
+        toast.success(i18next.t('Settings updated successfully'))
+        await queryClient.invalidateQueries({
+          queryKey: queryKeys.profile.all(),
+        })
+        return
+      }
+      handleServerError(response, i18next.t('Failed to update settings'))
+    },
+    onError: (error) => {
+      handleServerError(error, i18next.t('Failed to update settings'))
+    },
+  })
+
   const updateSettings = useCallback(
     async (data: UpdateUserSettingsRequest): Promise<boolean> => {
       try {
-        setUpdating(true)
-        const response = await updateUserSettings(data)
-
-        if (response.success) {
-          toast.success(i18next.t('Settings updated successfully'))
-          await refreshProfile() // Refresh profile silently
-          return true
-        }
-
-        handleServerError(response, i18next.t('Failed to update settings'))
+        await settingsMutation.mutateAsync(data)
+        return true
+      } catch {
         return false
-      } catch (error) {
-        handleServerError(error, i18next.t('Failed to update settings'))
-        return false
-      } finally {
-        setUpdating(false)
       }
     },
-    [refreshProfile]
+    [settingsMutation]
   )
-
-  // Initial fetch
-  useEffect(() => {
-    fetchProfile()
-  }, [fetchProfile])
 
   return {
     profile,
     loading,
-    updating,
+    updating: updateMutation.isPending || settingsMutation.isPending,
     fetchProfile,
     refreshProfile,
     updateProfile,

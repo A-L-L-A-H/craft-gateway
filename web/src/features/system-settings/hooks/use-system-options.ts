@@ -19,13 +19,14 @@ See NOTICE for the origin of this project.
 */
 import { useQuery } from '@tanstack/react-query'
 
+import { queryKeys } from '@/lib/query-keys'
 import { requireServerSuccess } from '@/lib/server-error-message'
 
 import { getSystemOptions } from '../api'
 
 export function useSystemOptions(enabled = true) {
   return useQuery({
-    queryKey: ['system-options'],
+    queryKey: queryKeys.systemOption.all(),
     queryFn: async () => requireServerSuccess(await getSystemOptions()),
     staleTime: 5 * 60 * 1000,
     enabled,

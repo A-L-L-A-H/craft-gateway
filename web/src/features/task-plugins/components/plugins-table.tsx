@@ -38,6 +38,7 @@ import { getChannelTypeLabel } from '@/features/channels/lib'
 import { MODEL_PRICING_ISSUES_QUERY_KEY } from '@/features/system-settings/models/pricing-issues'
 import { handleServerError } from '@/lib/handle-server-error'
 import { resolveLocalizedText } from '@/lib/localized-text'
+import { queryKeys } from '@/lib/query-keys'
 
 import {
   deleteTaskPluginVersion,
@@ -97,7 +98,7 @@ export function PluginsTable(props: PluginsTableProps) {
     enabled: boolean
   } | null>(null)
   const pluginsQuery = useQuery({
-    queryKey: ['task-plugins'],
+    queryKey: queryKeys.taskPlugin.all(),
     queryFn: listTaskPlugins,
   })
   // Installed code is checked against the community takedown list only when
@@ -106,7 +107,7 @@ export function PluginsTable(props: PluginsTableProps) {
     (plugin) => plugin.source !== 'factory' && plugin.source_hash
   )
   const sourcesQuery = useQuery({
-    queryKey: ['task-plugin-marketplace-sources'],
+    queryKey: queryKeys.taskPlugin.marketplaceSources(),
     queryFn: listMarketplaceSources,
     enabled: hasUploaded,
   })

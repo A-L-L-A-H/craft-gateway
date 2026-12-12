@@ -35,6 +35,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { toIntlLocale } from '@/i18n/languages'
 import { formatNumber } from '@/lib/format'
+import { queryKeys } from '@/lib/query-keys'
 
 import { listMarketplaceSources, listTaskPlugins } from '../api'
 import {
@@ -99,11 +100,11 @@ export function MarketplacePanel(props: MarketplacePanelProps) {
     useState<MarketplaceUpdateSelection | null>(null)
 
   const sourcesQuery = useQuery({
-    queryKey: ['task-plugin-marketplace-sources'],
+    queryKey: queryKeys.taskPlugin.marketplaceSources(),
     queryFn: listMarketplaceSources,
   })
   const installedQuery = useQuery({
-    queryKey: ['task-plugins'],
+    queryKey: queryKeys.taskPlugin.all(),
     queryFn: listTaskPlugins,
   })
   const sources = sourcesQuery.data ?? []

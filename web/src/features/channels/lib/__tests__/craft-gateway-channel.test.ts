@@ -73,7 +73,9 @@ describe('Craft Gateway channel', () => {
     expect(getKeyPromptForType(CHANNEL_TYPE_CRAFT_GATEWAY)).toBe(
       'Enter API key for this channel'
     )
-    expect(getChannelTypeConfig(CHANNEL_TYPE_CRAFT_GATEWAY).icon).toBe('CraftGateway')
+    expect(getChannelTypeConfig(CHANNEL_TYPE_CRAFT_GATEWAY).icon).toBe(
+      'CraftGateway'
+    )
   })
 
   test('requires a non-blank Base URL', () => {
@@ -91,7 +93,9 @@ describe('Craft Gateway channel', () => {
     }
 
     expect(
-      channelFormSchema.safeParse(craftGatewayForm('https://craft-gateway.example')).success
+      channelFormSchema.safeParse(
+        craftGatewayForm('https://craft-gateway.example')
+      ).success
     ).toBe(true)
   })
 
@@ -179,10 +183,9 @@ describe('Craft Gateway channel task plugin extensions', () => {
   ]
 
   test('only plugins declaring a Craft Gateway upstream can be bound to a Craft Gateway channel', () => {
-    expect(plugins.filter(supportsCraftGatewayUpstream).map((p) => p.key)).toEqual([
-      'doubao',
-      'kling',
-    ])
+    expect(
+      plugins.filter(supportsCraftGatewayUpstream).map((p) => p.key)
+    ).toEqual(['doubao', 'kling'])
     expect(supportsCraftGatewayUpstream({ upstreams: null })).toBe(false)
     expect(supportsCraftGatewayUpstream({})).toBe(false)
   })
@@ -204,9 +207,9 @@ describe('Craft Gateway channel task plugin extensions', () => {
     expect(
       getChannelPluginExtensions(CHANNEL_TYPE_CRAFT_GATEWAY, plugins, ['kling'])
     ).toEqual([plugins[1]])
-    expect(getChannelPluginExtensions(CHANNEL_TYPE_CRAFT_GATEWAY, plugins)).toEqual(
-      []
-    )
+    expect(
+      getChannelPluginExtensions(CHANNEL_TYPE_CRAFT_GATEWAY, plugins)
+    ).toEqual([])
     expect(getChannelPluginExtensions(45, plugins, ['kling'])).toEqual([
       plugins[0],
     ])

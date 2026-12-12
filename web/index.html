@@ -21,7 +21,8 @@
       ;(function () {
         var theme = 'system'
         try {
-          theme = localStorage.getItem('craft-gateway:theme:v1:mode') || 'system'
+          theme =
+            localStorage.getItem('craft-gateway:theme:v1:mode') || 'system'
         } catch (e) {}
         if (theme !== 'dark' && theme !== 'light') {
           theme = window.matchMedia('(prefers-color-scheme: dark)').matches

@@ -547,7 +547,9 @@ export function EmailSettingsSection({
                     <FormControl>
                       <Input
                         autoComplete='off'
-                        placeholder={t('Craft Gateway &lt;noreply@example.com&gt;')}
+                        placeholder={t(
+                          'Craft Gateway &lt;noreply@example.com&gt;'
+                        )}
                         {...field}
                         onChange={(event) => field.onChange(event.target.value)}
                       />

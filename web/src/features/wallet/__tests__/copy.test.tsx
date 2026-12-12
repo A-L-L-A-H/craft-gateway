@@ -17,6 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 See NOTICE for the origin of this project.
 */
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { act, render, screen } from '@testing-library/react'
 import { createInstance } from 'i18next'
 import { I18nextProvider, initReactI18next } from 'react-i18next'
@@ -30,6 +31,26 @@ import { api } from '@/lib/api'
 import { RechargeFormCard } from '../components/recharge-form-card'
 
 const i18n = createInstance()
+
+// The billing history dialog reads its rows through react-query, so the test
+// needs a client of its own.
+function createTestQueryClient(): QueryClient {
+  return new QueryClient({
+    defaultOptions: {
+      queries: { retry: false, gcTime: 0 },
+      mutations: { retry: false },
+    },
+  })
+}
+
+function renderWithProviders(ui: React.ReactElement) {
+  const client = createTestQueryClient()
+  return render(
+    <QueryClientProvider client={client}>
+      <I18nextProvider i18n={i18n}>{ui}</I18nextProvider>
+    </QueryClientProvider>
+  )
+}
 
 beforeEach(async () => {
   await i18n.use(initReactI18next).init({
@@ -59,11 +80,7 @@ it('translates billing history statuses and updates them when the language chang
       },
     },
   })
-  render(
-    <I18nextProvider i18n={i18n}>
-      <BillingHistoryDialog open onOpenChange={vi.fn()} />
-    </I18nextProvider>
-  )
+  renderWithProviders(<BillingHistoryDialog open onOpenChange={vi.fn()} />)
   await screen.findByText('order-0')
   for (const label of ['成功', '待确认', '已过期']) {
     expect(screen.getByText(label)).toBeVisible()

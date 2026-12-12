@@ -17,13 +17,15 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 See NOTICE for the origin of this project.
 */
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import i18next from 'i18next'
-import { useState, useEffect, useCallback, useRef } from 'react'
+import { useCallback, useState } from 'react'
 import { toast } from 'sonner'
 
 import { useIsAdmin } from '@/hooks/use-admin'
 import { useDebounce } from '@/hooks/use-debounce'
 import { handleServerError } from '@/lib/handle-server-error'
+import { queryKeys } from '@/lib/query-keys'
 
 import {
   getUserBillingHistory,
@@ -48,79 +50,78 @@ export function useBillingHistory(options: UseBillingHistoryOptions = {}) {
   const { initialPage = 1, initialPageSize = 10 } = options
   const isAdmin = useIsAdmin()
 
-  const [records, setRecords] = useState<TopupRecord[]>([])
-  const [total, setTotal] = useState(0)
+  const queryClient = useQueryClient()
   const [page, setPage] = useState(initialPage)
   const [pageSize, setPageSize] = useState(initialPageSize)
   const [keyword, setKeyword] = useState('')
   const debouncedKeyword = useDebounce(keyword)
-  const requestIdRef = useRef(0)
-  const [loading, setLoading] = useState(false)
-  const [completing, setCompleting] = useState(false)
 
-  /**
-   * Fetch billing history
-   */
-  const fetchBillingHistory = useCallback(async () => {
-    const requestId = ++requestIdRef.current
-    setLoading(true)
-    try {
+  const {
+    data,
+    isFetching: loading,
+    refetch,
+  } = useQuery({
+    queryKey: [
+      ...queryKeys.wallet.billingHistory(),
+      page,
+      pageSize,
+      debouncedKeyword,
+    ],
+    queryFn: async () => {
       const response = isAdmin
         ? await getAllBillingHistory(page, pageSize, debouncedKeyword)
         : await getUserBillingHistory(page, pageSize, debouncedKeyword)
 
-      if (requestId !== requestIdRef.current) return
-
       if (isApiSuccess(response) && response.data) {
-        setRecords(response.data.items || [])
-        setTotal(response.data.total || 0)
-      } else {
-        handleServerError(response, i18next.t('Failed to load billing history'))
-        setRecords([])
-        setTotal(0)
+        return {
+          records: (response.data.items || []) as TopupRecord[],
+          total: response.data.total || 0,
+        }
       }
-    } catch (error) {
-      if (requestId !== requestIdRef.current) return
-      handleServerError(error, i18next.t('Failed to load billing history'))
-      setRecords([])
-      setTotal(0)
-    } finally {
-      if (requestId === requestIdRef.current) {
-        setLoading(false)
-      }
-    }
-  }, [debouncedKeyword, isAdmin, page, pageSize])
+      handleServerError(response, i18next.t('Failed to load billing history'))
+      return { records: [] as TopupRecord[], total: 0 }
+    },
+    // The list follows the page, so it refetches when the page changes.
+    placeholderData: (previous) => previous,
+  })
+
+  const records = data?.records ?? []
+  const total = data?.total ?? 0
 
   /**
    * Complete a pending order (admin only)
    */
+  const completeMutation = useMutation({
+    mutationFn: (tradeNo: string) => completeOrder({ trade_no: tradeNo }),
+    onSuccess: async (response) => {
+      if (isApiSuccess(response)) {
+        toast.success(i18next.t('Order completed successfully'))
+        await queryClient.invalidateQueries({
+          queryKey: queryKeys.wallet.billingHistory(),
+        })
+        return
+      }
+      handleServerError(response, i18next.t('Failed to complete order'))
+    },
+    onError: (error) => {
+      handleServerError(error, i18next.t('Failed to complete order'))
+    },
+  })
+
   const handleCompleteOrder = useCallback(
     async (tradeNo: string) => {
       if (!isAdmin) {
         toast.error(i18next.t('Admin access required'))
         return false
       }
-
-      setCompleting(true)
       try {
-        const response = await completeOrder({ trade_no: tradeNo })
-        if (isApiSuccess(response)) {
-          toast.success(i18next.t('Order completed successfully'))
-          // Refresh the list
-          await fetchBillingHistory()
-          return true
-        } else {
-          handleServerError(response, i18next.t('Failed to complete order'))
-          return false
-        }
-      } catch (error) {
-        handleServerError(error, i18next.t('Failed to complete order'))
+        await completeMutation.mutateAsync(tradeNo)
+        return true
+      } catch {
         return false
-      } finally {
-        setCompleting(false)
       }
     },
-    [isAdmin, fetchBillingHistory]
+    [isAdmin, completeMutation]
   )
 
   /**
@@ -142,17 +143,9 @@ export function useBillingHistory(options: UseBillingHistoryOptions = {}) {
    * Search by keyword
    */
   const handleSearch = useCallback((newKeyword: string) => {
-    requestIdRef.current += 1
     setKeyword(newKeyword)
     setPage(1) // Reset to first page when searching
   }, [])
-
-  // Fetch data after the search draft has settled.
-  useEffect(() => {
-    if (keyword !== debouncedKeyword) return
-
-    fetchBillingHistory()
-  }, [debouncedKeyword, fetchBillingHistory, keyword])
 
   return {
     records,
@@ -161,12 +154,12 @@ export function useBillingHistory(options: UseBillingHistoryOptions = {}) {
     pageSize,
     keyword,
     loading,
-    completing,
+    completing: completeMutation.isPending,
     isAdmin,
     handlePageChange,
     handlePageSizeChange,
     handleSearch,
     handleCompleteOrder,
-    refresh: fetchBillingHistory,
+    refresh: refetch,
   }
 }
