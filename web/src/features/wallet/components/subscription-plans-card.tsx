@@ -375,7 +375,7 @@ export function SubscriptionPlansCard({
                 disabled={refreshing}
               >
                 <RefreshCw
-                  className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`}
+                  className={cn('h-3.5 w-3.5', refreshing && 'animate-spin')}
                 />
               </Button>
             </div>

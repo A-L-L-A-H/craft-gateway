@@ -21,6 +21,7 @@ import { Activity, RotateCw } from 'lucide-react'
 import { memo, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { PanelWrapper } from '@/components/panel-wrapper'
 import { Button } from '@/components/ui/button'
 import { IconBadge } from '@/components/ui/icon-badge'
 import { ScrollArea } from '@/components/ui/scroll-area'
@@ -30,8 +31,6 @@ import type {
   UptimeMonitor,
 } from '@/features/dashboard/types'
 import { cn } from '@/lib/utils'
-
-import { PanelWrapper } from '../ui/panel-wrapper'
 
 const STATUS_COLOR_MAP: Record<number, string> = {
   1: 'bg-emerald-500',

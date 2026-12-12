@@ -108,24 +108,25 @@ export function Features(_props: FeaturesProps) {
       span: 'md:col-span-1',
       icon: <DollarSign className='size-4 text-amber-400' />,
       visual: (
-        <div className='mt-4 space-y-2'>
-          {[t('Load Balancing'), t('Rate Limiting'), t('Cost Tracking')].map(
-            (step, i) => (
-              <div key={step} className='flex items-center gap-2'>
-                <div
-                  className={`flex size-6 items-center justify-center rounded-full text-[10px] font-bold ${
-                    i === 1
-                      ? 'border border-blue-500/30 bg-blue-500/20 text-blue-500'
-                      : 'border-border/40 bg-muted text-muted-foreground border'
-                  }`}
-                >
-                  {i + 1}
-                </div>
-                <div className='bg-border/40 h-px flex-1' />
-                <span className='text-muted-foreground text-xs'>{step}</span>
-              </div>
-            )
-          )}
+        // A ledger: the same line the dashboard shows, so the claim on this
+        // page is the thing the product actually does.
+        <div className='border-border/40 divide-border/40 divide-y border'>
+          {[
+            { label: t('Balance'), value: '$42.18', state: 'ok' },
+            { label: t('Prepaid quota'), value: '$100.00', state: 'ok' },
+            { label: t('Rate limit'), value: '60 rpm', state: 'ok' },
+            { label: t('Refund'), value: '+$3.40', state: 'refund' },
+          ].map((row) => (
+            <div
+              key={row.label}
+              className='flex items-center justify-between gap-4 px-3 py-2.5'
+            >
+              <span className='text-muted-foreground text-xs'>{row.label}</span>
+              <span className='font-mono text-xs tabular-nums'>
+                {row.value}
+              </span>
+            </div>
+          ))}
         </div>
       ),
     },

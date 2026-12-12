@@ -40,8 +40,8 @@ export function GatewayCard({ logo, systemName }: GatewayCardProps) {
       {/* Top gradient border effect */}
       <Separator className='absolute top-0 left-[10%] h-[2px] w-[80%] bg-gradient-to-r from-transparent via-amber-500/80 to-transparent' />
 
-      {/* Ambient glow behind card */}
-      <div className='absolute -top-32 left-1/2 h-64 w-[120%] -translate-x-1/2 rounded-full bg-radial from-amber-500/30 to-amber-500/0 blur-3xl transition-all duration-500 group-hover:opacity-100 dark:opacity-80' />
+      {/* A hairline along the top edge instead of a blurred circle: the card
+          sits on a flat surface, so the glow had nothing to sit on. */}
 
       <div className='relative'>
         {/* Gateway Header */}
@@ -51,9 +51,7 @@ export function GatewayCard({ logo, systemName }: GatewayCardProps) {
             alt={systemName}
             className='h-12 w-12 rounded-lg object-cover'
           />
-          <h3 className='from-foreground to-foreground/70 bg-gradient-to-r bg-clip-text text-2xl font-bold text-transparent'>
-            {systemName}
-          </h3>
+          <h3 className='text-2xl font-bold'>{systemName}</h3>
         </div>
 
         {/* Features Grid */}

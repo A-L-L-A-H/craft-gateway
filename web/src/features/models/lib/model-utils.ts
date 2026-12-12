@@ -19,8 +19,6 @@ See NOTICE for the origin of this project.
 */
 import type { TFunction } from 'i18next'
 
-import { formatTimestampToDate } from '@/lib/format'
-
 import { getNameRuleConfig, getQuotaTypeConfig } from '../constants'
 import type { NameRule, Model } from '../types'
 
@@ -31,10 +29,6 @@ import type { NameRule, Model } from '../types'
 /**
  * Format timestamp to standard date string (YYYY-MM-DD HH:mm:ss)
  */
-export function formatTimestamp(timestamp: number): string {
-  if (!timestamp || timestamp === 0) return '-'
-  return formatTimestampToDate(timestamp)
-}
 
 /**
  * Format relative time

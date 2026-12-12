@@ -18,7 +18,6 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 See NOTICE for the origin of this project.
 */
 import type { StatusBadgeProps } from '@/components/status-badge'
-import { formatTimestampToDate } from '@/lib/format'
 
 import type { TopupStatus } from '../types'
 
@@ -80,6 +79,3 @@ export function getPaymentMethodName(
 /**
  * Format timestamp to readable date string
  */
-export function formatTimestamp(timestamp: number): string {
-  return formatTimestampToDate(timestamp)
-}

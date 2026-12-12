@@ -43,6 +43,7 @@ import {
   ADMIN_PERMISSION_RESOURCES,
   hasPermission,
 } from '@/lib/admin-permissions'
+import { formatTimestamp } from '@/lib/format'
 import { handleServerError } from '@/lib/handle-server-error'
 import {
   getServerMessage,
@@ -66,7 +67,6 @@ import {
 } from '../../constants'
 import {
   channelsQueryKeys,
-  formatTimestamp,
   getMultiKeyStatusConfig,
   getMultiKeyConfirmMessage,
   isDestructiveAction,

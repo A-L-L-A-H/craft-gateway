@@ -62,7 +62,7 @@ function UsageLogsMobileSkeleton(props: { separate: boolean }) {
       className={
         props.separate
           ? 'min-w-0 space-y-3'
-          : 'border-border/50 bg-card overflow-hidden rounded-lg border'
+          : 'border-border/50 bg-card overflow-hidden rounded-xl border'
       }
     >
       {[1, 2, 3].map((i) => (
@@ -278,7 +278,7 @@ export function UsageLogsMobileList<TData>({
       className={cn(
         logCategory === 'common'
           ? 'min-w-0 space-y-3'
-          : 'border-border/50 bg-card overflow-hidden rounded-lg border'
+          : 'border-border/50 bg-card overflow-hidden rounded-xl border'
       )}
     >
       {rows.map((row) => {

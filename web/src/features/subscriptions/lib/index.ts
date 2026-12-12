@@ -17,7 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 See NOTICE for the origin of this project.
 */
-export { formatDuration, formatResetPeriod, formatTimestamp } from './format'
+export { formatDuration, formatResetPeriod } from './format'
 export {
   getPlanFormSchema,
   PLAN_FORM_DEFAULTS,

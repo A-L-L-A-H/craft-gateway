@@ -18,7 +18,6 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 See NOTICE for the origin of this project.
 */
 import { formatCurrencyFromUSD, formatQuotaWithCurrency } from '@/lib/currency'
-import { formatTimestampToDate } from '@/lib/format'
 
 import {
   CHANNEL_STATUS_CONFIG,
@@ -472,17 +471,6 @@ export function formatRelativeTime(
 /**
  * Format Unix timestamp to date string
  */
-export function formatTimestamp(timestamp: number): string {
-  if (!timestamp || timestamp === 0) {
-    return 'N/A'
-  }
-
-  try {
-    return formatTimestampToDate(timestamp)
-  } catch {
-    return 'Invalid date'
-  }
-}
 
 // ============================================================================
 // Quota Formatting

@@ -69,7 +69,7 @@ export function PanelWrapper(props: PanelWrapperProps) {
   const resolvedEmptyMessage = props.emptyMessage ?? t('No data available')
   const height = props.height ?? 'h-64'
   const frameClassName = cn(
-    'overflow-hidden rounded-2xl border bg-card shadow-xs',
+    'bg-card overflow-hidden rounded-xl border shadow-xs',
     props.className
   )
 
@@ -78,7 +78,7 @@ export function PanelWrapper(props: PanelWrapperProps) {
       <div className={frameClassName}>
         <PanelHeader title={props.title} description={props.description} />
         <div className={cn('p-4 sm:p-5', props.contentClassName)}>
-          <Skeleton className={`w-full ${height}`} />
+          <Skeleton className={cn('w-full', height)} />
         </div>
       </div>
     )

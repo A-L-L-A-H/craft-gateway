@@ -7810,6 +7810,8 @@
     "Send a model, a group or a request shape to a specific upstream, and let the gateway pick a different one when latency crosses a threshold.": "モデル、グループ、リクエスト形式を特定の上流へ送り、レイテンシがしきい値を超えたら gateway に別の先を選ばせる。",
     "Load balancing": "負荷分散",
     "Requests spread across healthy channels and step back when one stops answering.": "リクエストは健全なチャネルへ分散され、一つの応答が止まれば他へ退避する。",
-    "Self-hosted and extensible. The gateway is a plain Go binary next to a Postgres database.": "セルフホストで拡張可能。gateway は Postgres DB の隣に置かれた普通の Go バイナリにすぎない。"
+    "Self-hosted and extensible. The gateway is a plain Go binary next to a Postgres database.": "セルフホストで拡張可能。gateway は Postgres DB の隣に置かれた普通の Go バイナリにすぎない。",
+    "Prepaid quota": "プリペイド枠",
+    "Rate limit": "レート制限"
   }
 }

@@ -101,7 +101,7 @@ export function SourceDiff(props: SourceDiffProps) {
           color = 'bg-red-500/10 text-red-700 dark:text-red-300'
         }
         return (
-          <div key={line.id} className={`px-3 whitespace-pre ${color}`}>
+          <div key={line.id} className={cn('px-3 whitespace-pre', color)}>
             {prefix} {line.text || ' '}
           </div>
         )

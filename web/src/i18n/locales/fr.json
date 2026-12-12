@@ -7810,6 +7810,8 @@
     "Send a model, a group or a request shape to a specific upstream, and let the gateway pick a different one when latency crosses a threshold.": "Envoyez un modèle, un groupe ou une forme de requête vers un amont précis, et laissez la passerelle en choisir un autre quand la latence dépasse un seuil.",
     "Load balancing": "Répartition de charge",
     "Requests spread across healthy channels and step back when one stops answering.": "Les requêtes se répartissent sur des canaux sains et se replient quand l'un cesse de répondre.",
-    "Self-hosted and extensible. The gateway is a plain Go binary next to a Postgres database.": "Auto-hébergé et extensible. La passerelle est un simple binaire Go posé à côté d'une base Postgres."
+    "Self-hosted and extensible. The gateway is a plain Go binary next to a Postgres database.": "Auto-hébergé et extensible. La passerelle est un simple binaire Go posé à côté d'une base Postgres.",
+    "Prepaid quota": "Quota prépayé",
+    "Rate limit": "Limite de débit"
   }
 }

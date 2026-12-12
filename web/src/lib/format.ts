@@ -167,13 +167,26 @@ export function getEditableQuotaStep(): number {
 // ============================================================================
 
 /**
- * Format Unix timestamp (seconds) to YYYY-MM-DD HH:mm:ss
+ * Format a Unix timestamp (in seconds) to YYYY-MM-DD HH:mm:ss.
+ *
+ * The features used to each carry their own copy of this function, and they
+ * disagreed on what to show for a missing timestamp: 'Never', 'N/A', '-', and
+ * 'Invalid date' all appeared in the interface. The placeholder is a
+ * parameter now, so the call site decides what it wants to say, and a caller
+ * that wants a translated placeholder can pass one.
  */
-export function formatTimestamp(timestamp: number): string {
-  if (timestamp === -1) {
-    return 'Never'
+export function formatTimestamp(
+  timestamp: number,
+  placeholder: string = '-'
+): string {
+  if (!timestamp || timestamp === -1 || timestamp === 0) {
+    return placeholder
   }
-  return formatTimestampToDate(timestamp)
+  try {
+    return formatTimestampToDate(timestamp)
+  } catch {
+    return placeholder
+  }
 }
 
 /**

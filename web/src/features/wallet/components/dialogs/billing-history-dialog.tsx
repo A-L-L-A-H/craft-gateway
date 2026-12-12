@@ -48,13 +48,10 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard'
 import { formatCurrencyFromUSD } from '@/lib/currency'
 import { formatNumber } from '@/lib/format'
+import { formatTimestamp } from '@/lib/format'
 
 import { useBillingHistory } from '../../hooks/use-billing-history'
-import {
-  getStatusConfig,
-  getPaymentMethodName,
-  formatTimestamp,
-} from '../../lib/billing'
+import { getStatusConfig, getPaymentMethodName } from '../../lib/billing'
 
 interface BillingHistoryDialogProps {
   open: boolean
