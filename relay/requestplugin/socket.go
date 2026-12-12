@@ -9,14 +9,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/constant"
-	"github.com/QuantumNous/new-api/logger"
-	"github.com/QuantumNous/new-api/pkg/jsplugin"
-	relaycommon "github.com/QuantumNous/new-api/relay/common"
-	"github.com/QuantumNous/new-api/relaykit/dto"
-	"github.com/QuantumNous/new-api/relaykit/types"
-	"github.com/QuantumNous/new-api/setting/request_plugin_setting"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/constant"
+	"github.com/A-L-L-A-H/craft-gateway/logger"
+	"github.com/A-L-L-A-H/craft-gateway/pkg/jsplugin"
+	relaycommon "github.com/A-L-L-A-H/craft-gateway/relay/common"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/dto"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/types"
+	"github.com/A-L-L-A-H/craft-gateway/setting/request_plugin_setting"
 
 	"github.com/gin-gonic/gin"
 	"github.com/tidwall/gjson"
@@ -37,7 +37,7 @@ const (
 // does for an HTTP request. changed reports a patched body, which the caller
 // decodes again. The plan stays on c for the later stages, the reply check
 // and the report.
-func SocketIngress(c *gin.Context, format types.RelayFormat) (bool, []relaycommon.RequestPluginStep, []relaycommon.RequestPluginRecord, *types.NewAPIError) {
+func SocketIngress(c *gin.Context, format types.RelayFormat) (bool, []relaycommon.RequestPluginStep, []relaycommon.RequestPluginRecord, *types.CraftGatewayError) {
 	plan := NewPlan()
 	if plan == nil {
 		return false, nil, nil, nil
@@ -53,7 +53,7 @@ type SocketResponse struct {
 	writer  *replyWriter
 	capture *responseCapture
 	send    func([]byte)
-	stopErr *types.NewAPIError
+	stopErr *types.CraftGatewayError
 }
 
 // ResponsesSocket starts the reply check and the report capture of one
@@ -148,7 +148,7 @@ func (s *SocketResponse) Finish() {
 
 // Stopped returns the error the client gets for a response an instance
 // stopped, and nil for any other.
-func (s *SocketResponse) Stopped() *types.NewAPIError {
+func (s *SocketResponse) Stopped() *types.CraftGatewayError {
 	if s == nil || s.writer == nil || !s.writer.stopped {
 		return nil
 	}
@@ -206,12 +206,12 @@ type realtimeResponse struct {
 	started time.Time
 	writer  *replyWriter
 	capture *responseCapture
-	stopErr *types.NewAPIError
+	stopErr *types.CraftGatewayError
 }
 
 // stopped returns the error the client got for a response an instance
 // stopped, and nil for any other.
-func (response *realtimeResponse) stopped() *types.NewAPIError {
+func (response *realtimeResponse) stopped() *types.CraftGatewayError {
 	if response.writer == nil || !response.writer.stopped {
 		return nil
 	}
@@ -381,7 +381,7 @@ func (e errRealtimeMember) Error() string {
 
 // realtimeError is a Realtime error event for a client event the instances
 // stopped, or for a response they stopped (eventID "").
-func realtimeError(apiErr *types.NewAPIError, eventID string) []byte {
+func realtimeError(apiErr *types.CraftGatewayError, eventID string) []byte {
 	openAIErr := apiErr.ToOpenAIError()
 	errorObject := gin.H{"type": openAIErr.Type, "code": openAIErr.Code, "message": openAIErr.Message, "param": openAIErr.Param}
 	if eventID != "" {

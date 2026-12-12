@@ -15,25 +15,25 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/constant"
-	"github.com/QuantumNous/new-api/controller"
-	"github.com/QuantumNous/new-api/i18n"
-	"github.com/QuantumNous/new-api/logger"
-	"github.com/QuantumNous/new-api/middleware"
-	"github.com/QuantumNous/new-api/model"
-	"github.com/QuantumNous/new-api/oauth"
-	"github.com/QuantumNous/new-api/pkg/jsplugin"
-	perfmetrics "github.com/QuantumNous/new-api/pkg/perf_metrics"
-	"github.com/QuantumNous/new-api/pkg/wsmanager"
-	"github.com/QuantumNous/new-api/relay"
-	"github.com/QuantumNous/new-api/relay/requestplugin"
-	kitutil "github.com/QuantumNous/new-api/relaykit/relayconvert/kitutil"
-	"github.com/QuantumNous/new-api/router"
-	"github.com/QuantumNous/new-api/service"
-	"github.com/QuantumNous/new-api/service/authz"
-	_ "github.com/QuantumNous/new-api/setting/performance_setting"
-	"github.com/QuantumNous/new-api/setting/ratio_setting"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/constant"
+	"github.com/A-L-L-A-H/craft-gateway/controller"
+	"github.com/A-L-L-A-H/craft-gateway/i18n"
+	"github.com/A-L-L-A-H/craft-gateway/logger"
+	"github.com/A-L-L-A-H/craft-gateway/middleware"
+	"github.com/A-L-L-A-H/craft-gateway/model"
+	"github.com/A-L-L-A-H/craft-gateway/oauth"
+	"github.com/A-L-L-A-H/craft-gateway/pkg/jsplugin"
+	perfmetrics "github.com/A-L-L-A-H/craft-gateway/pkg/perf_metrics"
+	"github.com/A-L-L-A-H/craft-gateway/pkg/wsmanager"
+	"github.com/A-L-L-A-H/craft-gateway/relay"
+	"github.com/A-L-L-A-H/craft-gateway/relay/requestplugin"
+	kitutil "github.com/A-L-L-A-H/craft-gateway/relaykit/relayconvert/kitutil"
+	"github.com/A-L-L-A-H/craft-gateway/router"
+	"github.com/A-L-L-A-H/craft-gateway/service"
+	"github.com/A-L-L-A-H/craft-gateway/service/authz"
+	_ "github.com/A-L-L-A-H/craft-gateway/setting/performance_setting"
+	"github.com/A-L-L-A-H/craft-gateway/setting/ratio_setting"
 
 	"github.com/bytedance/gopkg/util/gopool"
 	"github.com/gin-gonic/gin"
@@ -64,7 +64,7 @@ func main() {
 		return
 	}
 
-	common.SysLog(common.LogText("New API %s started", common.Version))
+	common.SysLog(common.LogText("Craft Gateway %s started", common.Version))
 	if os.Getenv("GIN_MODE") != "debug" {
 		gin.SetMode(gin.ReleaseMode)
 	}

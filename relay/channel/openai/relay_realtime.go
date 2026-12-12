@@ -4,21 +4,21 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/logger"
-	relaycommon "github.com/QuantumNous/new-api/relay/common"
-	"github.com/QuantumNous/new-api/relay/helper"
-	"github.com/QuantumNous/new-api/relay/requestplugin"
-	"github.com/QuantumNous/new-api/relaykit/dto"
-	"github.com/QuantumNous/new-api/relaykit/types"
-	"github.com/QuantumNous/new-api/service"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/logger"
+	relaycommon "github.com/A-L-L-A-H/craft-gateway/relay/common"
+	"github.com/A-L-L-A-H/craft-gateway/relay/helper"
+	"github.com/A-L-L-A-H/craft-gateway/relay/requestplugin"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/dto"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/types"
+	"github.com/A-L-L-A-H/craft-gateway/service"
 
 	"github.com/bytedance/gopkg/util/gopool"
 	"github.com/gin-gonic/gin"
 	"github.com/gorilla/websocket"
 )
 
-func OpenaiRealtimeHandler(c *gin.Context, info *relaycommon.RelayInfo) (*types.NewAPIError, *dto.RealtimeUsage) {
+func OpenaiRealtimeHandler(c *gin.Context, info *relaycommon.RelayInfo) (*types.CraftGatewayError, *dto.RealtimeUsage) {
 	if info == nil || info.ClientWs == nil || info.TargetWs == nil {
 		return types.NewError(fmt.Errorf("invalid websocket connection"), types.ErrorCodeBadResponse), nil
 	}

@@ -4,11 +4,11 @@ import (
 	"context"
 	"time"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/constant"
-	"github.com/QuantumNous/new-api/model"
-	"github.com/QuantumNous/new-api/service"
-	"github.com/QuantumNous/new-api/setting/operation_setting"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/constant"
+	"github.com/A-L-L-A-H/craft-gateway/model"
+	"github.com/A-L-L-A-H/craft-gateway/service"
+	"github.com/A-L-L-A-H/craft-gateway/setting/operation_setting"
 )
 
 // RegisterScheduledSystemTasks wires the periodic channel test, balance update,

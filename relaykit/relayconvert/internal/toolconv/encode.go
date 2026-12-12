@@ -6,12 +6,12 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/QuantumNous/new-api/relaykit/dto"
-	"github.com/QuantumNous/new-api/relaykit/relayconvert/convmeta"
-	sharedclaude "github.com/QuantumNous/new-api/relaykit/relayconvert/internal/shared/claude"
-	sharedgemini "github.com/QuantumNous/new-api/relaykit/relayconvert/internal/shared/gemini"
-	kitutil "github.com/QuantumNous/new-api/relaykit/relayconvert/kitutil"
-	"github.com/QuantumNous/new-api/relaykit/types"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/dto"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/relayconvert/convmeta"
+	sharedclaude "github.com/A-L-L-A-H/craft-gateway/relaykit/relayconvert/internal/shared/claude"
+	sharedgemini "github.com/A-L-L-A-H/craft-gateway/relaykit/relayconvert/internal/shared/gemini"
+	kitutil "github.com/A-L-L-A-H/craft-gateway/relaykit/relayconvert/kitutil"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/types"
 )
 
 func AttachRequest(format types.RelayFormat, request any, set Set, options *convmeta.Options) (any, []types.ConversionDiagnostic, error) {

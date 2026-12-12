@@ -1,11 +1,11 @@
 package sub2api
 
 import (
-	"github.com/QuantumNous/new-api/relay/channel/newapi"
+	"github.com/A-L-L-A-H/craft-gateway/relay/channel/craftgateway"
 )
 
 type Adaptor struct {
-	newapi.Adaptor
+	craftgateway.Adaptor
 }
 
 func (a *Adaptor) GetModelList() []string {

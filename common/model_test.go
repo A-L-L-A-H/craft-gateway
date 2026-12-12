@@ -3,8 +3,8 @@ package common_test
 import (
 	"testing"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/constant"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/constant"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -31,7 +31,7 @@ func TestWanEndpointsDistinguishImagesFromVideos(t *testing.T) {
 // own endpoint on the channels that relay them; chat models report every
 // protocol DeepSeek serves.
 func TestDeepSeekToolRoutingNamesReportTheirEndpoint(t *testing.T) {
-	for _, channelType := range []int{constant.ChannelTypeDeepSeek, constant.ChannelTypeNewAPI} {
+	for _, channelType := range []int{constant.ChannelTypeDeepSeek, constant.ChannelTypeCraftGateway} {
 		assert.Equal(t, []constant.EndpointType{constant.EndpointTypeDeepSeekToolsSearch}, common.GetEndpointTypesByChannelType(channelType, constant.DeepSeekSearchModel))
 		assert.Equal(t, []constant.EndpointType{constant.EndpointTypeDeepSeekToolsFetch}, common.GetEndpointTypesByChannelType(channelType, constant.DeepSeekFetchModel))
 	}

@@ -11,11 +11,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/i18n"
-	"github.com/QuantumNous/new-api/model"
-	"github.com/QuantumNous/new-api/service"
-	"github.com/QuantumNous/new-api/service/authz"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/i18n"
+	"github.com/A-L-L-A-H/craft-gateway/model"
+	"github.com/A-L-L-A-H/craft-gateway/service"
+	"github.com/A-L-L-A-H/craft-gateway/service/authz"
 	"github.com/gin-gonic/gin"
 	"github.com/glebarez/sqlite"
 	"github.com/golang-jwt/jwt/v5"
@@ -53,7 +53,7 @@ func issueExpiredDashboardAccessToken(t *testing.T, identity service.AuthIdentit
 	t.Helper()
 	claims := jwt.MapClaims{
 		"iss":       "new-api",
-		"aud":       []string{"new-api-dashboard"},
+		"aud":       []string{"craft-gateway-dashboard"},
 		"sub":       fmt.Sprintf("%d", identity.UserID),
 		"token_use": "access",
 		"sid":       identity.SessionID,

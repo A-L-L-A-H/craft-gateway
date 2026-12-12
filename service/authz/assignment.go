@@ -1,6 +1,6 @@
 package authz
 
-import "github.com/QuantumNous/new-api/common"
+import "github.com/A-L-L-A-H/craft-gateway/common"
 
 // resolveSubjectRoles returns the role keys assigned to a subject. The mapping
 // is derived from the caller's system role.

@@ -1,7 +1,7 @@
-new-api Notices
+CRAFT Gateway Notices
 
-new-api
-Copyright (c) QuantumNous and contributors.
+Craft Gateway
+Copyright (c) 2023-2026 A-L-L-A-H and Craft Gateway contributors.
 
 This project is licensed under the GNU Affero General Public License v3.0.
 See LICENSE for the full project license terms.
@@ -23,6 +23,15 @@ https://github.com/QuantumNous/new-api
 
 Modified versions must not misrepresent the origin of the software and must
 mark their changes in accordance with AGPLv3 Section 7(c).
+
+Craft Gateway is a modified distribution of New API (https://github.com/QuantumNous/new-api),
+Copyright (c) QuantumNous and contributors. The upstream work is licensed under
+the GNU Affero General Public License v3.0; this fork remains under the same
+license. Modifications made by A-L-L-A-H and Craft Gateway contributors include
+the rebranding to Craft Gateway, the Go module path rewrite to
+github.com/A-L-L-A-H/craft-gateway, and the internal identifier renames.
+The upstream project remains the origin of this software, and this notice is
+retained in accordance with AGPLv3 Section 7.
 
 ==== Third-Party Notices ====
 

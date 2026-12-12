@@ -16,9 +16,9 @@ import (
 	"testing"
 
 	"github.com/MoeForge/moego/regexp"
-	"github.com/QuantumNous/new-api/relaykit/dto"
-	"github.com/QuantumNous/new-api/relaykit/relayconvert/convmeta"
-	"github.com/QuantumNous/new-api/relaykit/types"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/dto"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/relayconvert/convmeta"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/types"
 	"github.com/stretchr/testify/require"
 )
 

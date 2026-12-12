@@ -3,8 +3,8 @@ package relay
 import (
 	"testing"
 
-	"github.com/QuantumNous/new-api/constant"
-	pluginruntime "github.com/QuantumNous/new-api/pkg/jsplugin"
+	"github.com/A-L-L-A-H/craft-gateway/constant"
+	pluginruntime "github.com/A-L-L-A-H/craft-gateway/pkg/jsplugin"
 	"github.com/stretchr/testify/assert"
 )
 

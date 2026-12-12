@@ -19,11 +19,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/model"
-	"github.com/QuantumNous/new-api/relay/channel/providerplugin"
-	"github.com/QuantumNous/new-api/relaykit/dto"
-	"github.com/QuantumNous/new-api/setting/operation_setting"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/model"
+	"github.com/A-L-L-A-H/craft-gateway/relay/channel/providerplugin"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/dto"
+	"github.com/A-L-L-A-H/craft-gateway/setting/operation_setting"
 
 	"github.com/gorilla/websocket"
 	"github.com/stretchr/testify/assert"

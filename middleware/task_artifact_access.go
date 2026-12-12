@@ -7,8 +7,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/QuantumNous/new-api/service"
-	"github.com/QuantumNous/new-api/setting/system_setting"
+	"github.com/A-L-L-A-H/craft-gateway/service"
+	"github.com/A-L-L-A-H/craft-gateway/setting/system_setting"
 	"github.com/gin-gonic/gin"
 )
 

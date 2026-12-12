@@ -8,7 +8,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/QuantumNous/new-api/pkg/jsplugin"
+	"github.com/A-L-L-A-H/craft-gateway/pkg/jsplugin"
 )
 
 // eventStreamContentType is the media type of an AWS event stream.

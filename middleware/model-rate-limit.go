@@ -8,12 +8,12 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/common/limiter"
-	"github.com/QuantumNous/new-api/constant"
-	"github.com/QuantumNous/new-api/i18n"
-	relaycommon "github.com/QuantumNous/new-api/relay/common"
-	"github.com/QuantumNous/new-api/setting"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/common/limiter"
+	"github.com/A-L-L-A-H/craft-gateway/constant"
+	"github.com/A-L-L-A-H/craft-gateway/i18n"
+	relaycommon "github.com/A-L-L-A-H/craft-gateway/relay/common"
+	"github.com/A-L-L-A-H/craft-gateway/setting"
 
 	"github.com/gin-gonic/gin"
 	"github.com/go-redis/redis/v8"

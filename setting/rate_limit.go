@@ -5,7 +5,7 @@ import (
 	"math"
 	"sync"
 
-	"github.com/QuantumNous/new-api/common"
+	"github.com/A-L-L-A-H/craft-gateway/common"
 )
 
 // maxRateLimitDurationSeconds is the largest window the count cap is computed

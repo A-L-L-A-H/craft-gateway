@@ -6,9 +6,9 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/QuantumNous/new-api/relaykit/dto"
-	kitutil "github.com/QuantumNous/new-api/relaykit/relayconvert/kitutil"
-	"github.com/QuantumNous/new-api/relaykit/types"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/dto"
+	kitutil "github.com/A-L-L-A-H/craft-gateway/relaykit/relayconvert/kitutil"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/types"
 )
 
 // InspectResponse reports protocol information that the current response

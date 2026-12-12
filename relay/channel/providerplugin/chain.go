@@ -14,11 +14,11 @@ import (
 	"strings"
 	"time"
 
-	common2 "github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/pkg/jsplugin"
-	"github.com/QuantumNous/new-api/relay/channel"
-	relaycommon "github.com/QuantumNous/new-api/relay/common"
-	"github.com/QuantumNous/new-api/relaykit/types"
+	common2 "github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/pkg/jsplugin"
+	"github.com/A-L-L-A-H/craft-gateway/relay/channel"
+	relaycommon "github.com/A-L-L-A-H/craft-gateway/relay/common"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/types"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gorilla/websocket"
@@ -279,7 +279,7 @@ func streamedResponse(resp *http.Response, step jsplugin.ConvertedRequest, info 
 func (a *Adaptor) openWebSocket(c *gin.Context, info *relaycommon.RelayInfo, converted jsplugin.ConvertedRequest) (any, error) {
 	request := converted.WebSocket
 	session, err := a.dialWebSocket(c, info, request)
-	var dialErr *types.NewAPIError
+	var dialErr *types.CraftGatewayError
 	if err != nil && errors.As(err, &dialErr) && dialErr.StatusCode == http.StatusUnauthorized && a.canRenew() && a.renew(c, info) == nil {
 		session, err = a.dialWebSocket(c, info, request)
 	}

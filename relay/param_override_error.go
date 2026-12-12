@@ -4,18 +4,18 @@ import (
 	"errors"
 	"net/http"
 
-	relaycommon "github.com/QuantumNous/new-api/relay/common"
-	"github.com/QuantumNous/new-api/relaykit/types"
+	relaycommon "github.com/A-L-L-A-H/craft-gateway/relay/common"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/types"
 )
 
-// newAPIErrorFromParamOverride classifies a param override failure by what
+// craftGatewayErrorFromParamOverride classifies a param override failure by what
 // triggered it. A condition that fails on the request's own value is a 400
 // request error: it neither retries on other channels nor counts against the
 // channel. Other failures come from the channel's override config, which
 // fails for every request, and stay channel errors.
-func newAPIErrorFromParamOverride(err error) *types.NewAPIError {
+func craftGatewayErrorFromParamOverride(err error) *types.CraftGatewayError {
 	if fixedErr, ok := relaycommon.AsParamOverrideReturnError(err); ok {
-		return relaycommon.NewAPIErrorFromParamOverride(fixedErr)
+		return relaycommon.CraftGatewayErrorFromParamOverride(fixedErr)
 	}
 	var valueErr *relaycommon.ParamOverrideRequestValueError
 	if errors.As(err, &valueErr) {

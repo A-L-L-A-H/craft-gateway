@@ -3,7 +3,7 @@ package billingexpr_test
 import (
 	"testing"
 
-	"github.com/QuantumNous/new-api/pkg/billingexpr"
+	"github.com/A-L-L-A-H/craft-gateway/pkg/billingexpr"
 	"github.com/stretchr/testify/assert"
 )
 

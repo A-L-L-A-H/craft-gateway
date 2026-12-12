@@ -6,11 +6,11 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/QuantumNous/new-api/common"
-	relaycommon "github.com/QuantumNous/new-api/relay/common"
-	"github.com/QuantumNous/new-api/relaykit/dto"
-	"github.com/QuantumNous/new-api/relaykit/types"
-	"github.com/QuantumNous/new-api/service"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	relaycommon "github.com/A-L-L-A-H/craft-gateway/relay/common"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/dto"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/types"
+	"github.com/A-L-L-A-H/craft-gateway/service"
 
 	"github.com/gin-gonic/gin"
 )
@@ -126,7 +126,7 @@ func parseURLField(m map[string]any, key string) (string, error) {
 	return url, nil
 }
 
-func MultimodalEmbeddingHandler(c *gin.Context, resp *http.Response, info *relaycommon.RelayInfo) (*types.NewAPIError, *dto.Usage) {
+func MultimodalEmbeddingHandler(c *gin.Context, resp *http.Response, info *relaycommon.RelayInfo) (*types.CraftGatewayError, *dto.Usage) {
 	responseBody, err := io.ReadAll(resp.Body)
 	service.CloseResponseBodyGracefully(resp)
 	if err != nil {

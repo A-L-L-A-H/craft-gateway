@@ -10,24 +10,24 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/constant"
-	"github.com/QuantumNous/new-api/dto"
-	"github.com/QuantumNous/new-api/i18n"
-	"github.com/QuantumNous/new-api/logger"
-	"github.com/QuantumNous/new-api/middleware"
-	"github.com/QuantumNous/new-api/model"
-	"github.com/QuantumNous/new-api/pkg/billingexpr"
-	"github.com/QuantumNous/new-api/pkg/jsplugin"
-	"github.com/QuantumNous/new-api/relay/channel"
-	"github.com/QuantumNous/new-api/relay/channel/task/taskcommon"
-	relaycommon "github.com/QuantumNous/new-api/relay/common"
-	relayconstant "github.com/QuantumNous/new-api/relay/constant"
-	"github.com/QuantumNous/new-api/relay/helper"
-	"github.com/QuantumNous/new-api/relay/requestplugin"
-	"github.com/QuantumNous/new-api/service"
-	"github.com/QuantumNous/new-api/setting/billing_setting"
-	"github.com/QuantumNous/new-api/types"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/constant"
+	"github.com/A-L-L-A-H/craft-gateway/dto"
+	"github.com/A-L-L-A-H/craft-gateway/i18n"
+	"github.com/A-L-L-A-H/craft-gateway/logger"
+	"github.com/A-L-L-A-H/craft-gateway/middleware"
+	"github.com/A-L-L-A-H/craft-gateway/model"
+	"github.com/A-L-L-A-H/craft-gateway/pkg/billingexpr"
+	"github.com/A-L-L-A-H/craft-gateway/pkg/jsplugin"
+	"github.com/A-L-L-A-H/craft-gateway/relay/channel"
+	"github.com/A-L-L-A-H/craft-gateway/relay/channel/task/taskcommon"
+	relaycommon "github.com/A-L-L-A-H/craft-gateway/relay/common"
+	relayconstant "github.com/A-L-L-A-H/craft-gateway/relay/constant"
+	"github.com/A-L-L-A-H/craft-gateway/relay/helper"
+	"github.com/A-L-L-A-H/craft-gateway/relay/requestplugin"
+	"github.com/A-L-L-A-H/craft-gateway/service"
+	"github.com/A-L-L-A-H/craft-gateway/setting/billing_setting"
+	"github.com/A-L-L-A-H/craft-gateway/types"
 	"github.com/gin-gonic/gin"
 )
 
@@ -102,9 +102,9 @@ func ResolveOriginTask(c *gin.Context, info *relaycommon.RelayInfo) *dto.TaskErr
 	info.LockedChannel = ch
 
 	if originTask.ChannelId != info.ChannelId {
-		key, _, newAPIError := ch.GetNextEnabledKey()
-		if newAPIError != nil {
-			return service.TaskErrorWrapper(newAPIError, "channel_no_available_key", newAPIError.StatusCode, common.UpstreamAddresses(c)...)
+		key, _, craftGatewayError := ch.GetNextEnabledKey()
+		if craftGatewayError != nil {
+			return service.TaskErrorWrapper(craftGatewayError, "channel_no_available_key", craftGatewayError.StatusCode, common.UpstreamAddresses(c)...)
 		}
 		common.SetContextKey(c, constant.ContextKeyChannelKey, key)
 		common.SetContextKey(c, constant.ContextKeyChannelType, ch.Type)

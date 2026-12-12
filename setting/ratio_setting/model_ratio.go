@@ -4,10 +4,10 @@ import (
 	"maps"
 	"strings"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/setting/operation_setting"
-	hostreasoning "github.com/QuantumNous/new-api/setting/reasoning"
-	"github.com/QuantumNous/new-api/types"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/setting/operation_setting"
+	hostreasoning "github.com/A-L-L-A-H/craft-gateway/setting/reasoning"
+	"github.com/A-L-L-A-H/craft-gateway/types"
 )
 
 // from songquanpeng/one-api

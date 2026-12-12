@@ -7,14 +7,14 @@ import (
 
 	"context"
 
-	"github.com/QuantumNous/new-api/relaykit/dto"
-	"github.com/QuantumNous/new-api/relaykit/relayconvert/convmeta"
-	"github.com/QuantumNous/new-api/relaykit/relayconvert/internal/convdiag"
-	relaymedia "github.com/QuantumNous/new-api/relaykit/relayconvert/internal/media"
-	sharedgemini "github.com/QuantumNous/new-api/relaykit/relayconvert/internal/shared/gemini"
-	kitutil "github.com/QuantumNous/new-api/relaykit/relayconvert/kitutil"
-	"github.com/QuantumNous/new-api/relaykit/relayconvert/reasoning"
-	"github.com/QuantumNous/new-api/relaykit/types"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/dto"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/relayconvert/convmeta"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/relayconvert/internal/convdiag"
+	relaymedia "github.com/A-L-L-A-H/craft-gateway/relaykit/relayconvert/internal/media"
+	sharedgemini "github.com/A-L-L-A-H/craft-gateway/relaykit/relayconvert/internal/shared/gemini"
+	kitutil "github.com/A-L-L-A-H/craft-gateway/relaykit/relayconvert/kitutil"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/relayconvert/reasoning"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/types"
 )
 
 func OpenAIResponsesRequestToGeminiChat(c context.Context, req *dto.OpenAIResponsesRequest, info convmeta.Meta) (*dto.GeminiChatRequest, error) {

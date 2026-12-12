@@ -11,10 +11,10 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/QuantumNous/new-api/common"
-	pluginruntime "github.com/QuantumNous/new-api/pkg/jsplugin"
-	"github.com/QuantumNous/new-api/plugins"
-	relaycommon "github.com/QuantumNous/new-api/relay/common"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	pluginruntime "github.com/A-L-L-A-H/craft-gateway/pkg/jsplugin"
+	"github.com/A-L-L-A-H/craft-gateway/plugins"
+	relaycommon "github.com/A-L-L-A-H/craft-gateway/relay/common"
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
 )

@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"maps"
 
-	"github.com/QuantumNous/new-api/common"
-	pluginruntime "github.com/QuantumNous/new-api/pkg/jsplugin"
-	relaycommon "github.com/QuantumNous/new-api/relay/common"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	pluginruntime "github.com/A-L-L-A-H/craft-gateway/pkg/jsplugin"
+	relaycommon "github.com/A-L-L-A-H/craft-gateway/relay/common"
 	"github.com/tidwall/gjson"
 	"github.com/tidwall/sjson"
 )

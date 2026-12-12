@@ -15,17 +15,17 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/constant"
-	"github.com/QuantumNous/new-api/i18n"
-	"github.com/QuantumNous/new-api/logger"
-	"github.com/QuantumNous/new-api/pkg/jsplugin"
-	relaycommon "github.com/QuantumNous/new-api/relay/common"
-	relayconstant "github.com/QuantumNous/new-api/relay/constant"
-	"github.com/QuantumNous/new-api/relaykit/dto"
-	"github.com/QuantumNous/new-api/relaykit/types"
-	"github.com/QuantumNous/new-api/service"
-	"github.com/QuantumNous/new-api/setting/request_plugin_setting"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/constant"
+	"github.com/A-L-L-A-H/craft-gateway/i18n"
+	"github.com/A-L-L-A-H/craft-gateway/logger"
+	"github.com/A-L-L-A-H/craft-gateway/pkg/jsplugin"
+	relaycommon "github.com/A-L-L-A-H/craft-gateway/relay/common"
+	relayconstant "github.com/A-L-L-A-H/craft-gateway/relay/constant"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/dto"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/types"
+	"github.com/A-L-L-A-H/craft-gateway/service"
+	"github.com/A-L-L-A-H/craft-gateway/setting/request_plugin_setting"
 
 	"github.com/gin-gonic/gin"
 	"github.com/tidwall/gjson"
@@ -959,9 +959,9 @@ func (w *replyWriter) finishWhole() {
 }
 
 // stopError is the error the client gets for the stop, and logs a failure.
-func (w *replyWriter) stopError() *types.NewAPIError {
+func (w *replyWriter) stopError() *types.CraftGatewayError {
 	stop := w.check.stop
-	var apiErr *types.NewAPIError
+	var apiErr *types.CraftGatewayError
 	if stop.failed {
 		logger.LogWarn(w.c, common.LogText("request plugin instance %s (%s) failed at %s: %s", stop.instance, w.targetPlugin(stop.instance), StageReply, stop.class))
 		apiErr = types.NewErrorWithStatusCode(errors.New(i18n.T(w.c, i18n.MsgRelayRequestPluginFailed)), types.ErrorCodeRequestPluginFailed, http.StatusInternalServerError, types.ErrOptionWithSkipRetry())
@@ -986,7 +986,7 @@ func (w *replyWriter) targetPlugin(instance string) string {
 }
 
 // replyErrorBody is an error as the client's format writes it.
-func replyErrorBody(c *gin.Context, format types.RelayFormat, apiErr *types.NewAPIError) gin.H {
+func replyErrorBody(c *gin.Context, format types.RelayFormat, apiErr *types.CraftGatewayError) gin.H {
 	upstreamURLs := common.UpstreamAddresses(c)
 	if format == types.RelayFormatClaude {
 		return gin.H{"type": "error", "error": apiErr.ToClaudeError(upstreamURLs...)}

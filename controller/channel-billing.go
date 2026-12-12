@@ -13,16 +13,16 @@ import (
 	"sync"
 	"time"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/constant"
-	"github.com/QuantumNous/new-api/model"
-	"github.com/QuantumNous/new-api/relay/channel/advancedcustom"
-	relaycommon "github.com/QuantumNous/new-api/relay/common"
-	relayconstant "github.com/QuantumNous/new-api/relay/constant"
-	"github.com/QuantumNous/new-api/relaykit/dto"
-	"github.com/QuantumNous/new-api/relaykit/types"
-	"github.com/QuantumNous/new-api/service"
-	"github.com/QuantumNous/new-api/setting/operation_setting"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/constant"
+	"github.com/A-L-L-A-H/craft-gateway/model"
+	"github.com/A-L-L-A-H/craft-gateway/relay/channel/advancedcustom"
+	relaycommon "github.com/A-L-L-A-H/craft-gateway/relay/common"
+	relayconstant "github.com/A-L-L-A-H/craft-gateway/relay/constant"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/dto"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/types"
+	"github.com/A-L-L-A-H/craft-gateway/service"
+	"github.com/A-L-L-A-H/craft-gateway/setting/operation_setting"
 
 	"github.com/shopspring/decimal"
 
@@ -478,13 +478,13 @@ func updateChannelSub2APIBalance(channel *model.Channel) (float64, error) {
 	return *balance, nil
 }
 
-// updateChannelNewAPIBalance reads the upstream key's remaining quota. When the
+// updateChannelCraftGatewayBalance reads the upstream key's remaining quota. When the
 // upstream also returns its owner's quota, the smaller of the two is what the
 // key can still spend. Quota converts to USD with the upstream's quota_per_unit.
-func updateChannelNewAPIBalance(channel *model.Channel) (float64, error) {
+func updateChannelCraftGatewayBalance(channel *model.Channel) (float64, error) {
 	baseURL := strings.TrimRight(channel.GetBaseURL(), "/")
 	if baseURL == "" {
-		return 0, errors.New("New API channel is missing base_url")
+		return 0, errors.New("Craft Gateway channel is missing base_url")
 	}
 	body, err := GetResponseBody("GET", baseURL+"/api/usage/token/", channel, GetAuthHeader(channel.Key))
 	if err != nil {
@@ -505,7 +505,7 @@ func updateChannelNewAPIBalance(channel *model.Channel) (float64, error) {
 		return 0, err
 	}
 	if !usage.Code {
-		return 0, fmt.Errorf("New API usage query failed: %s", usage.Message)
+		return 0, fmt.Errorf("Craft Gateway usage query failed: %s", usage.Message)
 	}
 	remaining := usage.Data.TotalAvailable
 	if usage.Data.UnlimitedQuota {
@@ -531,7 +531,7 @@ func updateChannelNewAPIBalance(channel *model.Channel) (float64, error) {
 		return 0, err
 	}
 	if status.Data.QuotaPerUnit <= 0 {
-		return 0, errors.New("New API /api/status response is missing quota_per_unit")
+		return 0, errors.New("Craft Gateway /api/status response is missing quota_per_unit")
 	}
 	balance := remaining / status.Data.QuotaPerUnit
 	channel.UpdateBalance(balance)
@@ -672,8 +672,8 @@ func updateStandardChannelBalance(channel *model.Channel) (float64, error) {
 		return updateChannelMoonshotBalance(channel)
 	case constant.ChannelTypeSub2API:
 		return updateChannelSub2APIBalance(channel)
-	case constant.ChannelTypeNewAPI:
-		return updateChannelNewAPIBalance(channel)
+	case constant.ChannelTypeCraftGateway:
+		return updateChannelCraftGatewayBalance(channel)
 	default:
 		return 0, common.NewMessage("Not implemented yet")
 	}

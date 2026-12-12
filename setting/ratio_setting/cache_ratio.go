@@ -1,7 +1,7 @@
 package ratio_setting
 
 import (
-	"github.com/QuantumNous/new-api/types"
+	"github.com/A-L-L-A-H/craft-gateway/types"
 )
 
 const (

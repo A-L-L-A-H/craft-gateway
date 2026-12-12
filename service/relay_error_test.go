@@ -9,13 +9,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/constant"
-	"github.com/QuantumNous/new-api/dto"
-	"github.com/QuantumNous/new-api/model"
-	kitdto "github.com/QuantumNous/new-api/relaykit/dto"
-	"github.com/QuantumNous/new-api/relaykit/types"
-	"github.com/QuantumNous/new-api/setting/system_setting"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/constant"
+	"github.com/A-L-L-A-H/craft-gateway/dto"
+	"github.com/A-L-L-A-H/craft-gateway/model"
+	kitdto "github.com/A-L-L-A-H/craft-gateway/relaykit/dto"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/types"
+	"github.com/A-L-L-A-H/craft-gateway/setting/system_setting"
 
 	"github.com/gin-gonic/gin"
 	"github.com/glebarez/sqlite"
@@ -193,12 +193,12 @@ func TestUpstreamAddressesMaskOnlyConfiguredAddresses(t *testing.T) {
 }
 
 func TestDecideRelayRetryReasons(t *testing.T) {
-	upstream := func(status int) *types.NewAPIError {
+	upstream := func(status int) *types.CraftGatewayError {
 		return types.NewOpenAIError(errors.New("upstream"), types.ErrorCodeBadResponseStatusCode, status)
 	}
 	for _, tc := range []struct {
 		name    string
-		err     *types.NewAPIError
+		err     *types.CraftGatewayError
 		retries int
 		setup   func(*gin.Context)
 		want    PolicyDecision
@@ -290,7 +290,7 @@ func TestShouldDisableChannelIgnoresLocalErrors(t *testing.T) {
 	upstreamKeyErr := types.WithOpenAIError(types.OpenAIError{Message: "Incorrect API key provided", Type: "invalid_request_error", Code: "invalid_api_key"}, http.StatusUnauthorized)
 	for _, tc := range []struct {
 		name        string
-		err         *types.NewAPIError
+		err         *types.CraftGatewayError
 		source      string
 		wantDisable bool
 		wantRetry   bool

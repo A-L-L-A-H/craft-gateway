@@ -6,10 +6,10 @@ import (
 	"testing"
 
 	"github.com/MoeForge/moejs"
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/constant"
-	"github.com/QuantumNous/new-api/pluginkit"
-	relaycommon "github.com/QuantumNous/new-api/relay/common"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/constant"
+	"github.com/A-L-L-A-H/craft-gateway/pluginkit"
+	relaycommon "github.com/A-L-L-A-H/craft-gateway/relay/common"
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -18,7 +18,7 @@ import (
 // pluginkit owns the plugin contract's copies of these host values; they
 // must not drift from new-api's.
 func TestPluginkitConstantsMatchHost(t *testing.T) {
-	assert.Equal(t, constant.ChannelTypeNewAPI, pluginkit.ChannelTypeNewAPI)
+	assert.Equal(t, constant.ChannelTypeCraftGateway, pluginkit.ChannelTypeCraftGateway)
 	assert.Equal(t, constant.ChannelTypeTaskPlugin, pluginkit.ChannelTypeTaskPlugin)
 	assert.Equal(t, relaycommon.MaxTaskDurationSeconds, pluginkit.MaxUsageSeconds)
 	assert.Equal(t, common.MaxQuota, pluginkit.MaxUsageQuota)

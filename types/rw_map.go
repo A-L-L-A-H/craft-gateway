@@ -3,7 +3,7 @@ package types
 import (
 	"sync"
 
-	"github.com/QuantumNous/new-api/common"
+	"github.com/A-L-L-A-H/craft-gateway/common"
 )
 
 type RWMap[K comparable, V any] struct {

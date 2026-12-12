@@ -18,19 +18,19 @@ import (
 	"testing"
 	"testing/iotest"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/constant"
-	taskdto "github.com/QuantumNous/new-api/dto"
-	"github.com/QuantumNous/new-api/model"
-	"github.com/QuantumNous/new-api/pkg/billingexpr"
-	pluginruntime "github.com/QuantumNous/new-api/pkg/jsplugin"
-	"github.com/QuantumNous/new-api/plugins"
-	"github.com/QuantumNous/new-api/relay/channel"
-	relaycommon "github.com/QuantumNous/new-api/relay/common"
-	"github.com/QuantumNous/new-api/relay/helper"
-	"github.com/QuantumNous/new-api/relaykit/dto"
-	"github.com/QuantumNous/new-api/service"
-	"github.com/QuantumNous/new-api/setting/system_setting"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/constant"
+	taskdto "github.com/A-L-L-A-H/craft-gateway/dto"
+	"github.com/A-L-L-A-H/craft-gateway/model"
+	"github.com/A-L-L-A-H/craft-gateway/pkg/billingexpr"
+	pluginruntime "github.com/A-L-L-A-H/craft-gateway/pkg/jsplugin"
+	"github.com/A-L-L-A-H/craft-gateway/plugins"
+	"github.com/A-L-L-A-H/craft-gateway/relay/channel"
+	relaycommon "github.com/A-L-L-A-H/craft-gateway/relay/common"
+	"github.com/A-L-L-A-H/craft-gateway/relay/helper"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/dto"
+	"github.com/A-L-L-A-H/craft-gateway/service"
+	"github.com/A-L-L-A-H/craft-gateway/setting/system_setting"
 	"github.com/gin-gonic/gin"
 	"github.com/glebarez/sqlite"
 	"github.com/stretchr/testify/assert"
@@ -2763,11 +2763,11 @@ func TestAlibabaSubmitDeltaDoesNotMutateControlState(t *testing.T) {
 	assert.JSONEq(t, `{"choices":[{"count":2,"lastText":false,"finishReason":"stop"}],"hasUsage":true}`, string(encoded))
 }
 
-// newAPIGateway emulates the upstream New API instance a type-60 channel
+// craftGateway emulates the upstream Craft Gateway instance a type-60 channel
 // points at: it answers only on the plugin's prefixed native routes, requires
 // the gateway token as a Bearer header, and renders what its own presenters
 // render (the public task id already substituted into the id fields).
-func newAPIGateway(t *testing.T, routes map[string]string, seen *[]string) *httptest.Server {
+func craftGateway(t *testing.T, routes map[string]string, seen *[]string) *httptest.Server {
 	t.Helper()
 	return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		*seen = append(*seen, r.Method+" "+r.URL.Path)
@@ -2785,11 +2785,11 @@ func newAPIGateway(t *testing.T, routes map[string]string, seen *[]string) *http
 	}))
 }
 
-func TestTaskAdaptorChainsDoubaoThroughNewAPIUpstream(t *testing.T) {
+func TestTaskAdaptorChainsDoubaoThroughCraftGatewayUpstream(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	service.InitHttpClient()
 	var seen []string
-	gateway := newAPIGateway(t, map[string]string{
+	gateway := craftGateway(t, map[string]string{
 		"POST /doubao/api/v3/contents/generations/tasks":               `{"id":"task_up_public"}`,
 		"GET /doubao/api/v3/contents/generations/tasks/task_up_public": `{"id":"task_up_public","status":"succeeded","content":{"video_url":"https://cdn.example/v.mp4"},"usage":{"completion_tokens":1200,"total_tokens":1200}}`,
 	}, &seen)
@@ -2802,7 +2802,7 @@ func TestTaskAdaptorChainsDoubaoThroughNewAPIUpstream(t *testing.T) {
 	adaptor := New(plugin)
 	const modelName = "doubao-seedance-1-0-pro-250528"
 	info := &relaycommon.RelayInfo{
-		ChannelMeta:     &relaycommon.ChannelMeta{ChannelType: constant.ChannelTypeNewAPI, ChannelBaseUrl: gateway.URL, ApiKey: "sk-gateway", UpstreamModelName: modelName},
+		ChannelMeta:     &relaycommon.ChannelMeta{ChannelType: constant.ChannelTypeCraftGateway, ChannelBaseUrl: gateway.URL, ApiKey: "sk-gateway", UpstreamModelName: modelName},
 		OriginModelName: modelName,
 		TaskRelayInfo:   &relaycommon.TaskRelayInfo{PublicTaskID: "task_local"},
 	}
@@ -2844,11 +2844,11 @@ func TestTaskAdaptorChainsDoubaoThroughNewAPIUpstream(t *testing.T) {
 	}, seen)
 }
 
-func TestTaskAdaptorChainsSunoBatchFetchThroughNewAPIUpstream(t *testing.T) {
+func TestTaskAdaptorChainsSunoBatchFetchThroughCraftGatewayUpstream(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	service.InitHttpClient()
 	var seen []string
-	gateway := newAPIGateway(t, map[string]string{
+	gateway := craftGateway(t, map[string]string{
 		"POST /suno/submit/MUSIC": `{"code":"success","message":"","data":"task_up_public"}`,
 		"POST /suno/fetch":        `{"code":"success","message":"","data":[{"task_id":"task_up_public","status":"SUCCESS","progress":"100%","data":[{"id":"clip-1","status":"complete","audio_url":"https://cdn.example/a.mp3"}]}]}`,
 	}, &seen)
@@ -2860,7 +2860,7 @@ func TestTaskAdaptorChainsSunoBatchFetchThroughNewAPIUpstream(t *testing.T) {
 	require.NoError(t, err)
 	adaptor := New(plugin)
 	info := &relaycommon.RelayInfo{
-		ChannelMeta:     &relaycommon.ChannelMeta{ChannelType: constant.ChannelTypeNewAPI, ChannelBaseUrl: gateway.URL, ApiKey: "sk-gateway", UpstreamModelName: "suno_music"},
+		ChannelMeta:     &relaycommon.ChannelMeta{ChannelType: constant.ChannelTypeCraftGateway, ChannelBaseUrl: gateway.URL, ApiKey: "sk-gateway", UpstreamModelName: "suno_music"},
 		OriginModelName: "suno_music",
 		TaskRelayInfo:   &relaycommon.TaskRelayInfo{PublicTaskID: "task_local", Action: "MUSIC"},
 	}

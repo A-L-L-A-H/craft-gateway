@@ -3,8 +3,8 @@ package operation_setting
 import (
 	"strconv"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/setting/config"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/setting/config"
 )
 
 const LogMaxRangeDaysOptionKey = "log_setting.max_range_days"

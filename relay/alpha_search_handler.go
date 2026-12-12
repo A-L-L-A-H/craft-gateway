@@ -6,25 +6,25 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/QuantumNous/new-api/constant"
-	"github.com/QuantumNous/new-api/logger"
-	relaycommon "github.com/QuantumNous/new-api/relay/common"
-	"github.com/QuantumNous/new-api/relay/helper"
-	"github.com/QuantumNous/new-api/relay/requestplugin"
-	"github.com/QuantumNous/new-api/relaykit/dto"
-	"github.com/QuantumNous/new-api/relaykit/types"
-	"github.com/QuantumNous/new-api/service"
+	"github.com/A-L-L-A-H/craft-gateway/constant"
+	"github.com/A-L-L-A-H/craft-gateway/logger"
+	relaycommon "github.com/A-L-L-A-H/craft-gateway/relay/common"
+	"github.com/A-L-L-A-H/craft-gateway/relay/helper"
+	"github.com/A-L-L-A-H/craft-gateway/relay/requestplugin"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/dto"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/types"
+	"github.com/A-L-L-A-H/craft-gateway/service"
 
 	"github.com/MoeForge/moego/ojson"
 	"github.com/gin-gonic/gin"
 )
 
-func AlphaSearchHelper(c *gin.Context, info *relaycommon.RelayInfo) (newAPIError *types.NewAPIError) {
+func AlphaSearchHelper(c *gin.Context, info *relaycommon.RelayInfo) (craftGatewayError *types.CraftGatewayError) {
 	info.InitChannelMeta(c)
 
 	switch info.ChannelType {
 	case constant.ChannelTypeSub2API,
-		constant.ChannelTypeNewAPI,
+		constant.ChannelTypeCraftGateway,
 		constant.ChannelTypeCodex,
 		constant.ChannelTypeAdvancedCustom:
 	default:
@@ -58,17 +58,17 @@ func AlphaSearchHelper(c *gin.Context, info *relaycommon.RelayInfo) (newAPIError
 		return types.NewError(err, types.ErrorCodeConvertRequestFailed, types.ErrOptionWithSkipRetry())
 	}
 
-	if jsonData, newAPIError = requestplugin.Outbound(c, info, jsonData); newAPIError != nil {
-		return newAPIError
+	if jsonData, craftGatewayError = requestplugin.Outbound(c, info, jsonData); craftGatewayError != nil {
+		return craftGatewayError
 	}
 	if len(info.ParamOverride) > 0 {
 		jsonData, err = relaycommon.ApplyParamOverrideWithRelayInfo(jsonData, info)
 		if err != nil {
-			return newAPIErrorFromParamOverride(err)
+			return craftGatewayErrorFromParamOverride(err)
 		}
 	}
-	if newAPIError = requestplugin.Egress(c, info, jsonData); newAPIError != nil {
-		return newAPIError
+	if craftGatewayError = requestplugin.Egress(c, info, jsonData); craftGatewayError != nil {
+		return craftGatewayError
 	}
 
 	logger.LogDebug(c, "requestBody: %s", jsonData)
@@ -97,9 +97,9 @@ func AlphaSearchHelper(c *gin.Context, info *relaycommon.RelayInfo) (newAPIError
 	defer httpResp.Body.Close()
 
 	if httpResp.StatusCode < 200 || httpResp.StatusCode >= 300 {
-		newAPIError = service.RelayErrorHandler(c.Request.Context(), httpResp, false)
-		service.ResetStatusCode(newAPIError, statusCodeMappingStr)
-		return newAPIError
+		craftGatewayError = service.RelayErrorHandler(c.Request.Context(), httpResp, false)
+		service.ResetStatusCode(craftGatewayError, statusCodeMappingStr)
+		return craftGatewayError
 	}
 
 	if contentType := httpResp.Header.Get("Content-Type"); contentType != "" {

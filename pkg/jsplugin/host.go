@@ -3,9 +3,9 @@ package jsplugin
 import (
 	"context"
 
-	"github.com/QuantumNous/new-api/constant"
-	"github.com/QuantumNous/new-api/logger"
-	"github.com/QuantumNous/new-api/pluginkit"
+	"github.com/A-L-L-A-H/craft-gateway/constant"
+	"github.com/A-L-L-A-H/craft-gateway/logger"
+	"github.com/A-L-L-A-H/craft-gateway/pluginkit"
 )
 
 // reservedRouteNamespaces are host paths a plugin route may never enter:

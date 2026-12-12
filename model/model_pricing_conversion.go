@@ -7,14 +7,14 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/constant"
-	"github.com/QuantumNous/new-api/pkg/jsplugin"
-	"github.com/QuantumNous/new-api/setting/billing_setting"
-	"github.com/QuantumNous/new-api/setting/operation_setting"
-	"github.com/QuantumNous/new-api/setting/ratio_setting"
-	hostreasoning "github.com/QuantumNous/new-api/setting/reasoning"
-	"github.com/QuantumNous/new-api/types"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/constant"
+	"github.com/A-L-L-A-H/craft-gateway/pkg/jsplugin"
+	"github.com/A-L-L-A-H/craft-gateway/setting/billing_setting"
+	"github.com/A-L-L-A-H/craft-gateway/setting/operation_setting"
+	"github.com/A-L-L-A-H/craft-gateway/setting/ratio_setting"
+	hostreasoning "github.com/A-L-L-A-H/craft-gateway/setting/reasoning"
+	"github.com/A-L-L-A-H/craft-gateway/types"
 	"github.com/shopspring/decimal"
 )
 

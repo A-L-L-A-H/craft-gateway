@@ -43,7 +43,7 @@ interface FooterProps {
   className?: string
 }
 
-const NEW_API_FOOTER_ATTRIBUTION_KEY = [
+const CRAFT_GATEWAY_FOOTER_ATTRIBUTION_KEY = [
   'footer',
   'new' + 'api',
   'projectAttributionSuffix',
@@ -130,14 +130,25 @@ function ProjectAttribution(props: { currentYear: number; inline?: boolean }) {
     <span className='text-muted-foreground/45'>
       &copy; {props.currentYear}{' '}
       <a
-        href='https://github.com/QuantumNous/new-api'
+        href='https://github.com/A-L-L-A-H/craft-gateway'
         target='_blank'
         rel='noopener noreferrer'
         className='text-foreground/70 hover:text-foreground font-medium transition-colors'
       >
-        {t('New API')}
+        {t('Craft Gateway')}
       </a>
-      . {t(NEW_API_FOOTER_ATTRIBUTION_KEY)}
+      . {t(CRAFT_GATEWAY_FOOTER_ATTRIBUTION_KEY)}{' '}
+      {/* AGPLv3 §7(b): a visible link to the original project must be kept in
+          a prominent about/legal/footer location. The upstream name is a
+          proper noun, so it is not translated. */}
+      <a
+        href='https://github.com/QuantumNous/new-api'
+        target='_blank'
+        rel='noopener noreferrer'
+        className='underline underline-offset-2 hover:text-foreground'
+      >
+        new-api
+      </a>
     </span>
   )
   if (props.inline) {
@@ -160,7 +171,7 @@ export function Footer(props: FooterProps) {
   } = useSystemConfig()
 
   const displayLogo = systemLogo || props.logo || '/logo.png'
-  const displayName = systemName || props.name || 'New API'
+  const displayName = systemName || props.name || 'Craft Gateway'
   const isDemoSiteMode = Boolean(demoSiteEnabled)
   const currentYear = new Date().getFullYear()
 

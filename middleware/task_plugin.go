@@ -17,18 +17,18 @@ import (
 	"unicode/utf8"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/constant"
-	"github.com/QuantumNous/new-api/dto"
-	"github.com/QuantumNous/new-api/i18n"
-	"github.com/QuantumNous/new-api/logger"
-	"github.com/QuantumNous/new-api/model"
-	pluginruntime "github.com/QuantumNous/new-api/pkg/jsplugin"
-	taskjsplugin "github.com/QuantumNous/new-api/relay/channel/task/jsplugin"
-	relayconstant "github.com/QuantumNous/new-api/relay/constant"
-	"github.com/QuantumNous/new-api/relay/requestplugin"
-	"github.com/QuantumNous/new-api/relaykit/types"
-	"github.com/QuantumNous/new-api/service"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/constant"
+	"github.com/A-L-L-A-H/craft-gateway/dto"
+	"github.com/A-L-L-A-H/craft-gateway/i18n"
+	"github.com/A-L-L-A-H/craft-gateway/logger"
+	"github.com/A-L-L-A-H/craft-gateway/model"
+	pluginruntime "github.com/A-L-L-A-H/craft-gateway/pkg/jsplugin"
+	taskjsplugin "github.com/A-L-L-A-H/craft-gateway/relay/channel/task/jsplugin"
+	relayconstant "github.com/A-L-L-A-H/craft-gateway/relay/constant"
+	"github.com/A-L-L-A-H/craft-gateway/relay/requestplugin"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/types"
+	"github.com/A-L-L-A-H/craft-gateway/service"
 	"github.com/gin-gonic/gin"
 )
 
@@ -1810,7 +1810,7 @@ func logTaskPluginChannelDecision(c *gin.Context, channel *model.Channel, modelN
 	switch channel.Type {
 	case constant.ChannelTypeTaskPlugin:
 		identityMode = "type59_setting"
-	case constant.ChannelTypeNewAPI:
+	case constant.ChannelTypeCraftGateway:
 		identityMode = "type60_setting"
 	}
 	logger.LogDebug(

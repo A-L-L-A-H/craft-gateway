@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/model"
-	relaycommon "github.com/QuantumNous/new-api/relay/common"
-	"github.com/QuantumNous/new-api/relaykit/dto"
-	"github.com/QuantumNous/new-api/relaykit/types"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/model"
+	relaycommon "github.com/A-L-L-A-H/craft-gateway/relay/common"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/dto"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/types"
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -139,7 +139,7 @@ func TestBillingSessionSubscriptionSettleOverrunSwitchesPlanAndRejects(t *testin
 	subA := seedSubscriptionPlanAndInstance(t, userID, planTotal, 0, false, time.Hour)
 	subB := seedSubscriptionPlanAndInstance(t, userID, planTotal, 0, false, 2*time.Hour)
 
-	runRequest := func(seq int) (*relaycommon.RelayInfo, *types.NewAPIError) {
+	runRequest := func(seq int) (*relaycommon.RelayInfo, *types.CraftGatewayError) {
 		c := newBillingTestContext(t)
 		info := &relaycommon.RelayInfo{
 			RequestId:       fmt.Sprintf("req-sub-overrun-%d", seq),

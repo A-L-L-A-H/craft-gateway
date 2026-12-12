@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/pkg/jsplugin"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/pkg/jsplugin"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -269,7 +269,7 @@ func TestBuiltInResponsesDecodersEchoChannelMappedAlias(t *testing.T) {
 	}
 }
 
-func TestBuiltInPluginsAddressNewAPIUpstreamOnNativeRoutes(t *testing.T) {
+func TestBuiltInPluginsAddressCraftGatewayUpstreamOnNativeRoutes(t *testing.T) {
 	generation := jsplugin.DefaultRegistry.Generation()
 	require.NotNil(t, generation)
 
@@ -395,7 +395,7 @@ func TestBuiltInPluginsAddressNewAPIUpstreamOnNativeRoutes(t *testing.T) {
 		t.Run(tc.key, func(t *testing.T) {
 			plugin, found := generation.Get(tc.key)
 			require.True(t, found)
-			require.True(t, plugin.Meta.SupportsUpstream(jsplugin.UpstreamKindNewAPI), "%s must declare new_api to be bindable to a New API channel", tc.key)
+			require.True(t, plugin.Meta.SupportsUpstream(jsplugin.UpstreamKindCraftGateway), "%s must declare new_api to be bindable to a Craft Gateway channel", tc.key)
 			call := func(hook string, args ...any) map[string]any {
 				value, err := plugin.Engine.Call(t.Context(), hook, args...)
 				require.NoError(t, err, hook)

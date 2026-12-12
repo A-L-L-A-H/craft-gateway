@@ -3,7 +3,7 @@ package common
 import (
 	"testing"
 
-	"github.com/QuantumNous/new-api/constant"
+	"github.com/A-L-L-A-H/craft-gateway/constant"
 	"github.com/stretchr/testify/assert"
 )
 

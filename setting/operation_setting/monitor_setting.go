@@ -5,7 +5,7 @@ import (
 	"os"
 	"strconv"
 
-	"github.com/QuantumNous/new-api/setting/config"
+	"github.com/A-L-L-A-H/craft-gateway/setting/config"
 )
 
 type MonitorSetting struct {

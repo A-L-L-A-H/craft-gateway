@@ -20,18 +20,18 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/constant"
-	"github.com/QuantumNous/new-api/dto"
-	"github.com/QuantumNous/new-api/logger"
-	"github.com/QuantumNous/new-api/model"
-	pluginruntime "github.com/QuantumNous/new-api/pkg/jsplugin"
-	"github.com/QuantumNous/new-api/pluginkit"
-	"github.com/QuantumNous/new-api/relay/channel"
-	"github.com/QuantumNous/new-api/relay/channel/task/taskcommon"
-	relaycommon "github.com/QuantumNous/new-api/relay/common"
-	kitdto "github.com/QuantumNous/new-api/relaykit/dto"
-	"github.com/QuantumNous/new-api/service"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/constant"
+	"github.com/A-L-L-A-H/craft-gateway/dto"
+	"github.com/A-L-L-A-H/craft-gateway/logger"
+	"github.com/A-L-L-A-H/craft-gateway/model"
+	pluginruntime "github.com/A-L-L-A-H/craft-gateway/pkg/jsplugin"
+	"github.com/A-L-L-A-H/craft-gateway/pluginkit"
+	"github.com/A-L-L-A-H/craft-gateway/relay/channel"
+	"github.com/A-L-L-A-H/craft-gateway/relay/channel/task/taskcommon"
+	relaycommon "github.com/A-L-L-A-H/craft-gateway/relay/common"
+	kitdto "github.com/A-L-L-A-H/craft-gateway/relaykit/dto"
+	"github.com/A-L-L-A-H/craft-gateway/service"
 	"github.com/gin-gonic/gin"
 )
 
@@ -1375,14 +1375,14 @@ func (a *TaskAdaptor) channelSetting() kitdto.ChannelSettings {
 }
 
 // applyUpstreamCredentials sets ctx.upstream together with the credentials
-// every driver hook reads. A New API channel (type 60) is another gateway:
+// every driver hook reads. A Craft Gateway channel (type 60) is another gateway:
 // the plugin must address its own prefixed native routes there, and the
 // channel key is that gateway's token, so it is sent as a Bearer header for
 // every auth type instead of running the plugin's vendor auth scheme.
 func (a *TaskAdaptor) applyUpstreamCredentials(ctx map[string]any, channelType int, key, proxy string) error {
 	a.applyChannelContext(ctx, channelType)
-	if channelType == constant.ChannelTypeNewAPI {
-		ctx["upstream"] = map[string]any{"kind": pluginruntime.UpstreamKindNewAPI}
+	if channelType == constant.ChannelTypeCraftGateway {
+		ctx["upstream"] = map[string]any{"kind": pluginruntime.UpstreamKindCraftGateway}
 		ctx["auth"] = map[string]any{"authHeader": "Bearer " + key}
 		ctx["authHeader"] = "Bearer " + key
 		ctx["apiKey"] = key
@@ -1423,7 +1423,7 @@ func (a *TaskAdaptor) applyUpstreamCredentials(ctx map[string]any, channelType i
 // serves (meta.channelTypes) the channel's raw other setting as channelOther.
 func (a *TaskAdaptor) applyChannelContext(ctx map[string]any, channelType int) {
 	ctx["config"] = map[string]any{}
-	if a.info == nil || !a.info.HasChannelMeta() || a.info.ChannelId == 0 || channelType == constant.ChannelTypeNewAPI {
+	if a.info == nil || !a.info.HasChannelMeta() || a.info.ChannelId == 0 || channelType == constant.ChannelTypeCraftGateway {
 		return
 	}
 	channel, err := model.CacheGetChannel(a.info.ChannelId)

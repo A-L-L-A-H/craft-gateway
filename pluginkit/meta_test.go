@@ -372,7 +372,7 @@ func TestRegistryValidatesChannelTypes(t *testing.T) {
 		{name: "zero rejected", channelTypes: []int{0}, wantErr: "positive channel types"},
 		{name: "negative rejected", channelTypes: []int{-1}, wantErr: "positive channel types"},
 		{name: "task plugin type rejected", channelTypes: []int{ChannelTypeTaskPlugin}, wantErr: "task plugin channel type"},
-		{name: "new api type rejected", channelTypes: []int{ChannelTypeNewAPI}, wantErr: "New API channel type"},
+		{name: "new api type rejected", channelTypes: []int{ChannelTypeCraftGateway}, wantErr: "Craft Gateway channel type"},
 		{name: "duplicates rejected", channelTypes: []int{1, 1}, wantErr: "must be unique"},
 	} {
 		t.Run(testCase.name, func(t *testing.T) {
@@ -655,7 +655,7 @@ func TestUpstreamsManifestContract(t *testing.T) {
 			require.NoError(t, err)
 			require.NoError(t, ValidateV1Meta(plugin.Meta))
 			assert.True(t, plugin.Meta.SupportsUpstream(UpstreamKindVendor))
-			assert.Equal(t, tc.newAPI, plugin.Meta.SupportsUpstream(UpstreamKindNewAPI))
+			assert.Equal(t, tc.newAPI, plugin.Meta.SupportsUpstream(UpstreamKindCraftGateway))
 		})
 	}
 }

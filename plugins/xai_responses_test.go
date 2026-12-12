@@ -9,16 +9,16 @@ import (
 	"testing"
 	"time"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/model"
-	"github.com/QuantumNous/new-api/pkg/billingexpr"
-	"github.com/QuantumNous/new-api/pkg/jsplugin"
-	builtinplugins "github.com/QuantumNous/new-api/plugins"
-	"github.com/QuantumNous/new-api/relay/channel"
-	taskplugin "github.com/QuantumNous/new-api/relay/channel/task/jsplugin"
-	relaycommon "github.com/QuantumNous/new-api/relay/common"
-	"github.com/QuantumNous/new-api/service"
-	"github.com/QuantumNous/new-api/setting/billing_setting"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/model"
+	"github.com/A-L-L-A-H/craft-gateway/pkg/billingexpr"
+	"github.com/A-L-L-A-H/craft-gateway/pkg/jsplugin"
+	builtinplugins "github.com/A-L-L-A-H/craft-gateway/plugins"
+	"github.com/A-L-L-A-H/craft-gateway/relay/channel"
+	taskplugin "github.com/A-L-L-A-H/craft-gateway/relay/channel/task/jsplugin"
+	relaycommon "github.com/A-L-L-A-H/craft-gateway/relay/common"
+	"github.com/A-L-L-A-H/craft-gateway/service"
+	"github.com/A-L-L-A-H/craft-gateway/setting/billing_setting"
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -162,7 +162,7 @@ func TestXAIModeratedVideoKeepsItsCharge(t *testing.T) {
 				return
 			}
 			// The native status route answers with xAI's own result, usage
-			// included, and a downstream New API gateway polling it settles
+			// included, and a downstream Craft Gateway gateway polling it settles
 			// on the same facts.
 			var data any
 			require.NoError(t, common.UnmarshalJsonStr(tc.body, &data))

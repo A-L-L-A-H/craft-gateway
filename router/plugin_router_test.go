@@ -22,16 +22,16 @@ import (
 	"testing/iotest"
 	"time"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/constant"
-	"github.com/QuantumNous/new-api/controller"
-	"github.com/QuantumNous/new-api/i18n"
-	"github.com/QuantumNous/new-api/middleware"
-	"github.com/QuantumNous/new-api/model"
-	"github.com/QuantumNous/new-api/pkg/jsplugin"
-	"github.com/QuantumNous/new-api/pluginkit"
-	"github.com/QuantumNous/new-api/plugins"
-	"github.com/QuantumNous/new-api/setting/operation_setting"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/constant"
+	"github.com/A-L-L-A-H/craft-gateway/controller"
+	"github.com/A-L-L-A-H/craft-gateway/i18n"
+	"github.com/A-L-L-A-H/craft-gateway/middleware"
+	"github.com/A-L-L-A-H/craft-gateway/model"
+	"github.com/A-L-L-A-H/craft-gateway/pkg/jsplugin"
+	"github.com/A-L-L-A-H/craft-gateway/pluginkit"
+	"github.com/A-L-L-A-H/craft-gateway/plugins"
+	"github.com/A-L-L-A-H/craft-gateway/setting/operation_setting"
 	"github.com/gin-contrib/gzip"
 	"github.com/gin-gonic/gin"
 	"github.com/glebarez/sqlite"
@@ -1279,11 +1279,11 @@ func TestSecurityRoutesDisableCachingBeforeAuthentication(t *testing.T) {
 	}
 }
 
-// pluginkit.NewAPIReservedKeys lists the keys whose /{key} collides with a
+// pluginkit.CraftGatewayReservedKeys lists the keys whose /{key} collides with a
 // host path: api, the first segment of each route SetRouter registers before
 // the plugin router and of each reserved route namespace, and the prefixes
 // built-in plugins own.
-func TestNewAPIReservedKeysMatchHostRoutes(t *testing.T) {
+func TestCraftGatewayReservedKeysMatchHostRoutes(t *testing.T) {
 	outer := gin.New()
 	SetApiRouter(outer)
 	SetDashboardRouter(outer)
@@ -1330,5 +1330,5 @@ func TestNewAPIReservedKeysMatchHostRoutes(t *testing.T) {
 			}
 		}
 	}
-	assert.Equal(t, slices.Sorted(maps.Keys(keys)), pluginkit.NewAPIReservedKeys())
+	assert.Equal(t, slices.Sorted(maps.Keys(keys)), pluginkit.CraftGatewayReservedKeys())
 }

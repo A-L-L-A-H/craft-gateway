@@ -13,9 +13,9 @@ import (
 
 	"github.com/MoeForge/moego/ojson"
 	"github.com/MoeForge/moego/regexp"
-	"github.com/QuantumNous/new-api/common"
-	kitreasoning "github.com/QuantumNous/new-api/relaykit/relayconvert/reasoning"
-	"github.com/QuantumNous/new-api/relaykit/types"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	kitreasoning "github.com/A-L-L-A-H/craft-gateway/relaykit/relayconvert/reasoning"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/types"
 	"github.com/samber/lo"
 )
 
@@ -133,7 +133,7 @@ func AsParamOverrideReturnError(err error) (*ParamOverrideReturnError, bool) {
 	return nil, false
 }
 
-func NewAPIErrorFromParamOverride(err *ParamOverrideReturnError) *types.NewAPIError {
+func CraftGatewayErrorFromParamOverride(err *ParamOverrideReturnError) *types.CraftGatewayError {
 	if err == nil {
 		return types.NewError(
 			errors.New("param override return error is nil"),
@@ -162,7 +162,7 @@ func NewAPIErrorFromParamOverride(err *ParamOverrideReturnError) *types.NewAPIEr
 		message = "request blocked by param override"
 	}
 
-	opts := make([]types.NewAPIErrorOptions, 0, 1)
+	opts := make([]types.CraftGatewayErrorOptions, 0, 1)
 	if err.SkipRetry {
 		opts = append(opts, types.ErrOptionWithSkipRetry())
 	}

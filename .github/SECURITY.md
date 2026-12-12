@@ -33,19 +33,19 @@ Submit a [private report](#how-to-report) only when you can show concrete securi
 
 ### Midjourney images can be viewed without signing in
 
-New API lets anyone who has the image link or knows the task ID on that instance view the corresponding image without an account or API key. Keep this in mind when sharing links or task IDs. Turning off `MjForwardUrlEnabled` changes the URL returned to clients; it does not make images private.
+Craft Gateway lets anyone who has the image link or knows the task ID on that instance view the corresponding image without an account or API key. Keep this in mind when sharing links or task IDs. Turning off `MjForwardUrlEnabled` changes the URL returned to clients; it does not make images private.
 
 This behavior covers viewing the image only. For example, if an unauthenticated caller can also read the task’s private details or modify the task, please report that separately.
 
 ### Site content published by the root role
 
-The New API `root` role can publish site content through settings designed for that purpose. For example, the About page supports HTML. A report that only shows this content rendering as intended for visitors does not establish an XSS vulnerability.
+The Craft Gateway `root` role can publish site content through settings designed for that purpose. For example, the About page supports HTML. A report that only shows this content rendering as intended for visitors does not establish an XSS vulnerability.
 
 Please report cases where someone without permission can control the published content, or where the content bypasses an intended restriction such as HTML sanitization or iframe isolation. Support for HTML does not imply support for arbitrary scripts.
 
 ### Subscription management by the admin role
 
-The New API `admin` role has full management access to subscription plans and user subscriptions under `/api/subscription/admin/*`. This includes creating, updating, and toggling plans, listing, binding, invalidating, and deleting user subscriptions, resetting quota usage for all active subscribers of a plan, and resetting subscriptions for an individual user.
+The Craft Gateway `admin` role has full management access to subscription plans and user subscriptions under `/api/subscription/admin/*`. This includes creating, updating, and toggling plans, listing, binding, invalidating, and deleting user subscriptions, resetting quota usage for all active subscribers of a plan, and resetting subscriptions for an individual user.
 
 By design, these endpoints require `AdminAuth()` and do not enforce `canManageTargetRole`. An `admin` can manage and reset subscriptions across all accounts, including their own account, peer `admin` accounts, and higher-privileged accounts such as `root`. Plan-defined group changes (`upgrade_group` and `downgrade_group`) triggered by binding or managing a subscription are also expected. Reports claiming only that `/api/subscription/admin/*` lacks target-role hierarchy checks (including comparisons with `controller/user.go` or `CVE-2026-64866`) are expected behavior and will be closed without review.
 
@@ -59,7 +59,7 @@ We take security vulnerability reports very seriously. Before opening an advisor
 
 **Do NOT** report security vulnerabilities in public GitHub Issues.
 
-To report a security issue, please use the GitHub Security Advisories tab to "[Open a draft security advisory](https://github.com/QuantumNous/new-api/security/advisories/new)". This is the preferred method as it provides a built-in private communication channel.
+To report a security issue, please use the GitHub Security Advisories tab to "[Open a draft security advisory](https://github.com/A-L-L-A-H/craft-gateway/security/advisories/new)". This is the preferred method as it provides a built-in private communication channel.
 
 Alternatively, you can report via email:
 
@@ -88,7 +88,7 @@ To help us understand and resolve the issue more quickly, please include the fol
 
 ## Security Best Practices
 
-When deploying and using New API, we recommend following these security best practices:
+When deploying and using Craft Gateway, we recommend following these security best practices:
 
 ### Deployment Security
 

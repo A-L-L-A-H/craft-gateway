@@ -12,14 +12,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/constant"
-	"github.com/QuantumNous/new-api/model"
-	pluginruntime "github.com/QuantumNous/new-api/pkg/jsplugin"
-	"github.com/QuantumNous/new-api/relay/channel"
-	relaycommon "github.com/QuantumNous/new-api/relay/common"
-	"github.com/QuantumNous/new-api/relaykit/dto"
-	"github.com/QuantumNous/new-api/service"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/constant"
+	"github.com/A-L-L-A-H/craft-gateway/model"
+	pluginruntime "github.com/A-L-L-A-H/craft-gateway/pkg/jsplugin"
+	"github.com/A-L-L-A-H/craft-gateway/relay/channel"
+	relaycommon "github.com/A-L-L-A-H/craft-gateway/relay/common"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/dto"
+	"github.com/A-L-L-A-H/craft-gateway/service"
 	"github.com/gin-gonic/gin"
 	"github.com/glebarez/sqlite"
 	"github.com/stretchr/testify/assert"
@@ -386,7 +386,7 @@ func TestForeignOrMisplacedCredentialsNeverLeave(t *testing.T) {
 		channelType int
 	}{
 		"another plugin's credential":       {key: taskCredentialLine(t, "someone-else", "tok-1", "acct-1", 0), channelType: constant.ChannelTypeTaskPlugin},
-		"a credential on a New API channel": {key: taskCredentialLine(t, "task-cred-owner", "tok-1", "acct-1", 0), channelType: constant.ChannelTypeNewAPI},
+		"a credential on a Craft Gateway channel": {key: taskCredentialLine(t, "task-cred-owner", "tok-1", "acct-1", 0), channelType: constant.ChannelTypeCraftGateway},
 	} {
 		t.Run(name, func(t *testing.T) {
 			info := credentialTaskInfo(upstream.URL, tc.key, tc.channelType)
@@ -410,11 +410,11 @@ func TestStaticKeysKeepTheirBehavior(t *testing.T) {
 	useCredentialTestDB(t, &model.Channel{})
 	plugin := registerCredentialTaskPlugin(t, "task-cred-static")
 	upstream := newTaskUpstream(t)
-	for _, channelType := range []int{constant.ChannelTypeTaskPlugin, constant.ChannelTypeNewAPI} {
+	for _, channelType := range []int{constant.ChannelTypeTaskPlugin, constant.ChannelTypeCraftGateway} {
 		info := credentialTaskInfo(upstream.URL, "sk-static", channelType)
 		adaptor := New(plugin)
 		adaptor.Init(info)
-		resp, err := adaptor.FetchTask(upstream.URL, "sk-static", &model.Task{PrivateData: model.TaskPrivateData{UpstreamTaskID: "up-" + map[int]string{constant.ChannelTypeTaskPlugin: "61", constant.ChannelTypeNewAPI: "60"}[channelType]}}, "")
+		resp, err := adaptor.FetchTask(upstream.URL, "sk-static", &model.Task{PrivateData: model.TaskPrivateData{UpstreamTaskID: "up-" + map[int]string{constant.ChannelTypeTaskPlugin: "61", constant.ChannelTypeCraftGateway: "60"}[channelType]}}, "")
 		require.NoError(t, err)
 		_ = resp.Body.Close()
 	}
@@ -427,7 +427,7 @@ func TestStaticKeysKeepTheirBehavior(t *testing.T) {
 
 	gateway := upstream.sent(t, "/tasks/up-60")
 	assert.Equal(t, "Bearer sk-static", gateway.Header.Get("X-Seen-Auth"))
-	assert.Empty(t, gateway.Header.Get("X-Signature"), "a New API channel is another gateway, never signed")
+	assert.Empty(t, gateway.Header.Get("X-Signature"), "a Craft Gateway channel is another gateway, never signed")
 	assert.NotContains(t, gateway.RawQuery, "signed")
 }
 

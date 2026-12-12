@@ -4,9 +4,9 @@ import (
 	"net/http"
 	"testing"
 
-	relaycommon "github.com/QuantumNous/new-api/relay/common"
-	"github.com/QuantumNous/new-api/relaykit/types"
-	"github.com/QuantumNous/new-api/service"
+	relaycommon "github.com/A-L-L-A-H/craft-gateway/relay/common"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/types"
+	"github.com/A-L-L-A-H/craft-gateway/service"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -38,7 +38,7 @@ func TestParamOverrideFailureClassification(t *testing.T) {
 			_, err := relaycommon.ApplyParamOverride([]byte(tc.body), tc.override, nil)
 			require.Error(t, err)
 
-			apiErr := newAPIErrorFromParamOverride(err)
+			apiErr := craftGatewayErrorFromParamOverride(err)
 
 			assert.Equal(t, tc.code, apiErr.GetErrorCode())
 			assert.Equal(t, tc.status, apiErr.StatusCode)

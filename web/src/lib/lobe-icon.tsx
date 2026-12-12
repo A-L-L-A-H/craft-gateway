@@ -37,8 +37,21 @@ import {
 import sglangLogo from '@/assets/brand-icons/sglang.svg'
 import { IconSub2api } from '@/assets/custom/icon-sub2api'
 import { IconWan } from '@/assets/custom/icon-wan'
+import { Logo } from '@/assets/logo'
 
 const CUSTOM_ICONS: Record<string, ComponentType<{ size?: number }>> = {
+  // Craft Gateway is this product, so it has no @lobehub/icons entry; it
+  // renders the product mark instead of falling back to a letter badge.
+  CraftGateway: (props) => <Logo width={props.size ?? 20} height={props.size ?? 20} />,
+  // Advanced Custom is a channel type, not a vendor with an icon set.
+  AdvancedCustom: (props) => (
+    <div
+      className='bg-muted text-muted-foreground flex items-center justify-center rounded-full text-xs font-medium'
+      style={{ width: props.size ?? 20, height: props.size ?? 20 }}
+    >
+      AC
+    </div>
+  ),
   SGLang: (props) => (
     <img
       src={sglangLogo}

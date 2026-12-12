@@ -4,8 +4,8 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/model"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/model"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

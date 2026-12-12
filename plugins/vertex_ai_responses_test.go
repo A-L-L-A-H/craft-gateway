@@ -6,10 +6,10 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/pkg/jsplugin"
-	builtinplugins "github.com/QuantumNous/new-api/plugins"
-	"github.com/QuantumNous/new-api/relay"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/pkg/jsplugin"
+	builtinplugins "github.com/A-L-L-A-H/craft-gateway/plugins"
+	"github.com/A-L-L-A-H/craft-gateway/relay"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -205,11 +205,11 @@ func decodePluginValue(t *testing.T, value any) map[string]any {
 	return decoded
 }
 
-// A New API channel reaches Vertex AI through another gateway's /vertex-ai
+// A Craft Gateway channel reaches Vertex AI through another gateway's /vertex-ai
 // route, which runs the request in the gateway's own project. Operation names
 // carry the caller's path and the gateway task id, never the gateway's project,
 // and fetchPredictOperation on such a name reads that gateway task.
-func TestVertexAIThroughNewAPIGateway(t *testing.T) {
+func TestVertexAIThroughCraftGatewayGateway(t *testing.T) {
 	source, err := builtinplugins.Source("vertex-ai")
 	require.NoError(t, err)
 	plugin, err := jsplugin.NewRegistry().RegisterFactory(source, jsplugin.Options{Key: "vertex-ai"})
@@ -403,7 +403,7 @@ func TestVertexAIOmniBuildSubmitRequest(t *testing.T) {
 	_, err = call(map[string]any{"upstreamModel": omni, "authHeader": "Bearer t", "auth": map[string]any{"authHeader": "Bearer t", "projectId": "p"}, "requestBody": map[string]any{"prompt": "x", "resolution": "2k"}})
 	assert.ErrorContains(t, err, "resolution must be one of 360p")
 	_, err = call(map[string]any{"upstreamModel": omni, "upstream": map[string]any{"kind": "new_api"}, "authHeader": "Bearer t", "auth": map[string]any{}, "requestBody": map[string]any{"prompt": "x"}})
-	assert.ErrorContains(t, err, "New API gateway")
+	assert.ErrorContains(t, err, "Craft Gateway gateway")
 }
 
 func TestVertexAIOmniQueryAndParse(t *testing.T) {

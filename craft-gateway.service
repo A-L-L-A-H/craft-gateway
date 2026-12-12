@@ -1,0 +1,18 @@
+# File path: /etc/systemd/system/craft-gateway.service
+# sudo systemctl daemon-reload
+# sudo systemctl start craft-gateway
+# sudo systemctl enable craft-gateway
+# sudo systemctl status craft-gateway
+[Unit]
+Description=Craft Gateway Service
+After=network.target
+
+[Service]
+User=ubuntu  # 注意修改用户名
+WorkingDirectory=/path/to/craft-gateway  # 注意修改路径
+ExecStart=/path/to/craft-gateway/craft-gateway --port 3000 --log-dir /path/to/craft-gateway/logs  # 注意修改路径和端口号
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

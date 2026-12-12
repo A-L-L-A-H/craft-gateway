@@ -6,9 +6,9 @@ import (
 	"slices"
 	"strconv"
 
-	"github.com/QuantumNous/new-api/model"
-	"github.com/QuantumNous/new-api/pkg/jsplugin"
-	"github.com/QuantumNous/new-api/setting/operation_setting"
+	"github.com/A-L-L-A-H/craft-gateway/model"
+	"github.com/A-L-L-A-H/craft-gateway/pkg/jsplugin"
+	"github.com/A-L-L-A-H/craft-gateway/setting/operation_setting"
 )
 
 // PluginBalanceUSD is a balance result in USD for the balance column: USD as it is,

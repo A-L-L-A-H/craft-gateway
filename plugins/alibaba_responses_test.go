@@ -11,16 +11,16 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/constant"
-	"github.com/QuantumNous/new-api/model"
-	"github.com/QuantumNous/new-api/pkg/billingexpr"
-	"github.com/QuantumNous/new-api/pkg/jsplugin"
-	builtinplugins "github.com/QuantumNous/new-api/plugins"
-	"github.com/QuantumNous/new-api/relay"
-	relaychannel "github.com/QuantumNous/new-api/relay/channel"
-	taskplugin "github.com/QuantumNous/new-api/relay/channel/task/jsplugin"
-	relaycommon "github.com/QuantumNous/new-api/relay/common"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/constant"
+	"github.com/A-L-L-A-H/craft-gateway/model"
+	"github.com/A-L-L-A-H/craft-gateway/pkg/billingexpr"
+	"github.com/A-L-L-A-H/craft-gateway/pkg/jsplugin"
+	builtinplugins "github.com/A-L-L-A-H/craft-gateway/plugins"
+	"github.com/A-L-L-A-H/craft-gateway/relay"
+	relaychannel "github.com/A-L-L-A-H/craft-gateway/relay/channel"
+	taskplugin "github.com/A-L-L-A-H/craft-gateway/relay/channel/task/jsplugin"
+	relaycommon "github.com/A-L-L-A-H/craft-gateway/relay/common"
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -1088,7 +1088,7 @@ func TestAlibabaInterleavedStreamOutcomes(t *testing.T) {
 
 	t.Run("an earlier gateway answers with JSON", func(t *testing.T) {
 		body := `{"request_id":"r","output":{"finished":true,"choices":[{"finish_reason":"stop","message":{"role":"assistant","content":[{"text":"step"},{"image":"https://cdn.example/1.png"},{"image":"https://cdn.example/2.png"}]}}]},"usage":{"image_count":2}}`
-		_, _, parsed, relayed := submit(t, constant.ChannelTypeNewAPI, "application/json", body)
+		_, _, parsed, relayed := submit(t, constant.ChannelTypeCraftGateway, "application/json", body)
 		assert.Empty(t, relayed, "the presenter answers the client")
 		assert.Equal(t, "SUCCESS", parsed.Immediate.Status)
 		assert.Equal(t, map[string]any{"image_count": float64(2)}, parsed.Immediate.UsageFacts)

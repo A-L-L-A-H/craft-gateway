@@ -4,9 +4,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/pkg/jsplugin"
-	builtinplugins "github.com/QuantumNous/new-api/plugins"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/pkg/jsplugin"
+	builtinplugins "github.com/A-L-L-A-H/craft-gateway/plugins"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -61,11 +61,11 @@ func TestViduMetadataCannotChangeWhatIsBilled(t *testing.T) {
 	assert.Equal(t, float64(7), body["seed"])
 }
 
-// A New API channel reaches Vidu through another gateway's /vidu routes. The
+// A Craft Gateway channel reaches Vidu through another gateway's /vidu routes. The
 // gateway rebuilds the request this driver sent, so Vidu receives one body and
 // both gateways bill the same facts, and the gateway's task reads back as the
 // same state and credits.
-func TestViduThroughNewAPIGateway(t *testing.T) {
+func TestViduThroughCraftGatewayGateway(t *testing.T) {
 	source, err := builtinplugins.Source("vidu")
 	require.NoError(t, err)
 	plugin, err := jsplugin.NewRegistry().RegisterFactory(source, jsplugin.Options{Key: "vidu"})

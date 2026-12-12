@@ -8,7 +8,7 @@ package model
 import (
 	"strings"
 
-	"github.com/QuantumNous/new-api/relaykit/dto"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/dto"
 )
 
 func legacyDallePricingRules(name string) []LegacyPricingRule {

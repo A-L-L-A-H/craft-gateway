@@ -1,6 +1,6 @@
 package common
 
-import "github.com/QuantumNous/new-api/constant"
+import "github.com/A-L-L-A-H/craft-gateway/constant"
 
 const defaultAnonymousRequestBodyLimitKB = 512
 

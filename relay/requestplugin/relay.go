@@ -12,17 +12,17 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/QuantumNous/new-api/common"
-	"github.com/QuantumNous/new-api/constant"
-	"github.com/QuantumNous/new-api/dto"
-	"github.com/QuantumNous/new-api/i18n"
-	"github.com/QuantumNous/new-api/logger"
-	"github.com/QuantumNous/new-api/pkg/jsplugin"
-	"github.com/QuantumNous/new-api/pkg/requestpatch"
-	relaycommon "github.com/QuantumNous/new-api/relay/common"
-	"github.com/QuantumNous/new-api/relaykit/types"
-	"github.com/QuantumNous/new-api/service"
-	"github.com/QuantumNous/new-api/setting/request_plugin_setting"
+	"github.com/A-L-L-A-H/craft-gateway/common"
+	"github.com/A-L-L-A-H/craft-gateway/constant"
+	"github.com/A-L-L-A-H/craft-gateway/dto"
+	"github.com/A-L-L-A-H/craft-gateway/i18n"
+	"github.com/A-L-L-A-H/craft-gateway/logger"
+	"github.com/A-L-L-A-H/craft-gateway/pkg/jsplugin"
+	"github.com/A-L-L-A-H/craft-gateway/pkg/requestpatch"
+	relaycommon "github.com/A-L-L-A-H/craft-gateway/relay/common"
+	"github.com/A-L-L-A-H/craft-gateway/relaykit/types"
+	"github.com/A-L-L-A-H/craft-gateway/service"
+	"github.com/A-L-L-A-H/craft-gateway/setting/request_plugin_setting"
 
 	"github.com/gin-gonic/gin"
 	"github.com/tidwall/gjson"
@@ -45,7 +45,7 @@ func planOf(c *gin.Context) *Plan {
 // for RelayInfo.SetRequestPluginIngress. When an instance in scope may report
 // the request, it starts capturing the response for Report; Reply starts it
 // for those a channel attempt brings.
-func Ingress(c *gin.Context, format types.RelayFormat) ([]relaycommon.RequestPluginStep, []relaycommon.RequestPluginRecord, *types.NewAPIError) {
+func Ingress(c *gin.Context, format types.RelayFormat) ([]relaycommon.RequestPluginStep, []relaycommon.RequestPluginRecord, *types.CraftGatewayError) {
 	plan := NewPlan()
 	if plan == nil {
 		return nil, nil, nil
@@ -62,7 +62,7 @@ func Ingress(c *gin.Context, format types.RelayFormat) ([]relaycommon.RequestPlu
 // routed to. changed reports a patched body, which the caller decodes
 // again. It returns the audit steps and the public record for
 // RelayInfo.SetRequestPluginIngress.
-func SubmitIngress(c *gin.Context, format types.RelayFormat, model string) (bool, []relaycommon.RequestPluginStep, []relaycommon.RequestPluginRecord, *types.NewAPIError) {
+func SubmitIngress(c *gin.Context, format types.RelayFormat, model string) (bool, []relaycommon.RequestPluginStep, []relaycommon.RequestPluginRecord, *types.CraftGatewayError) {
 	plan := NewPlan()
 	if plan == nil {
 		return false, nil, nil, nil
@@ -71,7 +71,7 @@ func SubmitIngress(c *gin.Context, format types.RelayFormat, model string) (bool
 	return plan.ingress(c, format, model)
 }
 
-func (p *Plan) ingress(c *gin.Context, format types.RelayFormat, model string) (bool, []relaycommon.RequestPluginStep, []relaycommon.RequestPluginRecord, *types.NewAPIError) {
+func (p *Plan) ingress(c *gin.Context, format types.RelayFormat, model string) (bool, []relaycommon.RequestPluginStep, []relaycommon.RequestPluginRecord, *types.CraftGatewayError) {
 	c.Set(planContextKey, p)
 	group := requestGroup(c)
 	p.capture(c, group, model, 0, nil)
@@ -124,7 +124,7 @@ type submission struct {
 // attempt starts from the body the request's ingress left. changed reports
 // that the stored body differs from the one the previous attempt read,
 // which the caller decodes again.
-func TaskAttempt(c *gin.Context, info *relaycommon.RelayInfo) (bool, *types.NewAPIError) {
+func TaskAttempt(c *gin.Context, info *relaycommon.RelayInfo) (bool, *types.CraftGatewayError) {
 	plan := planOf(c)
 	if plan == nil || plan.submission == nil {
 		return false, nil
@@ -169,7 +169,7 @@ func TaskAttempt(c *gin.Context, info *relaycommon.RelayInfo) (bool, *types.NewA
 // only stop the request. A body that is not JSON, such as a multipart body
 // the plugin built, is recorded as unchecked. It returns a reader of the
 // same bytes.
-func TaskEgress(c *gin.Context, info *relaycommon.RelayInfo, body io.Reader) (io.Reader, *types.NewAPIError) {
+func TaskEgress(c *gin.Context, info *relaycommon.RelayInfo, body io.Reader) (io.Reader, *types.CraftGatewayError) {
 	plan := planOf(c)
 	if plan == nil {
 		return body, nil
@@ -202,7 +202,7 @@ func TaskEgress(c *gin.Context, info *relaycommon.RelayInfo, body io.Reader) (io
 
 // TaskError is the task error of a request plugin's rejection or failure:
 // a local error, which never counts against the channel.
-func TaskError(apiErr *types.NewAPIError) *dto.TaskError {
+func TaskError(apiErr *types.CraftGatewayError) *dto.TaskError {
 	if apiErr == nil {
 		return nil
 	}
@@ -270,7 +270,7 @@ func (b stageBody) replace(c *gin.Context, patched []byte) error {
 // storeBodyError is the error of a patched body that could not be stored:
 // 413 when the patch made it larger than the request body limit, as for a
 // client body over it.
-func storeBodyError(err error) *types.NewAPIError {
+func storeBodyError(err error) *types.CraftGatewayError {
 	if errors.Is(err, common.ErrRequestBodyTooLarge) {
 		return types.NewErrorWithStatusCode(err, types.ErrorCodeReadRequestBodyFailed, http.StatusRequestEntityTooLarge, types.ErrOptionWithSkipRetry())
 	}
@@ -309,7 +309,7 @@ func replaceStoredBody(c *gin.Context, body []byte) error {
 // if none. It returns the reasoning.set to apply the way an @effort modifier
 // applies, or nil when there is none or the effort the client or a modifier
 // set stands.
-func Request(c *gin.Context, info *relaycommon.RelayInfo, modifierEffort string) (*requestpatch.Effect, *types.NewAPIError) {
+func Request(c *gin.Context, info *relaycommon.RelayInfo, modifierEffort string) (*requestpatch.Effect, *types.CraftGatewayError) {
 	plan := planOf(c)
 	if plan == nil {
 		return nil, nil
@@ -350,7 +350,7 @@ var attemptStages = []struct {
 // upstream JSON body of a channel attempt, before the channel param
 // override, which has the last word. It returns the body for the override;
 // the header.patch effects wait on info for ApplyHeaderOverride.
-func Outbound(c *gin.Context, info *relaycommon.RelayInfo, body []byte) ([]byte, *types.NewAPIError) {
+func Outbound(c *gin.Context, info *relaycommon.RelayInfo, body []byte) ([]byte, *types.CraftGatewayError) {
 	plan := planOf(c)
 	if plan == nil {
 		return body, nil
@@ -379,7 +379,7 @@ func Outbound(c *gin.Context, info *relaycommon.RelayInfo, body []byte) ([]byte,
 // Egress runs the egress stage on the final upstream JSON body of a channel
 // attempt, after the channel param override. It changes nothing; an
 // instance can only stop the request.
-func Egress(c *gin.Context, info *relaycommon.RelayInfo, body []byte) *types.NewAPIError {
+func Egress(c *gin.Context, info *relaycommon.RelayInfo, body []byte) *types.CraftGatewayError {
 	plan := planOf(c)
 	if plan == nil {
 		return nil
@@ -397,7 +397,7 @@ func Egress(c *gin.Context, info *relaycommon.RelayInfo, body []byte) *types.New
 // channel, or a body that is not JSON (storage nil). Each late ingress and
 // outbound instance in scope is recorded as unchecked and does not run;
 // egress checks the stored body when it is JSON.
-func PassThrough(c *gin.Context, info *relaycommon.RelayInfo, storage common.BodyStorage) *types.NewAPIError {
+func PassThrough(c *gin.Context, info *relaycommon.RelayInfo, storage common.BodyStorage) *types.CraftGatewayError {
 	plan := planOf(c)
 	if plan == nil {
 		return nil
@@ -480,7 +480,7 @@ func auditSteps(outcome Outcome) []relaycommon.RequestPluginStep {
 // settle logs the failed steps and turns a rejection or a failure that stops
 // the request into the client error. Neither the log nor a failure carries plugin text;
 // a rejection shows the plugin's message.
-func settle(c *gin.Context, outcome Outcome) *types.NewAPIError {
+func settle(c *gin.Context, outcome Outcome) *types.CraftGatewayError {
 	for _, step := range outcome.Steps {
 		if step.Error != "" {
 			logger.LogWarn(c, common.LogText("request plugin instance %s (%s) failed at %s: %s", step.Instance, step.Plugin, step.Stage, step.Error))
