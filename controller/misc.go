@@ -3,6 +3,7 @@ package controller
 import (
 	"errors"
 	"fmt"
+	"net"
 	"net/http"
 	"net/url"
 	"strings"
@@ -39,8 +40,93 @@ func TestStatus(c *gin.Context) {
 	return
 }
 
-func GetStatus(c *gin.Context) {
+// publicServerAddress returns the address the gateway should advertise to
+// clients that build an API base URL from it.
+//
+// ServerAddress defaults to "http://localhost:3000" — the in-container
+// address — which is meaningless (and leaks the internal layout) to anybody
+// reading /api/status from outside. When it still holds that default we
+// derive the public origin from the request instead, so the key-generation
+// UI shows a URL the user can actually paste into a client.
+func publicServerAddress(c *gin.Context) string {
+	configured := strings.TrimSpace(system_setting.ServerAddress)
+	if configured != "" && !isLoopbackAddress(configured) {
+		return configured
+	}
+	if origin := requestOrigin(c); origin != "" {
+		return origin
+	}
+	return configured
+}
 
+// isLoopbackAddress reports whether addr points at the local machine.
+func isLoopbackAddress(addr string) bool {
+	u, err := url.Parse(addr)
+	if err != nil || u.Host == "" {
+		return false
+	}
+	host := u.Hostname()
+	if host == "localhost" || host == "127.0.0.1" || host == "::1" {
+		return true
+	}
+	return strings.HasPrefix(host, "127.")
+}
+
+// requestOrigin rebuilds the public origin of the current request, honouring
+// the reverse-proxy headers the deployment already sets.
+func requestOrigin(c *gin.Context) string {
+	if c == nil || c.Request == nil {
+		return ""
+	}
+	scheme := "http"
+	if c.Request.TLS != nil {
+		scheme = "https"
+	}
+	if proto := c.GetHeader("X-Forwarded-Proto"); proto != "" {
+		if first := strings.TrimSpace(strings.Split(proto, ",")[0]); first != "" {
+			scheme = first
+		}
+	}
+	host := c.Request.Host
+	if forwarded := c.GetHeader("X-Forwarded-Host"); forwarded != "" {
+		if first := strings.TrimSpace(strings.Split(forwarded, ",")[0]); first != "" {
+			host = first
+		}
+	}
+	if host == "" {
+		return ""
+	}
+	return scheme + "://" + host
+}
+
+// publicRPID returns the WebAuthn relying-party id to advertise. A configured
+// id is returned unchanged. Otherwise the request host is used, so the browser
+// is never told to expect a passkey on "localhost" when the user reached the
+// gateway through its real domain.
+func publicRPID(c *gin.Context, configured string) string {
+	if trimmed := strings.TrimSpace(configured); trimmed != "" && !isLoopbackHost(trimmed) {
+		return trimmed
+	}
+	if c != nil && c.Request != nil {
+		if host := strings.TrimSpace(c.Request.Host); host != "" {
+			if h, _, err := net.SplitHostPort(host); err == nil {
+				host = h
+			}
+			if host != "" && !isLoopbackHost(host) {
+				return host
+			}
+		}
+	}
+	return configured
+}
+
+// isLoopbackHost reports whether host names the local machine.
+func isLoopbackHost(host string) bool {
+	return host == "localhost" || host == "127.0.0.1" || host == "::1" ||
+		strings.HasPrefix(host, "127.")
+}
+
+func GetStatus(c *gin.Context) {
 	cs := console_setting.GetConsoleSetting()
 	passkeySetting := system_setting.PasskeySettingsSnapshot()
 	common.OptionMapRWMutex.RLock()
@@ -64,11 +150,13 @@ func GetStatus(c *gin.Context) {
 		"telegram_bot_name":           common.TelegramBotName,
 		"theme":                       "default",
 		"system_name":                 common.SystemName,
+		"brand_name":                  common.DisplayNameForRequest(c.Request),
+		"brand_tagline":               common.TaglineForRequest(c.Request),
 		"logo":                        common.Logo,
 		"footer_html":                 common.Footer,
 		"wechat_qrcode":               common.WeChatAccountQRCodeImageURL,
 		"wechat_login":                common.WeChatAuthEnabled,
-		"server_address":              system_setting.ServerAddress,
+		"server_address":              publicServerAddress(c),
 		"turnstile_check":             common.TurnstileCheckEnabled,
 		"turnstile_site_key":          common.TurnstileSiteKey,
 		"docs_link":                   operation_setting.GetGeneralSetting().DocsLink,
@@ -115,7 +203,7 @@ func GetStatus(c *gin.Context) {
 		"oidc_display_name":           system_setting.GetOIDCSettings().GetEffectiveDisplayName(),
 		"passkey_login":               passkeySetting.Enabled,
 		"passkey_display_name":        passkeySetting.RPDisplayName,
-		"passkey_rp_id":               passkeySetting.EffectiveRPID(),
+		"passkey_rp_id":               publicRPID(c, passkeySetting.EffectiveRPID()),
 		"passkey_rp_ids":              passkeySetting.RelyingPartyIDs(),
 		"passkey_allow_insecure":      passkeySetting.AllowInsecureOrigin,
 		"passkey_user_verification":   passkeySetting.UserVerification,

@@ -1,5 +1,6 @@
 /*
-Copyright (C) 2023-2026 QuantumNous
+Copyright (C) 2023-2026 A-L-L-A-H
+CRAFT — GATEWAY — E-ISP
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU Affero General Public License as
@@ -14,7 +15,7 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-For commercial licensing, please contact support@quantumnous.com
+See NOTICE for the origin of this project.
 */
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
@@ -40,6 +41,10 @@ export interface CurrencyConfig {
 
 export interface SystemConfig {
   systemName: string
+  /** Name for the domain the request arrived on; falls back to systemName. */
+  brandName?: string
+  /** Short line shown next to the product name, when the domain has one. */
+  brandTagline?: string
   logo: string
   footerHtml?: string
   demoSiteEnabled?: boolean
@@ -111,3 +116,19 @@ export const getLogo = () => useSystemConfigStore.getState().config.logo
 
 export const getFooterHtml = () =>
   useSystemConfigStore.getState().config.footerHtml
+
+/**
+ * The name shown for the current deployment. A domain with its own brand
+ * wins over the configured system name, so one instance can serve several
+ * labelled sites without a separate configuration per site.
+ */
+export function selectDisplayName(config: SystemConfig): string {
+  return config.brandName || config.systemName
+}
+
+/**
+ * The short line shown next to the product name, when the domain has one.
+ */
+export function selectBrandTagline(config: SystemConfig): string {
+  return config.brandTagline || ''
+}

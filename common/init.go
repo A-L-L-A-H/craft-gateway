@@ -25,7 +25,7 @@ var (
 func printHelp() {
 	fmt.Println("Craft Gateway " + Version + " - The next-generation LLM gateway and AI asset management system supports multiple languages.")
 	fmt.Println("Original Project: OneAPI by JustSong - https://github.com/songquanpeng/one-api")
-	fmt.Println("Maintainer: QuantumNous - https://github.com/A-L-L-A-H/craft-gateway")
+	fmt.Println("Maintainer: A-L-L-A-H - https://github.com/A-L-L-A-H/craft-gateway")
 	fmt.Println("Usage: craft-gateway [--port <port>] [--log-dir <log directory>] [--version] [--help]")
 }
 

@@ -1,5 +1,6 @@
 /*
-Copyright (C) 2023-2026 QuantumNous
+Copyright (C) 2023-2026 A-L-L-A-H
+CRAFT — GATEWAY — E-ISP
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU Affero General Public License as
@@ -14,7 +15,7 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-For commercial licensing, please contact support@quantumnous.com
+See NOTICE for the origin of this project.
 */
 import { queryOptions, type QueryClient } from '@tanstack/react-query'
 
@@ -93,6 +94,10 @@ export function mapStatusDataToConfig(
 
   return {
     systemName: (data.system_name as string | undefined) || DEFAULT_SYSTEM_NAME,
+    // The brand name follows the domain the request arrived on, so one
+    // deployment can serve several labelled sites.
+    brandName: (data.brand_name as string | undefined) || undefined,
+    brandTagline: (data.brand_tagline as string | undefined) || undefined,
     logo: (data.logo as string | undefined) || DEFAULT_LOGO,
     footerHtml: data.footer_html as string | undefined,
     demoSiteEnabled: data.demo_site_enabled as boolean | undefined,

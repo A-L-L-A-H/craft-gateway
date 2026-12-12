@@ -1,5 +1,6 @@
 /*
-Copyright (C) 2023-2026 QuantumNous
+Copyright (C) 2023-2026 A-L-L-A-H
+CRAFT — GATEWAY — E-ISP
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU Affero General Public License as
@@ -14,7 +15,7 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-For commercial licensing, please contact support@quantumnous.com
+See NOTICE for the origin of this project.
 */
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useCallback } from 'react'
@@ -22,7 +23,11 @@ import { useEffect, useCallback } from 'react'
 import { DEFAULT_LOGO } from '@/lib/constants'
 import { applyFaviconToDom } from '@/lib/dom-utils'
 import { ensureStatus } from '@/lib/status-query'
-import { useSystemConfigStore } from '@/stores/system-config-store'
+import {
+  selectBrandTagline,
+  selectDisplayName,
+  useSystemConfigStore,
+} from '@/stores/system-config-store'
 
 interface UseSystemConfigOptions {
   /** Automatically fetch config from backend (use only in root component) */
@@ -110,6 +115,8 @@ export function useSystemConfig(options: UseSystemConfigOptions = {}) {
 
   return {
     ...config,
+    displayName: selectDisplayName(config),
+    brandTagline: selectBrandTagline(config),
     loading,
     logoLoaded: config.logo === loadedLogoUrl && !!loadedLogoUrl,
   }

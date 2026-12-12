@@ -1,5 +1,6 @@
 /*
-Copyright (C) 2023-2026 QuantumNous
+Copyright (C) 2023-2026 A-L-L-A-H
+CRAFT — GATEWAY — E-ISP
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU Affero General Public License as
@@ -14,7 +15,7 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-For commercial licensing, please contact support@quantumnous.com
+See NOTICE for the origin of this project.
 */
 import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
@@ -48,10 +49,11 @@ type SystemBrandProps = {
 export function SystemBrand(props: SystemBrandProps) {
   const { t } = useTranslation()
   const { status } = useStatus()
-  const { logo } = useSystemConfig()
+  const { logo, displayName } = useSystemConfig()
 
   const variant = props.variant ?? 'sidebar'
-  const name = status?.system_name || props.defaultName || 'Craft Gateway'
+  // The brand name follows the domain, so it wins over the configured name.
+  const name = displayName || status?.system_name || props.defaultName || 'Craft Gateway'
   const version =
     status?.version || props.defaultVersion || t('Unknown version')
 

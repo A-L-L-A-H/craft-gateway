@@ -1,5 +1,6 @@
 /*
-Copyright (C) 2023-2026 QuantumNous
+Copyright (C) 2023-2026 A-L-L-A-H
+CRAFT — GATEWAY — E-ISP
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU Affero General Public License as
@@ -14,10 +15,12 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-For commercial licensing, please contact support@quantumnous.com
+See NOTICE for the origin of this project.
 */
-import { useRef, useEffect, useCallback } from 'react'
+import { useRef, useEffect, useState, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
+
+import { getPricing } from '@/features/pricing/api'
 
 interface CounterProps {
   end: number
@@ -94,15 +97,61 @@ interface StatItem {
   decimals?: number
 }
 
+/**
+ * The numbers on this band are read from the live instance, never asserted.
+ * `/api/pricing` is public and already returns the catalogue the gateway
+ * actually serves: `vendors` (upstream providers), `data` (billed models)
+ * and `supported_endpoint` (route families).
+ *
+ * When the instance has no catalogue yet the band hides itself rather than
+ * advertising a scale the server cannot show. A landing page that promises
+ * 50+ providers over an empty catalogue is the exact tell we are removing.
+ */
 export function Stats(_props: StatsProps) {
   const { t } = useTranslation()
+  const [stats, setStats] = useState<StatItem[] | null>(null)
 
-  const stats: StatItem[] = [
-    { end: 50, suffix: '+', label: t('upstream services integrated') },
-    { end: 100, suffix: '+', label: t('model billing support') },
-    { end: 50, suffix: '+', label: t('compatible API routes') },
-    { end: 10, suffix: '+', label: t('scheduling controls') },
-  ]
+  useEffect(() => {
+    let cancelled = false
+    getPricing()
+      .then((res) => {
+        if (cancelled) return
+        const vendors = res.vendors?.length ?? 0
+        const models = res.data?.length ?? 0
+        const endpoints = Object.keys(res.supported_endpoint ?? {}).length
+        // Nothing to be honest about yet.
+        if (vendors === 0 && models === 0) {
+          setStats([])
+          return
+        }
+        setStats([
+          {
+            end: vendors,
+            suffix: '',
+            label: t('upstream providers connected'),
+          },
+          {
+            end: models,
+            suffix: '',
+            label: t('models with live pricing'),
+          },
+          {
+            end: endpoints,
+            suffix: '',
+            label: t('compatible API route families'),
+          },
+        ])
+      })
+      .catch(() => {
+        if (!cancelled) setStats([])
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [t])
+
+  // Still loading, or nothing to show: the band would be decoration.
+  if (!stats || stats.length === 0) return null
 
   return (
     <div className='border-border/40 bg-muted/10 relative z-10 border-y'>

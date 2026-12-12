@@ -82,7 +82,7 @@ func ClaudeMessagesRequestToOpenAIChat(ctx context.Context, claudeRequest dto.Cl
 		}
 		if info != nil {
 			// Keep the outgoing -thinking suffix so a cascaded downstream
-			// new-api can recover reasoning intent from the model name. This
+			// Craft Gateway can recover reasoning intent from the model name. This
 			// is an emission-side policy, not converter-side suffix parsing.
 			thinkingSuffix := "-thinking"
 			if strings.HasSuffix(info.GetOriginModelName(), thinkingSuffix) &&

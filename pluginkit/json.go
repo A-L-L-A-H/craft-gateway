@@ -7,7 +7,7 @@ import (
 )
 
 // The module's JSON goes through these functions and nothing else. The codec
-// is fixed to moego/json, which is what new-api's common JSON helpers use:
+// is fixed to moego/json, which is what Craft Gateway's common JSON helpers use:
 // key order, escaping and number forms of encoded values are part of what
 // hooks receive, so every host gets the same bytes.
 

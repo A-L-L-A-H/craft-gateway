@@ -172,7 +172,7 @@ type TransformContext struct {
 	Token *TransformToken `json:"token,omitempty"`
 	// Client and Session are host-specific: the client the host recognized
 	// (empty, or "unknown", when none) and the client session (nil when
-	// none). new-api leaves them unset.
+	// none). Craft Gateway leaves them unset.
 	Client   string            `json:"client,omitempty"`
 	Session  *TransformSession `json:"session,omitempty"`
 	Instance TransformInstance `json:"instance"`

@@ -31,10 +31,10 @@ const (
 // MaxPluginKeyLength is the longest plugin key, in bytes.
 const MaxPluginKeyLength = 30
 
-// craftGatewayReservedKeys are the keys new-api refuses because /{key} would collide
+// craftGatewayReservedKeys are the keys Craft Gateway refuses because /{key} would collide
 // with its own paths: api, the first segments of its routes and reserved route
 // namespaces, and the route prefixes its built-in plugins own. A root-module
-// test derives the set from new-api's routers and checks this list.
+// test derives the set from Craft Gateway's routers and checks this list.
 var craftGatewayReservedKeys = []string{
 	"401", "403", "404", "500", "503", "about", "ali", "api", "assets", "channels", "chat", "chat2link",
 	"console", "dashboard", "errors", "forbidden", "forgot-password", "keys", "login", "mj", "models",
@@ -44,9 +44,9 @@ var craftGatewayReservedKeys = []string{
 	"user", "user-agreement", "users", "v1", "v1beta", "wallet",
 }
 
-// CraftGatewayReservedKeys returns, sorted, the plugin keys new-api refuses because
+// CraftGatewayReservedKeys returns, sorted, the plugin keys Craft Gateway refuses because
 // they collide with its own paths, for another host that warns authors of
-// plugins meant for new-api too. Each call returns a new slice.
+// plugins meant for Craft Gateway too. Each call returns a new slice.
 func CraftGatewayReservedKeys() []string {
 	return slices.Clone(craftGatewayReservedKeys)
 }

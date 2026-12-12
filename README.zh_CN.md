@@ -24,22 +24,22 @@
   --><a href="https://hub.docker.com/r/allah/craft-gateway">
     <img src="https://img.shields.io/badge/docker-dockerHub-blue" alt="docker">
   </a>
-  <a href="https://atomgit.com/QuantumNous/new-api" target="_blank">
-    <img alt="AtomGit G-Star" src="https://atomgit.com/QuantumNous/new-api/star/badge.svg"/>
+  <a href="https://github.com/A-L-L-A-H/craft-gateway" target="_blank">
+    <img alt="GitHub" src="https://img.shields.io/github/stars/A-L-L-A-H/craft-gateway?style=social" />
   </a>
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/20180" target="_blank">
-    <img src="https://trendshift.io/api/badge/repositories/20180" alt="QuantumNous%2Fnew-api | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/>
+  <a href="https://github.com/A-L-L-A-H/craft-gateway/graphs/contributors" target="_blank">
+    <img src="https://img.shields.io/github/contributors/A-L-L-A-H/craft-gateway?style=flat-square" alt="Contributors" style="width: 250px; height: 55px;" width="250" height="55"/>
   </a>
   <br>
-  <a href="https://hellogithub.com/repository/QuantumNous/new-api" target="_blank">
-    <img src="https://api.hellogithub.com/v1/widgets/recommend.svg?rid=539ac4217e69431684ad4a0bab768811&claim_uid=tbFPfKIDHpc4TzR" alt="Featured｜HelloGitHub" style="width: 250px; height: 54px;" width="250" height="54" />
+  <a href="https://github.com/A-L-L-A-H/craft-gateway" target="_blank">
+    <img src="https://img.shields.io/github/last-commit/A-L-L-A-H/craft-gateway?style=flat-square" alt="Last commit" style="width: 250px; height: 54px;" width="250" height="54" />
   </a><!--
   -->
-  <a href="https://atomgit.com/QuantumNous/new-api" target="_blank">
-    <img alt="AtomGit G-Star" src="https://atomgit.com/QuantumNous/new-api/star/new_badge.svg" width="250" height="55" />
+  <a href="https://github.com/A-L-L-A-H/craft-gateway" target="_blank">
+    <img alt="GitHub" src="https://img.shields.io/github/stars/A-L-L-A-H/craft-gateway?style=social" width="250" height="55" />
   </a>
 </p>
 
@@ -350,6 +350,6 @@ bun run dev -- --port 5173
 
 **[官方文档](https://docs.newapi.ai/zh/docs)** • **[问题反馈](https://github.com/A-L-L-A-H/craft-gateway/issues)** • **[最新发布](https://github.com/A-L-L-A-H/craft-gateway/releases)**
 
-<sub>Built with ❤️ by QuantumNous</sub>
+<sub>Built with ❤️ by A-L-L-A-H — CRAFT · GATEWAY · E-ISP</sub>
 
 </div>

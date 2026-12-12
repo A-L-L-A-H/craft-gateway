@@ -3,7 +3,7 @@ package jsplugin
 import "github.com/A-L-L-A-H/craft-gateway/pluginkit"
 
 // The plugin API v1 contract, host utilities and execution engine live in
-// the pluginkit module. These names keep the package surface new-api code
+// the pluginkit module. These names keep the package surface Craft Gateway code
 // has always used.
 
 type (

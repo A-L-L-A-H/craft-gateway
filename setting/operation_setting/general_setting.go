@@ -24,7 +24,10 @@ type GeneralSetting struct {
 
 // 默认配置
 var generalSetting = GeneralSetting{
-	DocsLink:                   "https://docs.newapi.pro",
+	// DocsLink 默认留空：前端会把空值回退到站内文档路由。
+	// 上游默认指向 https://docs.newapi.pro —— 那是 New API 的文档，不是本项目的，
+	// 公开页面上的 "Docs" 按钮不应该把访客送去别家的站点。
+	DocsLink:                   "",
 	PingIntervalEnabled:        false,
 	PingIntervalSeconds:        60,
 	QuotaDisplayType:           QuotaDisplayTypeUSD,
