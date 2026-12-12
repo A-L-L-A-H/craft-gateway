@@ -14,6 +14,8 @@ set -e
 
 DATA_DIR="${CRAFT_GATEWAY_DATA_DIR:-/data}"
 SECRET_FILE="${DATA_DIR}/.session_secret"
+SECRETS_DIR="${CRAFT_GATEWAY_SECRETS_DIR:-/secrets}"
+POSTGRES_PASSWORD_FILE="${SECRETS_DIR}/postgres_password"
 
 # Generate the session secret once and keep it next to the database it signs.
 if [ -z "${SESSION_SECRET}" ]; then
@@ -38,6 +40,17 @@ fi
 if [ "${SESSION_SECRET}" = "random_string" ]; then
     echo "craft-gateway: SESSION_SECRET must not be the default value" >&2
     exit 1
+fi
+
+# PostgreSQL: when no DSN is given, build one from the generated password.
+# The password lives in the shared secrets volume, so the app and the database
+# agree on it without anyone having to write it down.
+if [ -z "${SQL_DSN}" ] && [ -s "${POSTGRES_PASSWORD_FILE}" ]; then
+    POSTGRES_USER="${POSTGRES_USER:-craft}"
+    POSTGRES_DB="${POSTGRES_DB:-craft_gateway}"
+    POSTGRES_PASSWORD="$(cat "${POSTGRES_PASSWORD_FILE}")"
+    SQL_DSN="postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}"
+    export SQL_DSN
 fi
 
 # Secure cookie mode: "auto" decides per request whether the browser used a

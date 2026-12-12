@@ -1,8 +1,8 @@
 # Craft Gateway — deployment compose.
 #
-# One service, one volume, nothing to configure. The container entrypoint
-# generates the session secret and keeps it in the data volume, and the
-# database is SQLite in that same volume.
+# The app and PostgreSQL, nothing to configure. A one-shot init service
+# generates the database password and the app's session secret, so no
+# environment variable has to be set by hand.
 #
 # Coolify: build pack "Docker Compose", compose file "docker-compose.yml".
 # The image is built from this repository, so no registry is involved.
@@ -14,13 +14,13 @@ services:
       dockerfile: Dockerfile
     restart: always
     command: --log-dir /data/logs
-    # Only reachable from the reverse proxy on the internal network. The
-    # container does not publish a host port, so the instance cannot be
-    # reached directly, only through the configured domain.
-    expose:
-      - "3000"
+    # No host port: the container is reached over the Docker network by the
+    # reverse proxy, which Coolify wires up from the domain configuration.
+    # Declaring neither ports nor expose keeps it out of the host namespace,
+    # so the instance is only reachable through the domain.
     volumes:
       - craft-gateway-data:/data
+      - craft-gateway-secrets:/secrets
     environment:
       # Filled in by the entrypoint when they are missing.
       - SESSION_SECRET=${SESSION_SECRET:-}
@@ -33,8 +33,12 @@ services:
       - NODE_NAME=${NODE_NAME:-craft-gateway-node-1}
       - FRONTEND_BASE_URL=${FRONTEND_BASE_URL:-}
       - DEFAULT_LANGUAGE=${DEFAULT_LANGUAGE:-en}
-      # Optional extras, all empty by default.
+      # PostgreSQL. The entrypoint builds the DSN from the generated password
+      # when SQL_DSN is empty. Set it yourself to point at another database.
       - SQL_DSN=${SQL_DSN:-}
+      - POSTGRES_USER=${POSTGRES_USER:-craft}
+      - POSTGRES_DB=${POSTGRES_DB:-craft_gateway}
+      # Redis, optional. Leave empty to run without it.
       - REDIS_CONN_STRING=${REDIS_CONN_STRING:-}
       - SMTP_SERVER=${SMTP_SERVER:-}
       - SMTP_PORT=${SMTP_PORT:-}
@@ -42,6 +46,9 @@ services:
       - SMTP_PASSWORD=${SMTP_PASSWORD:-}
       - SESSION_COOKIE_TRUSTED_URL=${SESSION_COOKIE_TRUSTED_URL:-}
       - TRUSTED_PROXIES=${TRUSTED_PROXIES:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
     healthcheck:
       test: ["CMD-SHELL", "wget -q -O - http://localhost:3000/api/status | grep -o '\"success\":\\s*true' || exit 1"]
       interval: 30s
@@ -49,5 +56,46 @@ services:
       retries: 5
       start_period: 30s
 
+  postgres:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-craft}
+      POSTGRES_DB: ${POSTGRES_DB:-craft_gateway}
+      # The password is generated once by the init service and read from the
+      # shared volume, so it never has to be written down anywhere.
+      POSTGRES_PASSWORD_FILE: /secrets/postgres_password
+    volumes:
+      - craft-gateway-postgres:/var/lib/postgresql/data
+      - craft-gateway-secrets:/secrets
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-craft} -d ${POSTGRES_DB:-craft_gateway}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # Generates the database password once and keeps it in the shared volume.
+  # It runs to completion before PostgreSQL starts.
+  init:
+    image: postgres:16-alpine
+    restart: "no"
+    volumes:
+      - craft-gateway-secrets:/secrets
+    command:
+      - sh
+      - -c
+      - |
+        if [ ! -s /secrets/postgres_password ]; then
+          head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' > /secrets/postgres_password
+          echo "" >> /secrets/postgres_password
+          chmod 600 /secrets/postgres_password
+          echo "craft-gateway: generated a new database password"
+        fi
+
 volumes:
   craft-gateway-data:
+  craft-gateway-postgres:
+  craft-gateway-secrets:

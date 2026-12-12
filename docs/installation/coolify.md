@@ -1,8 +1,9 @@
 # Deploying Craft Gateway on Coolify
 
 The deployment needs no configuration. The compose file builds the image from
-this repository, the container generates its own session secret, and the
-database is SQLite in a named volume.
+this repository, and the stack brings up the app with its own PostgreSQL. The
+database password and the session secret are generated on the first start and
+kept in a volume, so nothing has to be written down.
 
 ## 1. Create the resource
 
@@ -35,7 +36,7 @@ The optional variables are worth setting when you know them:
 | `DEFAULT_LANGUAGE` | `en`, `zh-CN` or `zh-TW`, default `en` |
 | `NODE_NAME` | Name of this instance in audit logs |
 | `SESSION_COOKIE_SECURE` | `auto` (default), `true` or `false` |
-| `SQL_DSN` | PostgreSQL or MySQL DSN; leave empty to use SQLite |
+| `SQL_DSN` | Point at another PostgreSQL or MySQL; leave empty for the bundled database |
 | `REDIS_CONN_STRING` | Redis URL; leave empty to run without Redis |
 
 ## 3. HTTPS and the reverse proxy
@@ -57,21 +58,29 @@ sits outside the trusted ranges.
 
 ## 4. Network
 
-The container publishes no host port. It only exposes port 3000 on the
-internal Docker network, so the reverse proxy reaches it while the instance
-stays unreachable directly from the host or the internet. Only the configured
-domain is a way in.
+The compose file declares no host port for any service. Everything is
+reached over the Docker network, so the reverse proxy can talk to the app and
+the app can talk to PostgreSQL, while neither the app nor the database is
+reachable directly from the host or the internet. Only the configured domain
+is a way in.
+
+This matches how the other services in this project are deployed: Coolify
+generates the reverse proxy routing from the domain configuration, so no
+proxy labels or port mappings belong in the compose file.
 
 ## 5. Storage
 
-One named volume holds everything that matters:
+Three named volumes hold everything that matters:
 
 | Volume | Path in container | Holds |
 | --- | --- | --- |
-| `craft-gateway-data` | `/data` | SQLite database, session secret, uploads, logs |
+| `craft-gateway-postgres` | `/var/lib/postgresql/data` | The PostgreSQL database |
+| `craft-gateway-secrets` | `/secrets` | The generated database password |
+| `craft-gateway-data` | `/data` | Session secret, uploads, logs |
 
-Back up that volume. It is the only state that cannot be rebuilt from the
-image.
+Back up the database and the secrets volume together: the password in the
+secrets volume is what opens the database in the first volume. The data
+volume holds the session secret, so losing it signs every user out.
 
 ## 6. First run
 
