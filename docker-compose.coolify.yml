@@ -1,0 +1,92 @@
+# Craft Gateway — Coolify deployment compose.
+#
+# Simple single-stack setup: app + PostgreSQL + Redis, all state in named
+# volumes. Coolify reads secrets from the .env tab (or the environment
+# variables of the same name).
+#
+# Deploy from the repo root:
+#   cp .env.example .env   # then fill in the secrets
+#   docker compose -f docker-compose.coolify.yml up -d
+
+services:
+  craft-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: allah/craft-gateway:coolify
+    restart: always
+    command: --log-dir /app/logs
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - gateway_data:/data
+      - gateway_logs:/app/logs
+    environment:
+      # --- required -------------------------------------------------------
+      # Random string. The app refuses to start when it is left at the
+      # default value.
+      - SESSION_SECRET=${SESSION_SECRET:?SESSION_SECRET is required}
+      - SQL_DSN=postgresql://${POSTGRES_USER:-craft}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@postgres:5432/${POSTGRES_DB:-craft_gateway}
+      - REDIS_CONN_STRING=redis://:${REDIS_PASSWORD:?REDIS_PASSWORD is required}@redis:6379
+      # --- optional -------------------------------------------------------
+      - TZ=${TZ:-UTC}
+      - PORT=3000
+      - HOST=0.0.0.0
+      - ERROR_LOG_ENABLED=true
+      - BATCH_UPDATE_ENABLED=true
+      - NODE_NAME=${NODE_NAME:-craft-gateway-node-1}
+      - FRONTEND_BASE_URL=${FRONTEND_BASE_URL:-}
+      # Default language for logs, emails and notifications: en, zh-CN, zh-TW.
+      - DEFAULT_LANGUAGE=${DEFAULT_LANGUAGE:-en}
+      # --- secrets (leave empty to disable the feature) -------------------
+      - SMTP_SERVER=${SMTP_SERVER:-}
+      - SMTP_PORT=${SMTP_PORT:-}
+      - SMTP_USERNAME=${SMTP_USERNAME:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+      - SESSION_COOKIE_SECURE=${SESSION_COOKIE_SECURE:-false}
+      - SESSION_COOKIE_TRUSTED_URL=${SESSION_COOKIE_TRUSTED_URL:-}
+      - TRUSTED_PROXIES=${TRUSTED_PROXIES:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://localhost:3000/api/status | grep -o '\"success\":\\s*true' || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+
+  postgres:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-craft}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      POSTGRES_DB: ${POSTGRES_DB:-craft_gateway}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-craft} -d ${POSTGRES_DB:-craft_gateway}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: always
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?REDIS_PASSWORD is required}"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"${REDIS_PASSWORD}\" ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  gateway_data:
+  gateway_logs:
+  postgres_data:
+  redis_data:
