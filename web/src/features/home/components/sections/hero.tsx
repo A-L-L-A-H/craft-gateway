@@ -153,7 +153,7 @@ export function Hero(props: HeroProps) {
             style={{ animationDelay: '240ms' }}
           >
             <div className='mb-4 flex flex-col gap-1'>
-              <span className='text-muted-foreground/50 text-3xs font-bold tracking-[0.15em] uppercase'>
+              <span className='text-muted-foreground/60 text-xs font-medium'>
                 {t('Supported Applications')}
               </span>
               <p className='text-muted-foreground/60 text-xs leading-relaxed'>
