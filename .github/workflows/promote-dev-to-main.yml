@@ -49,7 +49,7 @@ jobs:
       - name: Open the pull request
         id: pr
         if: steps.ahead.outputs.in_main == 'false'
-        uses: actions/github-script@7d6320ae15d0e00b7ba7d72e5ab42b31a2b0fdd1 # v7.0.1
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         with:
           script: |
             const { owner, repo } = context.repo
@@ -75,7 +75,7 @@ jobs:
 
       - name: Wait for the checks
         if: steps.ahead.outputs.in_main == 'false'
-        uses: actions/github-script@7d6320ae15d0e00b7ba7d72e5ab42b31a2b0fdd1 # v7.0.1
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         with:
           script: |
             const { owner, repo } = context.repo
@@ -121,7 +121,7 @@ jobs:
 
       - name: Merge
         if: steps.ahead.outputs.in_main == 'false'
-        uses: actions/github-script@7d6320ae15d0e00b7ba7d72e5ab42b31a2b0fdd1 # v7.0.1
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         with:
           script: |
             const { owner, repo } = context.repo
