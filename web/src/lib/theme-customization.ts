@@ -121,7 +121,11 @@ export type ThemeCustomization = {
 }
 
 export const DEFAULT_THEME_CUSTOMIZATION: ThemeCustomization = {
-  preset: 'default',
+  // Signal is the house palette: one teal accent on a near-black surface. A
+  // visitor who never picked a preset gets it; anyone who did keeps their
+  // choice, because readThemePreference only falls back when nothing is
+  // stored.
+  preset: 'signal',
   font: 'default',
   radius: 'default',
   scale: 'default',
