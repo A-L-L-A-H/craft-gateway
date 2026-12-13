@@ -153,14 +153,21 @@ description becomes generated from the router, or it becomes a published
 document that is checked in CI. Either way it needs to be one of the two,
 rather than a hand-maintained file.
 
-### 2.9 Currency has two sources of truth
+### 2.9 Currency has two sources of truth — not a defect
 
 `useSystemConfigStore.config.currency` holds the admin-configured display
 type, while `usePricingPreferencesStore.currency` holds the reader's
-preference. The pricing feature honours the reader's choice, and
-`src/lib/currency.ts` reads the admin's. The two can disagree.
+preference. On a first reading this looked like two answers to the same
+question.
 
-**Not fixed.** This needs a product decision about which one wins.
+It is not. `src/lib/currency.ts` documents the two domains: the quota
+display, which every page uses and which the administrator configures, and
+the model pricing editor, which is an administrative tool where the person
+editing chooses which currency to work in. The pricing preference store is
+only read by the pricing editor and the pricing panel.
+
+**Corrected, not changed.** The first reading of this was wrong, and the
+module's own documentation settles it.
 
 ### 2.10 Smaller items
 
@@ -185,6 +192,9 @@ preference. The pricing feature honours the reader's choice, and
 | `02251eba0` | Branding: 1,503 license headers, the product narrative, NOTICE, auto-branding by domain |
 | `c785fb11f` | Query keys and the manual loaders moved to react-query |
 | `2a27c3b6a` | The formatters, the panel frame and the button types |
+| `c13e59bc9` | The channel type constants, formatted |
+| `a69add487` | The elevation and type scales on tokens, the chart colours, the lint rule, the status cache per host, the shared stream reader |
+| `ab01bb012` | The lint, the formatting and the contract check in the pipeline, and the errors they had let accumulate |
 
 Verification for each: `go build`, `go vet`, `go test` across all four Go
 modules, the web typecheck, the formatter, the copyright check, and the full
@@ -194,28 +204,31 @@ test suite of 239 files and 2,933 tests.
 
 ## 4. What is still open, in the order it is worth doing
 
+Items 2 through 10 of the first list were closed after this report was
+written. What remains:
+
 1. **The palette classes and hardcoded colours.** The largest remaining
    item, and the one with the clearest user effect: a reader who picks a
-   theme preset sees colours that ignore it. Needs a pass with the interface
-   open, and a decision about which colours are brand-bound.
-2. **The chart colours.** Twelve HSL values that duplicate the five chart
-   tokens. `resolveThemeColor` in `lib/theme-color.ts` already shows the
-   token-driven path.
-3. **The OpenAPI contract.** Decide between generating it and checking it.
-4. **The currency precedence.** A product decision.
-5. **The three direct `fetch` calls.** Each needs the refresh interceptor.
-6. **The remaining raw `fetch` in feature components.** About twenty files
-   still hold their own loading and error handling in the component body
-   rather than in a hook.
-7. **A lint rule for the token system.** Nothing stops the palette classes
-   from growing back. The oxlint configuration has no class rules today.
-8. **The shadow scale.** There is no shadow token, so thirteen arbitrary
-   `shadow-[...]` values with raw `rgba()` carry the elevation language.
-9. **The arbitrary font sizes.** 91 occurrences of `text-[11px]` and 74 of
-   `text-[10px]` bypass the density axis, so they do not scale with the
-   reader's preference.
-10. **The status cache key.** It should carry the domain, so a deployment
-    that serves several domains does not flash the wrong name.
+   theme preset sees colours that ignore it. The lint rule reports all 469
+   of them, so the work is now a list rather than a search. It needs a pass
+   with the interface open, and a decision about which colours are
+   brand-bound.
+2. **The raw `fetch` in feature components.** About twenty files still hold
+   their own loading and error handling in the component body rather than
+   in a hook. The three stream readers are shared now; the rest are plain
+   requests and are a smaller job.
+3. **The OpenAPI description itself.** The check is a ratchet now, so the
+   description cannot fall further behind, but 209 routes are still not
+   described. Describing them is the remaining work.
+4. **The currency modules.** `lib/currency.ts` (637 lines), `lib/format.ts`
+   (328) and `features/wallet/lib/format.ts` (99) still overlap. The
+   timestamp formatter is shared; the currency helpers are not.
+5. **The remaining module boundaries.** `lib/colors.ts` and the feature-local
+   `lib/` folders have no shared boundary, so a feature can reach into
+   another feature's helpers.
+6. **The OpenAPI description of the plugin protocol.** The pluginkit
+   description is separate from the API description and is not covered by
+   the check.
 
 ---
 
@@ -232,3 +245,33 @@ The figures that were checked against the running code are the ones that
 matter most: the query-key counts, the formatter duplicates, the radius
 counts and the button count were all confirmed against the files that use
 them.
+
+---
+
+## 6. What the second pass found
+
+The first pass read the code. The second pass ran it, and that changed two
+of the findings.
+
+**The lint was never in the pipeline.** The scripts existed, but no job ran
+them, so a hundred and forty-nine errors were free to accumulate, all of
+them older than this work. They are fixed, and the lint runs on every change
+now, with the design rule in it. The warnings stay warnings: a vendor brand
+colour has to stay literal.
+
+**The web preview framed an arbitrary page with scripts and the same origin
+together.** That combination lets the framed page reach out and remove its
+own sandbox, which defeats the point of the attribute. It is framed without
+scripts now. The chat preset loads a site the administrator configured, so
+it keeps both, and the reason is written next to it.
+
+**The export stream did not go through the shared client,** so it missed the
+token refresh, and the promise chain that converts the uploaded files had no
+catch, so a failure became an unhandled rejection.
+
+**One finding was wrong.** The two currency stores looked like two answers
+to the same question. `lib/currency.ts` documents the two domains, and they
+are different: the quota display everywhere, which the administrator
+configures, and the pricing editor, where the person editing chooses the
+currency to work in. The first reading was wrong; the documentation settles
+it.
