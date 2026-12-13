@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to Craft Gateway.
+## v1.0.0 — 2026-12-13
+
+### Changes
+
+#### Build
+
+- record the released version
+
+#### Other changes
+
+- Release: dev → main
+- Release: dev → main
+- Release: dev → main
+- Release: dev → main
+
+
+
