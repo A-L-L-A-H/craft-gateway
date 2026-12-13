@@ -44,10 +44,7 @@ export function PolicyDecisionRecord(props: {
 
   return (
     <div>
-      <ol
-        aria-label={t('Request decision flow')}
-        className='text-sm'
-      >
+      <ol aria-label={t('Request decision flow')} className='text-sm'>
         {events.map((event, index) => {
           const failed = event.decision.action === 'failure'
           const stopped = event.decision.action === 'stop'
@@ -66,8 +63,8 @@ export function PolicyDecisionRecord(props: {
                 aria-hidden='true'
                 className={
                   succeeded
-                    ? 'bg-primary absolute -left-[0.4375rem] top-1 size-2.5 rounded-full ring-4 ring-background'
-                    : 'bg-background absolute -left-[0.3125rem] top-1 size-2.5 rounded-full border-2 border-muted-foreground/50'
+                    ? 'bg-primary ring-background absolute top-1 -left-[0.4375rem] size-2.5 rounded-full ring-4'
+                    : 'bg-background border-muted-foreground/50 absolute top-1 -left-[0.3125rem] size-2.5 rounded-full border-2'
                 }
               />
               <div className='flex flex-wrap items-baseline gap-x-2'>
@@ -76,7 +73,7 @@ export function PolicyDecisionRecord(props: {
                     stopped
                       ? 'font-medium text-amber-700 dark:text-amber-400'
                       : failed
-                        ? 'font-medium text-destructive'
+                        ? 'text-destructive font-medium'
                         : 'font-medium'
                   }
                 >
@@ -84,12 +81,15 @@ export function PolicyDecisionRecord(props: {
                 </span>
                 {event.channel_id ? (
                   <span className='text-muted-foreground font-mono text-xs'>
-                    {props.channelNames?.[event.channel_id] ?? `#${event.channel_id}`}
+                    {props.channelNames?.[event.channel_id] ??
+                      `#${event.channel_id}`}
                   </span>
                 ) : null}
               </div>
               <p className='text-muted-foreground mt-0.5 flex flex-wrap items-center gap-x-2 text-xs tabular-nums'>
-                <span>{t('Attempt')} {event.attempt + 1}</span>
+                <span>
+                  {t('Attempt')} {event.attempt + 1}
+                </span>
                 <span aria-hidden='true'>·</span>
                 <span className='font-mono'>{event.elapsed_ms} ms</span>
                 {event.group ? (
@@ -114,8 +114,10 @@ export function PolicyDecisionRecord(props: {
               ) : null}
               {isLast && succeeded ? (
                 <p className='text-primary mt-1 text-xs font-medium'>
-                  {t('Served by')} {event.channel_id
-                    ? (props.channelNames?.[event.channel_id] ?? `#${event.channel_id}`)
+                  {t('Served by')}{' '}
+                  {event.channel_id
+                    ? (props.channelNames?.[event.channel_id] ??
+                      `#${event.channel_id}`)
                     : ''}{' '}
                   · {event.elapsed_ms} ms
                 </p>
