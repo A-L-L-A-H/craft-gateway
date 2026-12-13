@@ -658,7 +658,7 @@ export function OverviewDashboard() {
                       <div className='flex min-w-0 flex-col gap-5'>
                         <div className='flex flex-wrap items-start justify-between gap-3'>
                           <div className='flex max-w-2xl flex-col gap-1'>
-                            <div className='text-muted-foreground flex items-center gap-2 text-xs font-medium tracking-wider uppercase'>
+                            <div className='text-muted-foreground flex items-center gap-2 text-xs font-medium'>
                               <ListChecks
                                 className='size-3.5'
                                 aria-hidden='true'
@@ -715,7 +715,7 @@ export function OverviewDashboard() {
                 <CardStaggerItem className='bg-card h-full rounded-xl border p-4 shadow-xs sm:p-5'>
                   <div className='flex h-full flex-col gap-4'>
                     <div className='flex flex-col gap-1'>
-                      <div className='text-muted-foreground text-xs font-medium tracking-wider uppercase'>
+                      <div className='text-muted-foreground text-xs font-medium'>
                         {t('Recommended actions')}
                       </div>
                       <h3 className='text-lg font-semibold tracking-tight'>
