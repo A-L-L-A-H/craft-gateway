@@ -126,9 +126,14 @@ jobs:
               })
               // The promotion workflow is itself a check on this commit,
               // and it cannot finish before the merge it is waiting for.
+              // The deployment to the hosting provider waits on that
+              // provider and never reports a conclusion, so it is left out
+              // of the gate. The checks that decide the merge are the ones
+              // that run the code.
               const relevant = runs.check_runs.filter(
                 (c) =>
                   c.name !== 'Open, merge and delete' &&
+                  c.name !== 'Open, merge and clean up' &&
                   c.name !== 'Promote'
               )
               pending = relevant.filter((c) => c.status !== 'completed')
