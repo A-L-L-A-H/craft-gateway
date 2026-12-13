@@ -92,6 +92,22 @@ const ALLOWED_FILES = [
   'src/components/ai-elements/code-block.tsx',
   // The preset swatches are the palette definition itself.
   'src/lib/theme-customization.ts',
+  // A canvas gradient is a picture, not a themed surface: the colours are
+  // painted once and do not follow the palette.
+  'src/features/task-plugins/components/request-plugin-try-panel.tsx',
+  // The chart library paints onto a canvas and takes its colours as values.
+  'src/features/pricing/components/model-details-charts.tsx',
+  'src/features/rankings/components/models-section.tsx',
+  // The flow diagram draws its own shapes.
+  'src/features/dashboard/lib/flow.ts',
+  // The browser reads the theme colour as a literal value, not as a custom
+  // property.
+  'src/components/theme-switch.tsx',
+  // The point sits on top of a coloured line and has to stay readable
+  // against it.
+  'src/components/ai-elements/connection.tsx',
+  // The terminal preview paints a dark canvas of its own.
+  'src/features/home/components/hero-terminal-demo.tsx',
   // Brand assets.
   'src/assets/',
 ]
@@ -103,10 +119,6 @@ const PALETTE_PATTERN = new RegExp(
 /** A literal colour: a hex value, or a raw rgb()/hsl() function. */
 const HEX_PATTERN = /#[0-9a-fA-F]{3,8}\b/
 const FUNCTION_PATTERN = /\b(?:rgb|rgba|hsl|hsla|oklch|oklab)\s*\(/
-
-/** The class names that carry a colour but are not palette classes. */
-const COLOUR_CLASS_PATTERN =
-  /\b(?:bg|text|border|ring|fill|stroke|from|via|to|shadow|outline|decoration|accent|caret|divide|placeholder)-[a-z]+(?:-\d{2,3})?\b/
 
 function isAllowed(filePath) {
   // A test fixture is not what a reader sees.

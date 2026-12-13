@@ -433,7 +433,7 @@ export function useChannelPriorityDrag(options: DragOptions) {
           pointerEvents: 'none',
           background: 'var(--card)',
           borderRadius: 'var(--radius)',
-          boxShadow: '0 12px 28px #0003',
+          boxShadow: 'var(--shadow-lg)',
           outline: '1px solid var(--primary)',
           overflow: 'hidden',
           willChange: 'transform',

@@ -1,4 +1,4 @@
 {
   "note": "The warning ceiling the lint check allows. The check fails when the warning count rises above this number, so a new warning is caught while the existing ones are worked off. Lower the number as warnings are fixed; the lint run prints the current count.",
-  "maxWarnings": 72
+  "maxWarnings": 37
 }
