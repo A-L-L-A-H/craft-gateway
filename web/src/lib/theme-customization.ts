@@ -26,6 +26,14 @@ See NOTICE for the origin of this project.
 
 export const THEME_PRESETS = [
   {
+    // The house palette: one teal accent on a near-black surface. Listed first
+    // because it is the direction Craft Gateway is built around — the others
+    // are alternatives a user can still pick.
+    value: 'signal',
+    name: 'Signal',
+    swatches: ['oklch(0.145 0.006 250)', 'oklch(0.83 0.115 195)'],
+  },
+  {
     value: 'default',
     name: 'Default',
     swatches: ['oklch(0.72 0.18 250)', 'oklch(0.7 0.12 280)'],
