@@ -40,6 +40,24 @@ export function formatNumber(
   )
 }
 
+/**
+ * Format an amount for display.
+ *
+ * A small amount keeps more decimals than a large one, so a price of 0.0098
+ * does not read as 0.01. The wallet had its own copy of this; it lives here
+ * now, next to the other formatters.
+ */
+export function formatAmount(amount: number | string): string {
+  const numeric =
+    typeof amount === 'number' ? amount : Number.parseFloat(String(amount))
+  if (!Number.isFinite(numeric)) return '-'
+
+  return new Intl.NumberFormat(undefined, {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: Math.abs(numeric) >= 1 ? 2 : 4,
+  }).format(numeric)
+}
+
 const BYTE_UNITS = ['B', 'KB', 'MB', 'GB', 'TB']
 
 /** A byte count in decimal units, for example 1.2 MB. */

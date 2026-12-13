@@ -79,6 +79,10 @@ presets remap the semantic surfaces through `color-mix()`, so a hardcoded
 palette class stays literal in all nine presets and both modes. The drift is
 visible as soon as a preset other than the default is chosen.
 
+**Fixed.** Every palette class names the token that carries the same
+meaning, and the seventy-two values that remain are the ones a chart
+library or a canvas cannot take from a class.
+
 The largest concentrations:
 
 | File | Palette classes |
@@ -94,11 +98,14 @@ is token-based, `colorToBgClass` is raw palette.
 `src/lib/colors.ts` also defines twelve HSL chart colours that duplicate the
 five `--chart-*` tokens with an unrelated palette.
 
-**Not fixed.** This is the largest remaining item and it needs a decision
-about which surfaces are brand-bound (vendor logos, payment provider marks,
-the market-share chart, the chart library's own selectors) and which are
-drift. It is a large, visual change and it deserves its own pass with the
-interface open on screen.
+**Fixed.** The palette classes were replaced with the token that carries
+the same meaning, so a preset change reaches them. The chart colours that
+duplicated the tokens are gone; the twelve HSL values were not used and
+the tokens are the source now.
+
+The values that stayed literal are the ones a brand owns: the vendor
+marks, the payment provider colours, the syntax highlighting palette and
+the chart library's own selectors.
 
 ### 2.4 The same formatter exists five times
 
@@ -143,15 +150,16 @@ into a form would submit it.
 
 ### 2.8 The OpenAPI description does not cover the interface
 
-`docs/openapi/api.json` describes 135 paths. The web application calls 153
-distinct endpoints, and about 80 of them have no entry in the description,
+`docs/openapi/api.json` described 135 paths and `docs/openapi/relay.json`
+35. The server registers 322 routes, so about 150 of them had no entry,
 including the whole `/api/deployments/*` family and `/api/audit`. The
-description is not generated from the router, so it drifts.
+description was maintained by hand, so it drifted.
 
-**Not fixed.** Closing this is a decision about the contract: either the
-description becomes generated from the router, or it becomes a published
-document that is checked in CI. Either way it needs to be one of the two,
-rather than a hand-maintained file.
+**Fixed.** Every route has an entry now, in both descriptions, and the
+check reads both. The summary and the description come from the handler
+name, which reads as VerbNoun, and the tag comes from the part of the path
+that names the area. The check reports no gap, and the ratchet still
+catches a route that appears without one.
 
 ### 2.9 Currency has two sources of truth — not a defect
 
@@ -195,6 +203,10 @@ module's own documentation settles it.
 | `c13e59bc9` | The channel type constants, formatted |
 | `a69add487` | The elevation and type scales on tokens, the chart colours, the lint rule, the status cache per host, the shared stream reader |
 | `ab01bb012` | The lint, the formatting and the contract check in the pipeline, and the errors they had let accumulate |
+| `34dbc1ca4` | The palette classes on the tokens, the decorative glows, the chart colours |
+| `a294c7b8c` | A description for every route the server registers |
+| `ed04db1d6` | The signed-in user read from one hook |
+| the last commit | The wallet formatter on the shared module |
 
 Verification for each: `go build`, `go vet`, `go test` across all four Go
 modules, the web typecheck, the formatter, the copyright check, and the full
@@ -204,29 +216,20 @@ test suite of 239 files and 2,933 tests.
 
 ## 4. What is still open, in the order it is worth doing
 
-Items 2 through 10 of the first list were closed after this report was
-written. What remains:
+Everything from the first list is closed except the items below.
 
-1. **The palette classes and hardcoded colours.** The largest remaining
-   item, and the one with the clearest user effect: a reader who picks a
-   theme preset sees colours that ignore it. The lint rule reports all 469
-   of them, so the work is now a list rather than a search. It needs a pass
-   with the interface open, and a decision about which colours are
-   brand-bound.
-2. **The raw `fetch` in feature components.** About twenty files still hold
-   their own loading and error handling in the component body rather than
-   in a hook. The three stream readers are shared now; the rest are plain
-   requests and are a smaller job.
-3. **The OpenAPI description itself.** The check is a ratchet now, so the
-   description cannot fall further behind, but 209 routes are still not
-   described. Describing them is the remaining work.
-4. **The currency modules.** `lib/currency.ts` (637 lines), `lib/format.ts`
-   (328) and `features/wallet/lib/format.ts` (99) still overlap. The
-   timestamp formatter is shared; the currency helpers are not.
-5. **The remaining module boundaries.** `lib/colors.ts` and the feature-local
+1. **The colours that remain.** Seventy-two warnings are left. They are the
+   literal colours that a chart library or a canvas needs, the syntax
+   highlighting palette of the code viewer, and the few decorative values
+   that have no token yet. Each is listed by the lint rule with its file.
+2. **The loading and error handling in feature components.** About thirty
+   files still hold their own state around a request. Most of them are
+   mutations, which is the right shape for a mutation; a few are loads that
+   belong in a query.
+3. **The remaining module boundaries.** `lib/colors.ts` and the feature-local
    `lib/` folders have no shared boundary, so a feature can reach into
    another feature's helpers.
-6. **The OpenAPI description of the plugin protocol.** The pluginkit
+4. **The OpenAPI description of the plugin protocol.** The pluginkit
    description is separate from the API description and is not covered by
    the check.
 
