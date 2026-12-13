@@ -183,10 +183,13 @@ jobs:
 
             // dev is the promotion line, not a release line: once main has
             // taken it, dev starts again from main.
+            // The reference is given without the refs/ prefix: the API adds
+            // it, and passing it in full asks for refs/refs/heads/dev, which
+            // does not exist.
             await github.rest.git.updateRef({
               owner,
               repo,
-              ref: 'refs/heads/dev',
+              ref: 'heads/dev',
               sha: (await github.rest.git.getRef({ owner, repo, ref: 'heads/main' })).data.object.sha,
               force: true,
             })
