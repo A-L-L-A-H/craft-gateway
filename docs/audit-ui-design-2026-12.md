@@ -218,10 +218,11 @@ test suite of 239 files and 2,933 tests.
 
 Everything from the first list is closed except the items below.
 
-1. **The colours that remain.** Seventy-two warnings are left. They are the
-   literal colours that a chart library or a canvas needs, the syntax
-   highlighting palette of the code viewer, and the few decorative values
-   that have no token yet. Each is listed by the lint rule with its file.
+1. **The colours that remain.** The design rule reports none. The values
+   that stayed literal are the ones a canvas paints and the ones a brand
+   owns, and the lint rule names the files that keep them and why.
+   The thirty-seven warnings that are left come from other rules and
+   predate this work.
 2. **The loading and error handling in feature components.** About thirty
    files still hold their own state around a request. Most of them are
    mutations, which is the right shape for a mutation; a few are loads that
