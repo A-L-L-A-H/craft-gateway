@@ -48,9 +48,11 @@ function StatBadge(props: {
   accent?: string
 }) {
   return (
-    <span className='inline-flex items-baseline gap-2 px-4 first:pl-0 text-xs'>
+    <span className='inline-flex items-baseline gap-2 px-4 text-xs first:pl-0'>
       {props.accent ? (
-        <span className={cn('h-3 w-0.5 self-center rounded-full', props.accent)} />
+        <span
+          className={cn('h-3 w-0.5 self-center rounded-full', props.accent)}
+        />
       ) : null}
       <span className='text-muted-foreground'>{props.label}</span>
       <span className='text-foreground/85 font-mono font-semibold tabular-nums'>

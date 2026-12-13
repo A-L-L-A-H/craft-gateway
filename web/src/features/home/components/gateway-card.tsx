@@ -23,6 +23,8 @@ import { Separator } from '@/components/ui/separator'
 
 import { getGatewayFeatures } from '../constants'
 
+/* oxlint-disable react/no-array-index-key -- the card list is static. */
+
 interface GatewayCardProps {
   logo: string
   systemName: string

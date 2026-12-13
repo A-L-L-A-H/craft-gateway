@@ -26,6 +26,8 @@ import { formatNumber } from '@/lib/format'
 import { formatCreemPrice } from '../lib/format'
 import type { CreemProduct } from '../types'
 
+/* oxlint-disable react/no-array-index-key -- the skeleton list is static. */
+
 interface CreemProductsSectionProps {
   products: CreemProduct[]
   onProductSelect: (product: CreemProduct) => void

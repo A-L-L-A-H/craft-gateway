@@ -21,6 +21,8 @@ import { cn } from '@/lib/utils'
 
 import { IconCard } from './icon-card'
 
+/* oxlint-disable react/no-array-index-key -- the icon list is static. */
+
 interface ScrollingIconsProps {
   icons: readonly string[]
   direction?: 'up' | 'down'

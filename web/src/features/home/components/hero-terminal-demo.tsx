@@ -21,6 +21,8 @@ import { useState, useEffect, useRef, type ReactNode } from 'react'
 
 import { cn } from '@/lib/utils'
 
+/* oxlint-disable react/no-array-index-key -- the demo content is static. */
+
 type AccentTone = 'emerald' | 'amber' | 'blue' | 'violet'
 
 interface ApiDemoConfig {

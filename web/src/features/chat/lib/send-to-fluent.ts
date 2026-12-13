@@ -22,7 +22,7 @@ export function sendToFluent(apiKey: string, serverAddress?: string): boolean {
     return false
   }
 
-  const container = document.getElementById('fluent-craft-gateway-container')
+  const container = document.querySelector('#fluent-craft-gateway-container')
   if (!container) {
     return false
   }

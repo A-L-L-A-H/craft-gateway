@@ -17,20 +17,25 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 See NOTICE for the origin of this project.
 */
-import { type Table } from '@tanstack/react-table'
+import type { Table } from '@tanstack/react-table'
+import type { ReactNode } from 'react'
 
 import { DataTableBulkActions as BulkActionsToolbar } from '@/components/data-table'
 
-import { type User } from '../types'
+import type { User } from '../types'
 
 interface DataTableBulkActionsProps {
   table: Table<User>
+  children?: ReactNode
 }
 
-export function DataTableBulkActions({ table }: DataTableBulkActionsProps) {
+export function DataTableBulkActions({
+  table,
+  children,
+}: DataTableBulkActionsProps) {
   return (
     <BulkActionsToolbar table={table} entityName='user'>
-      <></>
+      {children}
     </BulkActionsToolbar>
   )
 }

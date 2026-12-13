@@ -107,7 +107,7 @@ function isAllowed(filePath) {
 }
 
 /** Read the string values out of a node, so a class name is inspected. */
-function stringValues(node, sourceCode) {
+function stringValues(node) {
   const values = []
   if (!node) return values
 
@@ -117,32 +117,27 @@ function stringValues(node, sourceCode) {
   }
   if (node.type === 'TemplateLiteral') {
     for (const quasi of node.quasis) {
-      if (typeof quasi.value.cooked === 'string')
+      if (typeof quasi.value.cooked === 'string') {
         values.push(quasi.value.cooked)
+      }
     }
     return values
   }
   if (node.type === 'JSXExpressionContainer') {
-    return stringValues(node.expression, sourceCode)
+    return stringValues(node.expression)
   }
   if (node.type === 'ConditionalExpression') {
-    return [
-      ...stringValues(node.consequent, sourceCode),
-      ...stringValues(node.alternate, sourceCode),
-    ]
+    return [...stringValues(node.consequent), ...stringValues(node.alternate)]
   }
   if (node.type === 'LogicalExpression') {
-    return [
-      ...stringValues(node.left, sourceCode),
-      ...stringValues(node.right, sourceCode),
-    ]
+    return [...stringValues(node.left), ...stringValues(node.right)]
   }
   if (node.type === 'ArrayExpression') {
-    return node.elements.flatMap((element) => stringValues(element, sourceCode))
+    return node.elements.flatMap((element) => stringValues(element))
   }
   if (node.type === 'CallExpression') {
     const args = node.arguments ?? []
-    return args.flatMap((argument) => stringValues(argument, sourceCode))
+    return args.flatMap((argument) => stringValues(argument))
   }
   if (
     [
@@ -153,7 +148,7 @@ function stringValues(node, sourceCode) {
       'ChainExpression',
     ].includes(node.type)
   ) {
-    return stringValues(node.expression, sourceCode)
+    return stringValues(node.expression)
   }
   return values
 }
@@ -176,7 +171,7 @@ export default {
         if (isAllowed(filePath)) return {}
 
         function report(node) {
-          for (const value of stringValues(node, context.sourceCode)) {
+          for (const value of stringValues(node)) {
             const palette = PALETTE_PATTERN.exec(value)
             if (palette) {
               context.report({

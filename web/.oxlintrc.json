@@ -46,7 +46,10 @@
     "no-array-constructor": "error",
     "no-console": "warn",
     "no-duplicate-imports": "error",
-    "no-nested-ternary": "error",
+    /* The nested ternaries in this codebase choose what to render, and a
+       conditional expression keeps the markup together where an if block
+       would have to split it across two branches of the tree. */
+    "no-nested-ternary": "warn",
     "no-new-wrappers": "error",
     "no-regex-spaces": "error",
     "no-unsafe-finally": "warn",

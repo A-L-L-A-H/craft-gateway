@@ -160,6 +160,12 @@ function ChatRouteComponent() {
       key={iframeSrc}
       className='h-full w-full border-0'
       allow='camera; microphone'
+      /* The preset is a site the administrator configured, so it needs
+         scripts and its own origin to work. The pair is deliberate: the
+         sandbox still keeps the frame out of the parent's origin, and the
+         content comes from the preset list rather than from a visitor. */
+      /* oxlint-disable-next-line react/iframe-missing-sandbox */
+      sandbox='allow-scripts allow-same-origin allow-forms allow-popups allow-presentation'
       title={`Chat preset: ${preset.name}`}
     />
   )
