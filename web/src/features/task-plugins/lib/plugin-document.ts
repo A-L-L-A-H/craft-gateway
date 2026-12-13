@@ -19,6 +19,8 @@ See NOTICE for the origin of this project.
 */
 import { isMap, isScalar, LineCounter, parseDocument } from 'yaml'
 
+import { readBinaryStream } from '@/lib/stream-response'
+
 import type { MarketplaceDocument } from '../types'
 import { isCanonicalLanguageTag, resolvePluginSourceUrl } from './marketplace'
 import { fetchFromPluginSite } from './plugin-site'
@@ -179,30 +181,15 @@ export async function downloadPluginDocument(
     await response.body?.cancel()
     throw new PluginDocumentDownloadError()
   }
-  const reader = response.body.getReader()
-  const chunks: Uint8Array[] = []
-  let size = 0
+  let bytes: Uint8Array
   try {
-    while (true) {
-      const { done, value } = await reader.read()
-      if (done) break
-      size += value.byteLength
-      if (size > MAX_DOCUMENT_BYTES) throw new PluginDocumentDownloadError()
-      chunks.push(value)
-    }
+    bytes = await readBinaryStream(response, MAX_DOCUMENT_BYTES)
   } catch (error) {
     signal.throwIfAborted()
-    if (error instanceof PluginDocumentDownloadError) throw error
+    // The reader reports a document that grew past the limit as a range
+    // error; anything else is a failed download.
+    if (error instanceof RangeError) throw new PluginDocumentDownloadError()
     throw new PluginDocumentDownloadError({ cause: error })
-  } finally {
-    // An errored stream rejects cancel with the same error already handled.
-    await reader.cancel().catch(() => undefined)
-  }
-  const bytes = new Uint8Array(size)
-  let offset = 0
-  for (const chunk of chunks) {
-    bytes.set(chunk, offset)
-    offset += chunk.byteLength
   }
   try {
     return new TextDecoder('utf-8', { fatal: true }).decode(bytes)

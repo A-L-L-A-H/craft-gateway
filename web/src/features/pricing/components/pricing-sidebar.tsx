@@ -107,7 +107,7 @@ function FilterChip(props: {
       {(props.option.suffix || props.option.count != null) && (
         <span
           className={cn(
-            'rounded-md px-1.5 py-0.5 text-[12px]',
+            'rounded-md px-1.5 py-0.5 text-2xs',
             props.active
               ? 'bg-background text-foreground'
               : 'bg-muted text-muted-foreground'

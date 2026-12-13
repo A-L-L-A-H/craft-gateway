@@ -57,7 +57,7 @@ export function PluginAuthorLink(props: PluginAuthorLinkProps) {
         />
       </a>
       {props.showUrl ? (
-        <span className='text-muted-foreground truncate font-mono text-[11px]'>
+        <span className='text-muted-foreground text-2xs truncate font-mono'>
           {authorUrl}
         </span>
       ) : null}

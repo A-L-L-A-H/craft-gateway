@@ -100,7 +100,7 @@ function ModelList(props: {
             <p
               className={
                 compact
-                  ? 'text-muted-foreground/80 truncate text-[11px] italic'
+                  ? 'text-muted-foreground/80 text-2xs truncate italic'
                   : 'text-muted-foreground/80 truncate text-xs italic'
               }
             >
@@ -130,7 +130,7 @@ function ModelList(props: {
             </div>
             <GrowthText
               value={row.growth_pct}
-              className={compact ? 'text-[10px]' : 'text-[11px]'}
+              className={compact ? 'text-3xs' : 'text-2xs'}
             />
           </div>
         </li>

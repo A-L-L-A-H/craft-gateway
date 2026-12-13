@@ -47,8 +47,7 @@ import {
 import { Skeleton } from '@/components/ui/skeleton'
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard'
 import { formatCurrencyFromUSD } from '@/lib/currency'
-import { formatNumber } from '@/lib/format'
-import { formatTimestamp } from '@/lib/format'
+import { formatNumber, formatTimestamp } from '@/lib/format'
 
 import { useBillingHistory } from '../../hooks/use-billing-history'
 import { getStatusConfig, getPaymentMethodName } from '../../lib/billing'

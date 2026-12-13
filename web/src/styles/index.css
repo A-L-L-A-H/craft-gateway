@@ -569,11 +569,9 @@ See NOTICE for the origin of this project.
   @media (min-width: 641px) {
     [data-slot='card']:not([data-card-hover='false']):hover {
       transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgb(0 0 0 / 0.06);
-    }
-
-    .dark [data-slot='card']:not([data-card-hover='false']):hover {
-      box-shadow: 0 4px 12px rgb(0 0 0 / 0.3);
+      /* The lifted card uses the elevation token, so the hover follows the
+         theme instead of carrying its own colour. */
+      box-shadow: var(--shadow-lg);
     }
   }
 

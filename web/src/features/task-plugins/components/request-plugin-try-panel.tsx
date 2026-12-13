@@ -528,7 +528,7 @@ function TryResult(props: {
           </div>
         </div>
       )}
-      <p className='text-muted-foreground pt-1 text-[11px]'>
+      <p className='text-muted-foreground text-2xs pt-1'>
         {t('Took {{ms}} ms', {
           ms: formatNumber(duration, locale),
         })}
@@ -834,7 +834,7 @@ export function RequestPluginTryPanel(props: RequestPluginTryPanelProps) {
         />
       )}
       {!mutation.data && (
-        <p className='text-muted-foreground text-[11px]'>
+        <p className='text-muted-foreground text-2xs'>
           {t('Uses the current settings.')}
         </p>
       )}

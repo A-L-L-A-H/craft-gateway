@@ -81,7 +81,7 @@ function GrowthChip(props: { value: number }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums',
+        'inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 font-mono text-2xs font-semibold tabular-nums',
         palette
       )}
     >
@@ -126,35 +126,35 @@ export function ModelDetailsApps(props: { model: PricingModel }) {
     <div className='flex flex-col gap-4'>
       <div className='grid grid-cols-1 gap-2 sm:grid-cols-3'>
         <div className='bg-muted/20 rounded-lg border p-3'>
-          <div className='text-muted-foreground text-[10px] font-medium tracking-wider uppercase'>
+          <div className='text-muted-foreground text-3xs font-medium tracking-wider uppercase'>
             {t('Tracked apps')}
           </div>
           <div className='text-foreground mt-1 font-mono text-lg font-semibold tabular-nums'>
             {apps.length}
           </div>
-          <p className='text-muted-foreground/70 text-[11px]'>
+          <p className='text-muted-foreground/70 text-2xs'>
             {t('Top integrations using this model')}
           </p>
         </div>
         <div className='bg-muted/20 rounded-lg border p-3'>
-          <div className='text-muted-foreground text-[10px] font-medium tracking-wider uppercase'>
+          <div className='text-muted-foreground text-3xs font-medium tracking-wider uppercase'>
             {t('Monthly tokens')}
           </div>
           <div className='text-foreground mt-1 font-mono text-lg font-semibold tabular-nums'>
             {COMPACT_NUMBER.format(totalMonthlyTokens)}
           </div>
-          <p className='text-muted-foreground/70 text-[11px]'>
+          <p className='text-muted-foreground/70 text-2xs'>
             {t('Aggregated across the apps below')}
           </p>
         </div>
         <div className='bg-muted/20 rounded-lg border p-3'>
-          <div className='text-muted-foreground text-[10px] font-medium tracking-wider uppercase'>
+          <div className='text-muted-foreground text-3xs font-medium tracking-wider uppercase'>
             {t('#1 by usage')}
           </div>
           <div className='text-foreground mt-1 truncate text-base font-semibold'>
             {top.name}
           </div>
-          <p className='text-muted-foreground/70 truncate text-[11px]'>
+          <p className='text-muted-foreground/70 text-2xs truncate'>
             {top.category} · {formatTokenVolume(top.monthly_tokens)}{' '}
             {t('tokens / mo')}
           </p>
@@ -226,7 +226,7 @@ export function ModelDetailsApps(props: { model: PricingModel }) {
         ]}
       />
 
-      <p className='text-muted-foreground/60 text-[11px] leading-relaxed'>
+      <p className='text-muted-foreground/60 text-2xs leading-relaxed'>
         {t(
           'App rankings shown here are simulated for preview purposes and will be replaced with live usage data once the backend integration is complete.'
         )}

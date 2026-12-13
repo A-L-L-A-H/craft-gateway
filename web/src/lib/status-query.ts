@@ -43,7 +43,26 @@ import {
  */
 export const STATUS_QUERY_KEY = ['status'] as const
 
+/**
+ * The storage key for the cached status.
+ *
+ * One deployment can serve several domains, and each domain presents its own
+ * product name, so the cache is kept per host. A single shared key would show
+ * the name of the domain the reader visited last.
+ */
 export const STATUS_STORAGE_KEY = 'status'
+
+/** The host the page is served from, used to scope the cached status. */
+function currentHost(): string {
+  if (typeof window === 'undefined') return ''
+  return window.location.hostname || ''
+}
+
+/** The storage key that holds the status for the host the page is served from. */
+function statusStorageKey(): string {
+  const host = currentHost()
+  return host ? `${STATUS_STORAGE_KEY}:${host}` : STATUS_STORAGE_KEY
+}
 
 /** Status payload shape — loose on purpose; the backend map is open-ended. */
 export type StatusData = Record<string, unknown>
@@ -112,7 +131,7 @@ export function mapStatusDataToConfig(
 export function readCachedStatus(): StatusData | null {
   try {
     if (typeof window === 'undefined') return null
-    const raw = window.localStorage.getItem(STATUS_STORAGE_KEY)
+    const raw = window.localStorage.getItem(statusStorageKey())
     return raw ? (JSON.parse(raw) as StatusData) : null
   } catch {
     return null
@@ -123,7 +142,7 @@ export function readCachedStatus(): StatusData | null {
 function writeCachedStatus(status: StatusData | null): void {
   try {
     if (typeof window !== 'undefined' && status) {
-      window.localStorage.setItem(STATUS_STORAGE_KEY, JSON.stringify(status))
+      window.localStorage.setItem(statusStorageKey(), JSON.stringify(status))
     }
   } catch {
     /* Storage can be unavailable in private mode. */

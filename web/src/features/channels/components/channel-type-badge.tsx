@@ -98,7 +98,7 @@ export function TaskPluginChannelBadge(props: { pluginKey?: string }) {
           size='sm'
           copyable={false}
           showDot={false}
-          className='shrink-0 text-[10px]'
+          className='text-3xs shrink-0'
         />
       )}
     </div>

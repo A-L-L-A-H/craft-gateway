@@ -1,0 +1,209 @@
+/*
+Copyright (C) 2023-2026 A-L-L-A-H
+CRAFT — GATEWAY — E-ISP
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+See NOTICE for the origin of this project.
+*/
+/**
+ * Keeps the interface on the design tokens.
+ *
+ * The theme layer defines about forty-five semantic tokens, and the presets
+ * remap the surfaces through color-mix(). A class such as `bg-blue-500` does
+ * not take part in that, so it stays the same colour in every preset and in
+ * both modes. The rule reports those classes, and any literal colour in the
+ * source, so the drift cannot grow back.
+ *
+ * The rule is a warning rather than an error because a vendor brand colour
+ * has to stay literal. Those files are listed in the allow list below, with
+ * the reason, so the exception is visible.
+ */
+
+/** The Tailwind palette names that carry a colour. */
+const PALETTE_COLOURS = [
+  'amber',
+  'azure',
+  'blue',
+  'cyan',
+  'emerald',
+  'fuchsia',
+  'gray',
+  'green',
+  'indigo',
+  'lime',
+  'magenta',
+  'neutral',
+  'orange',
+  'pink',
+  'purple',
+  'red',
+  'rose',
+  'sky',
+  'slate',
+  'stone',
+  'teal',
+  'violet',
+  'white',
+  'yellow',
+  'zinc',
+]
+
+/** The palette shades Tailwind ships. */
+const PALETTE_SHADES = [
+  '50',
+  '100',
+  '200',
+  '300',
+  '400',
+  '500',
+  '600',
+  '700',
+  '800',
+  '900',
+  '950',
+]
+
+/**
+ * Files that are allowed to keep literal colours, with the reason. A vendor
+ * logo colour is part of the brand and cannot follow a theme.
+ */
+const ALLOWED_FILES = [
+  // Vendor and payment provider brand marks.
+  'src/features/rankings/components/market-share-section.tsx',
+  'src/features/wallet/constants.ts',
+  // The chart library reads its colours from the DOM, not from the class
+  // list, so the values live in the selector and not in a class.
+  'src/components/ui/chart.tsx',
+  // Brand assets.
+  'src/assets/',
+]
+
+const PALETTE_PATTERN = new RegExp(
+  `\\b(?:${PALETTE_COLOURS.join('|')})-(?:${PALETTE_SHADES.join('|')})\\b`
+)
+
+/** A literal colour: a hex value, or a raw rgb()/hsl() function. */
+const HEX_PATTERN = /#[0-9a-fA-F]{3,8}\b/
+const FUNCTION_PATTERN = /\b(?:rgb|rgba|hsl|hsla|oklch|oklab)\s*\(/
+
+/** The class names that carry a colour but are not palette classes. */
+const COLOUR_CLASS_PATTERN =
+  /\b(?:bg|text|border|ring|fill|stroke|from|via|to|shadow|outline|decoration|accent|caret|divide|placeholder)-[a-z]+(?:-\d{2,3})?\b/
+
+function isAllowed(filePath) {
+  return ALLOWED_FILES.some((allowed) => filePath.includes(allowed))
+}
+
+/** Read the string values out of a node, so a class name is inspected. */
+function stringValues(node, sourceCode) {
+  const values = []
+  if (!node) return values
+
+  if (node.type === 'Literal' && typeof node.value === 'string') {
+    values.push(node.value)
+    return values
+  }
+  if (node.type === 'TemplateLiteral') {
+    for (const quasi of node.quasis) {
+      if (typeof quasi.value.cooked === 'string')
+        values.push(quasi.value.cooked)
+    }
+    return values
+  }
+  if (node.type === 'JSXExpressionContainer') {
+    return stringValues(node.expression, sourceCode)
+  }
+  if (node.type === 'ConditionalExpression') {
+    return [
+      ...stringValues(node.consequent, sourceCode),
+      ...stringValues(node.alternate, sourceCode),
+    ]
+  }
+  if (node.type === 'LogicalExpression') {
+    return [
+      ...stringValues(node.left, sourceCode),
+      ...stringValues(node.right, sourceCode),
+    ]
+  }
+  if (node.type === 'ArrayExpression') {
+    return node.elements.flatMap((element) => stringValues(element, sourceCode))
+  }
+  if (node.type === 'CallExpression') {
+    const args = node.arguments ?? []
+    return args.flatMap((argument) => stringValues(argument, sourceCode))
+  }
+  if (
+    [
+      'TSAsExpression',
+      'TSTypeAssertion',
+      'TSNonNullExpression',
+      'TSSatisfiesExpression',
+      'ChainExpression',
+    ].includes(node.type)
+  ) {
+    return stringValues(node.expression, sourceCode)
+  }
+  return values
+}
+
+export default {
+  rules: {
+    'design-tokens': {
+      meta: {
+        type: 'suggestion',
+        schema: [],
+        messages: {
+          palette:
+            'Use a semantic token (bg-primary, text-muted-foreground, ...) instead of the raw palette class "{{value}}". A palette class does not follow the theme presets.',
+          literal:
+            'Use a semantic token instead of the literal colour "{{value}}". A literal colour does not follow the theme presets.',
+        },
+      },
+      create(context) {
+        const filePath = context.filename ?? context.physicalFilename ?? ''
+        if (isAllowed(filePath)) return {}
+
+        function report(node) {
+          for (const value of stringValues(node, context.sourceCode)) {
+            const palette = PALETTE_PATTERN.exec(value)
+            if (palette) {
+              context.report({
+                node,
+                messageId: 'palette',
+                data: { value: palette[0] },
+              })
+              continue
+            }
+            const literal =
+              HEX_PATTERN.exec(value) ?? FUNCTION_PATTERN.exec(value)
+            if (literal) {
+              context.report({
+                node,
+                messageId: 'literal',
+                data: { value: literal[0] },
+              })
+            }
+          }
+        }
+
+        return {
+          Literal: report,
+          TemplateElement: report,
+          JSXExpressionContainer: report,
+        }
+      },
+    },
+  },
+}

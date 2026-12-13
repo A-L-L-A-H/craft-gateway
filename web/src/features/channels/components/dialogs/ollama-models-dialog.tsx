@@ -40,9 +40,9 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Progress } from '@/components/ui/progress'
 import { Separator } from '@/components/ui/separator'
-import { getFreshAuthHeaders } from '@/lib/api'
 import { handleServerError } from '@/lib/handle-server-error'
 import { getServerMessage } from '@/lib/server-error-message'
+import { fetchWithFreshAuth, readServerSentEvents } from '@/lib/stream-response'
 
 import {
   deleteOllamaModel,
@@ -245,76 +245,55 @@ export function OllamaModelsDialog({
     setPullProgress({ status: 'starting', completed: 0, total: 0 })
 
     try {
-      const authHeaders = await getFreshAuthHeaders()
-      const response = await fetch('/api/channel/ollama/pull/stream', {
-        method: 'POST',
-        credentials: 'include',
-        headers: {
-          ...authHeaders,
-          Accept: 'text/event-stream',
-        },
-        body: JSON.stringify({
-          channel_id: channelId,
-          model_name: pullName.trim(),
-        }),
-        signal: controller.signal,
-      })
+      const response = await fetchWithFreshAuth(
+        '/api/channel/ollama/pull/stream',
+        {
+          method: 'POST',
+          headers: { Accept: 'text/event-stream' },
+          body: JSON.stringify({
+            channel_id: channelId,
+            model_name: pullName.trim(),
+          }),
+          signal: controller.signal,
+        }
+      )
 
-      if (!response.ok || !response.body) {
-        throw new Error(`HTTP ${response.status}: ${response.statusText}`)
-      }
+      await readServerSentEvents(response, (eventData) => {
+        if (eventData === '[DONE]') {
+          setIsPulling(false)
+          setPullProgress(null)
+          pullAbortRef.current = null
+          return false
+        }
 
-      const reader = response.body.getReader()
-      const decoder = new TextDecoder()
-      let buffer = ''
-
-      while (true) {
-        const { done, value } = await reader.read()
-        if (done) break
-
-        buffer += decoder.decode(value, { stream: true })
-        const lines = buffer.split('\n')
-        buffer = lines.pop() || ''
-
-        for (const line of lines) {
-          if (!line.startsWith('data: ')) continue
-          const eventData = line.slice(6)
-          if (!eventData) continue
-
-          if (eventData === '[DONE]') {
+        try {
+          const data = JSON.parse(eventData)
+          if (data?.status) {
+            setPullProgress(data)
+          } else if (data?.error) {
+            handleServerError(data, String(data.error))
             setIsPulling(false)
             setPullProgress(null)
             pullAbortRef.current = null
-            return
-          }
-
-          try {
-            const data = JSON.parse(eventData)
-            if (data?.status) {
-              setPullProgress(data)
-            } else if (data?.error) {
-              handleServerError(data, String(data.error))
-              setIsPulling(false)
-              setPullProgress(null)
-              pullAbortRef.current = null
-              return
-            } else if (data?.message) {
-              toast.success(String(data.message))
-              setPullName('')
-              setIsPulling(false)
-              setPullProgress(null)
-              pullAbortRef.current = null
-              await fetchOllamaModels()
+            return false
+          } else if (data?.message) {
+            toast.success(String(data.message))
+            setPullName('')
+            setIsPulling(false)
+            setPullProgress(null)
+            pullAbortRef.current = null
+            void fetchOllamaModels().then(() =>
               queryClient.invalidateQueries({
                 queryKey: channelsQueryKeys.lists(),
               })
-              return
-            }
-          } catch {
-            // ignore malformed events
+            )
+            return false
           }
+        } catch {
+          // ignore malformed events
         }
-      }
+        return true
+      })
 
       setIsPulling(false)
       setPullProgress(null)

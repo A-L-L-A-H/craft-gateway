@@ -36,24 +36,31 @@ export type SemanticColor =
   | 'grey'
   | 'slate'
 
+/**
+ * The background class for a semantic colour.
+ *
+ * These were the raw palette classes, which meant the colours did not follow
+ * the theme presets. They use the chart and status tokens now, the same
+ * tokens the avatar colours use, so a preset change reaches them too.
+ */
 export const colorToBgClass: Record<SemanticColor, string> = {
-  blue: 'bg-blue-500',
-  green: 'bg-green-500',
-  cyan: 'bg-cyan-500',
-  purple: 'bg-purple-500',
-  pink: 'bg-pink-500',
-  red: 'bg-red-500',
-  orange: 'bg-orange-500',
-  amber: 'bg-amber-500',
-  yellow: 'bg-yellow-500',
-  lime: 'bg-lime-500',
-  'light-green': 'bg-green-400',
-  teal: 'bg-teal-500',
-  'light-blue': 'bg-sky-400',
-  indigo: 'bg-indigo-500',
-  violet: 'bg-violet-500',
-  grey: 'bg-gray-400',
-  slate: 'bg-slate-500',
+  blue: 'bg-chart-1',
+  green: 'bg-success',
+  cyan: 'bg-chart-2',
+  purple: 'bg-chart-4',
+  pink: 'bg-chart-5',
+  red: 'bg-destructive',
+  orange: 'bg-warning',
+  amber: 'bg-warning',
+  yellow: 'bg-warning',
+  lime: 'bg-chart-3',
+  'light-green': 'bg-success',
+  teal: 'bg-chart-2',
+  'light-blue': 'bg-info',
+  indigo: 'bg-chart-1',
+  violet: 'bg-chart-4',
+  grey: 'bg-muted',
+  slate: 'bg-muted',
 }
 
 export const avatarColorMap: Record<SemanticColor, string> = {
@@ -88,29 +95,26 @@ export function getBgColorClass(color?: string): string {
 }
 
 /**
- * Chart color palette - Modern gradient colors compatible with light/dark themes
- * Uses HSL format for better theme adaptation
+ * The chart colour tokens.
+ *
+ * The palette used to be twelve HSL literals that duplicated the five
+ * --chart-* tokens with an unrelated palette, and the literals did not follow
+ * the theme presets. The tokens are the single source now, and
+ * resolveThemeColor turns one into a value a canvas can use.
  */
-export const CHART_COLORS = [
-  'hsl(217, 91%, 60%)', // blue
-  'hsl(142, 76%, 36%)', // green
-  'hsl(38, 92%, 50%)', // amber
-  'hsl(258, 90%, 66%)', // violet
-  'hsl(330, 81%, 60%)', // pink
-  'hsl(189, 94%, 43%)', // cyan
-  'hsl(25, 95%, 53%)', // orange
-  'hsl(239, 84%, 67%)', // indigo
-  'hsl(173, 80%, 40%)', // teal
-  'hsl(271, 91%, 65%)', // purple
-  'hsl(199, 89%, 48%)', // sky
-  'hsl(280, 65%, 60%)', // fuchsia
+export const CHART_COLOR_TOKENS = [
+  '--chart-1',
+  '--chart-2',
+  '--chart-3',
+  '--chart-4',
+  '--chart-5',
 ] as const
 
 /**
- * Get a chart color by index (cycles through the palette)
+ * Get a chart colour token by index, cycling through the palette.
  */
-export function getChartColor(index: number): string {
-  return CHART_COLORS[index % CHART_COLORS.length]
+export function getChartColorToken(index: number): string {
+  return CHART_COLOR_TOKENS[index % CHART_COLOR_TOKENS.length]
 }
 
 /**

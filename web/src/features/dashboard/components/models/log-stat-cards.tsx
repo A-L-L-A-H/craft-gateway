@@ -206,7 +206,7 @@ export function LogStatCards(props: LogStatCardsProps) {
                   <Icon />
                 </IconBadge>
                 <div
-                  className='text-muted-foreground truncate text-[11px] leading-4 font-medium tracking-wide uppercase sm:text-xs sm:tracking-wider'
+                  className='text-muted-foreground text-2xs truncate leading-4 font-medium tracking-wide uppercase sm:text-xs sm:tracking-wider'
                   title={it.title}
                 >
                   {it.title}

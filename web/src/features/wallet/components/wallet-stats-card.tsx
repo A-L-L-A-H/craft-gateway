@@ -85,7 +85,7 @@ export function WalletStatsCard(props: WalletStatsCardProps) {
             <IconBadge tone={item.tone} size='stat'>
               <item.icon />
             </IconBadge>
-            <div className='text-muted-foreground truncate text-[11px] font-medium tracking-wider uppercase sm:text-xs'>
+            <div className='text-muted-foreground text-2xs truncate font-medium tracking-wider uppercase sm:text-xs'>
               {item.label}
             </div>
           </div>

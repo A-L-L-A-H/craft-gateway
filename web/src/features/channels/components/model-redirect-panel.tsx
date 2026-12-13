@@ -65,7 +65,7 @@ export function ModelRedirectPanel(props: ModelRedirectPanelProps) {
     <FloatingWindow
       title={t('Model redirects')}
       badge={
-        <Badge variant='secondary' className='h-4 px-1 text-[10px]'>
+        <Badge variant='secondary' className='text-3xs h-4 px-1'>
           {props.mappingCount}
         </Badge>
       }

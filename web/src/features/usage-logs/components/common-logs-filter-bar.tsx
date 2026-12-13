@@ -396,7 +396,7 @@ export function CommonLogsFilterBar<TData>(
             {selectedLogType?.deprecated && (
               <Badge
                 variant='secondary'
-                className='h-4 px-1.5 text-[10px] font-normal'
+                className='text-3xs h-4 px-1.5 font-normal'
                 title={deprecatedTypeDescription}
               >
                 {t('Deprecated')}
@@ -422,7 +422,7 @@ export function CommonLogsFilterBar<TData>(
                 {type.deprecated && (
                   <Badge
                     variant='secondary'
-                    className='h-4 px-1.5 text-[10px] font-normal'
+                    className='text-3xs h-4 px-1.5 font-normal'
                     title={deprecatedTypeDescription}
                   >
                     {t('Deprecated')}
