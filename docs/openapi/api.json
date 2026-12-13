@@ -372,6 +372,36 @@
             "Combination1243": []
           }
         ]
+      },
+      "post": {
+        "summary": "model meta",
+        "deprecated": false,
+        "description": "model meta",
+        "tags": [
+          "模型管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "put": {
+        "summary": "model meta",
+        "deprecated": false,
+        "description": "model meta",
+        "tags": [
+          "模型管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
       }
     },
     "/api/ratio_config": {
@@ -1768,6 +1798,21 @@
             "Combination1243": []
           }
         ]
+      },
+      "post": {
+        "summary": "top up",
+        "deprecated": false,
+        "description": "top up",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
       }
     },
     "/api/user/": {
@@ -2336,6 +2381,21 @@
             "Combination1243": []
           }
         ]
+      },
+      "post": {
+        "summary": "epay notify",
+        "deprecated": false,
+        "description": "epay notify",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
       }
     },
     "/api/stripe/webhook": {
@@ -5368,6 +5428,3630 @@
             "Combination1243": []
           }
         ]
+      }
+    },
+    "/api/audit": {
+      "get": {
+        "summary": "audit logs",
+        "deprecated": false,
+        "description": "audit logs",
+        "tags": [
+          "日志"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/audit/self": {
+      "get": {
+        "summary": "audit logs",
+        "deprecated": false,
+        "description": "audit logs",
+        "tags": [
+          "日志"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/authz/catalog": {
+      "get": {
+        "summary": "permission catalog",
+        "deprecated": false,
+        "description": "permission catalog",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel": {
+      "get": {
+        "summary": "all channels",
+        "deprecated": false,
+        "description": "all channels",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "post": {
+        "summary": "add channel",
+        "deprecated": false,
+        "description": "add channel",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "put": {
+        "summary": "channel",
+        "deprecated": false,
+        "description": "channel",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/copy/{param}": {
+      "post": {
+        "summary": "copy channel",
+        "deprecated": false,
+        "description": "copy channel",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/default_base_urls": {
+      "get": {
+        "summary": "channel Default Base URLs",
+        "deprecated": false,
+        "description": "channel Default Base URLs",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/fetch_models/{param}": {
+      "get": {
+        "summary": "upstream models",
+        "deprecated": false,
+        "description": "upstream models",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/ollama/delete": {
+      "delete": {
+        "summary": "ollama Delete Model",
+        "deprecated": false,
+        "description": "ollama Delete Model",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/ollama/pull": {
+      "post": {
+        "summary": "ollama Pull Model",
+        "deprecated": false,
+        "description": "ollama Pull Model",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/ollama/pull/stream": {
+      "post": {
+        "summary": "ollama Pull Model Stream",
+        "deprecated": false,
+        "description": "ollama Pull Model Stream",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/ollama/version/{param}": {
+      "get": {
+        "summary": "ollama version",
+        "deprecated": false,
+        "description": "ollama version",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/ops": {
+      "get": {
+        "summary": "channel ops",
+        "deprecated": false,
+        "description": "channel ops",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/plugin_login/callback": {
+      "post": {
+        "summary": "complete Plugin Login Callback",
+        "deprecated": false,
+        "description": "complete Plugin Login Callback",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/priority/order": {
+      "get": {
+        "summary": "channel Priority Order",
+        "deprecated": false,
+        "description": "channel Priority Order",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/priority/reorder": {
+      "post": {
+        "summary": "reorder Channel Priority",
+        "deprecated": false,
+        "description": "reorder Channel Priority",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/status/batch": {
+      "post": {
+        "summary": "batch Update Channel Status",
+        "deprecated": false,
+        "description": "batch Update Channel Status",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/test/{param}": {
+      "get": {
+        "summary": "test channel",
+        "deprecated": false,
+        "description": "test channel",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/update_balance/task/{param}": {
+      "get": {
+        "summary": "channel Balance Task",
+        "deprecated": false,
+        "description": "channel Balance Task",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/update_balance/{param}": {
+      "get": {
+        "summary": "channel balance",
+        "deprecated": false,
+        "description": "channel balance",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/upstream_updates/apply": {
+      "post": {
+        "summary": "apply Channel Upstream Model Updates",
+        "deprecated": false,
+        "description": "apply Channel Upstream Model Updates",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/upstream_updates/apply_all": {
+      "post": {
+        "summary": "apply All Channel Upstream Model Updates",
+        "deprecated": false,
+        "description": "apply All Channel Upstream Model Updates",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/upstream_updates/detect": {
+      "post": {
+        "summary": "detect Channel Upstream Model Updates",
+        "deprecated": false,
+        "description": "detect Channel Upstream Model Updates",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/upstream_updates/detect_all": {
+      "post": {
+        "summary": "detect All Channel Upstream Model Updates",
+        "deprecated": false,
+        "description": "detect All Channel Upstream Model Updates",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/{param}": {
+      "delete": {
+        "summary": "channel",
+        "deprecated": false,
+        "description": "channel",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "get": {
+        "summary": "channel",
+        "deprecated": false,
+        "description": "channel",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/{param}/codex/refresh": {
+      "post": {
+        "summary": "refresh Codex Channel Credential",
+        "deprecated": false,
+        "description": "refresh Codex Channel Credential",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/{param}/codex/usage": {
+      "get": {
+        "summary": "codex Channel Usage",
+        "deprecated": false,
+        "description": "codex Channel Usage",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/{param}/codex/usage/reset": {
+      "post": {
+        "summary": "reset Codex Channel Usage",
+        "deprecated": false,
+        "description": "reset Codex Channel Usage",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/{param}/codex/usage/reset-credits": {
+      "get": {
+        "summary": "codex Channel Rate Limit Reset Credits",
+        "deprecated": false,
+        "description": "codex Channel Rate Limit Reset Credits",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/{param}/key": {
+      "post": {
+        "summary": "channel key",
+        "deprecated": false,
+        "description": "channel key",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/{param}/plugin_credentials": {
+      "get": {
+        "summary": "plugin credentials",
+        "deprecated": false,
+        "description": "plugin credentials",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/{param}/plugin_login": {
+      "post": {
+        "summary": "start Plugin Login",
+        "deprecated": false,
+        "description": "start Plugin Login",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/{param}/plugin_login/continue": {
+      "post": {
+        "summary": "continue Plugin Login",
+        "deprecated": false,
+        "description": "continue Plugin Login",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/{param}/sglang/status": {
+      "get": {
+        "summary": "sglang Channel Status",
+        "deprecated": false,
+        "description": "sglang Channel Status",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/{param}/status": {
+      "post": {
+        "summary": "channel status",
+        "deprecated": false,
+        "description": "channel status",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/channel/{param}/vllm/status": {
+      "get": {
+        "summary": "vllmchannel status",
+        "deprecated": false,
+        "description": "vllmchannel status",
+        "tags": [
+          "渠道管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/custom-oauth-provider": {
+      "get": {
+        "summary": "custom OAuth Providers",
+        "deprecated": false,
+        "description": "custom OAuth Providers",
+        "tags": [
+          "OAuth"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "post": {
+        "summary": "custom OAuth Provider",
+        "deprecated": false,
+        "description": "custom OAuth Provider",
+        "tags": [
+          "OAuth"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/custom-oauth-provider/discovery": {
+      "post": {
+        "summary": "custom OAuth Discovery",
+        "deprecated": false,
+        "description": "custom OAuth Discovery",
+        "tags": [
+          "OAuth"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/custom-oauth-provider/{param}": {
+      "delete": {
+        "summary": "custom OAuth Provider",
+        "deprecated": false,
+        "description": "custom OAuth Provider",
+        "tags": [
+          "OAuth"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "get": {
+        "summary": "custom OAuth Provider",
+        "deprecated": false,
+        "description": "custom OAuth Provider",
+        "tags": [
+          "OAuth"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "put": {
+        "summary": "custom OAuth Provider",
+        "deprecated": false,
+        "description": "custom OAuth Provider",
+        "tags": [
+          "OAuth"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/data": {
+      "get": {
+        "summary": "all Quota Dates",
+        "deprecated": false,
+        "description": "all Quota Dates",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/data/flow": {
+      "get": {
+        "summary": "all Flow Quota Dates",
+        "deprecated": false,
+        "description": "all Flow Quota Dates",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/data/flow/self": {
+      "get": {
+        "summary": "user Flow Quota Dates",
+        "deprecated": false,
+        "description": "user Flow Quota Dates",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/data/perf-metrics/summary": {
+      "get": {
+        "summary": "dashboard Perf Metrics Summary",
+        "deprecated": false,
+        "description": "dashboard Perf Metrics Summary",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/data/users": {
+      "get": {
+        "summary": "quota Dates By User",
+        "deprecated": false,
+        "description": "quota Dates By User",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/deployments": {
+      "get": {
+        "summary": "all deployments",
+        "deprecated": false,
+        "description": "all deployments",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "post": {
+        "summary": "deployment",
+        "deprecated": false,
+        "description": "deployment",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/deployments/available-replicas": {
+      "get": {
+        "summary": "available replicas",
+        "deprecated": false,
+        "description": "available replicas",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/deployments/check-name": {
+      "get": {
+        "summary": "check Cluster Name Availability",
+        "deprecated": false,
+        "description": "check Cluster Name Availability",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/deployments/hardware-types": {
+      "get": {
+        "summary": "hardware types",
+        "deprecated": false,
+        "description": "hardware types",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/deployments/locations": {
+      "get": {
+        "summary": "locations",
+        "deprecated": false,
+        "description": "locations",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/deployments/price-estimation": {
+      "post": {
+        "summary": "price estimation",
+        "deprecated": false,
+        "description": "price estimation",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/deployments/search": {
+      "get": {
+        "summary": "search deployments",
+        "deprecated": false,
+        "description": "search deployments",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/deployments/settings": {
+      "get": {
+        "summary": "model Deployment Settings",
+        "deprecated": false,
+        "description": "model Deployment Settings",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/deployments/settings/test-connection": {
+      "post": {
+        "summary": "test Io Net Connection",
+        "deprecated": false,
+        "description": "test Io Net Connection",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/deployments/test-connection": {
+      "post": {
+        "summary": "test Io Net Connection",
+        "deprecated": false,
+        "description": "test Io Net Connection",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/deployments/{param}": {
+      "delete": {
+        "summary": "deployment",
+        "deprecated": false,
+        "description": "deployment",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "get": {
+        "summary": "deployment",
+        "deprecated": false,
+        "description": "deployment",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "put": {
+        "summary": "deployment",
+        "deprecated": false,
+        "description": "deployment",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/deployments/{param}/containers": {
+      "get": {
+        "summary": "deployment containers",
+        "deprecated": false,
+        "description": "deployment containers",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/deployments/{param}/containers/{param}": {
+      "get": {
+        "summary": "container details",
+        "deprecated": false,
+        "description": "container details",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/deployments/{param}/extend": {
+      "post": {
+        "summary": "extend deployment",
+        "deprecated": false,
+        "description": "extend deployment",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/deployments/{param}/logs": {
+      "get": {
+        "summary": "deployment logs",
+        "deprecated": false,
+        "description": "deployment logs",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/deployments/{param}/name": {
+      "put": {
+        "summary": "deployment name",
+        "deprecated": false,
+        "description": "deployment name",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/group": {
+      "get": {
+        "summary": "groups",
+        "deprecated": false,
+        "description": "groups",
+        "tags": [
+          "分组"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/log": {
+      "get": {
+        "summary": "all logs",
+        "deprecated": false,
+        "description": "all logs",
+        "tags": [
+          "日志"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/log/channel_affinity_usage_cache": {
+      "get": {
+        "summary": "channel Affinity Usage Cache Stats",
+        "deprecated": false,
+        "description": "channel Affinity Usage Cache Stats",
+        "tags": [
+          "日志"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/log/export": {
+      "get": {
+        "summary": "export All Logs",
+        "deprecated": false,
+        "description": "export All Logs",
+        "tags": [
+          "日志"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/log/self/export": {
+      "get": {
+        "summary": "export User Logs",
+        "deprecated": false,
+        "description": "export User Logs",
+        "tags": [
+          "日志"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/mj": {
+      "get": {
+        "summary": "all midjourney",
+        "deprecated": false,
+        "description": "all midjourney",
+        "tags": [
+          "任务"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/models/delete": {
+      "post": {
+        "summary": "batch Delete Model Meta",
+        "deprecated": false,
+        "description": "batch Delete Model Meta",
+        "tags": [
+          "模型管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/models/square_usage": {
+      "get": {
+        "summary": "model Square Usage",
+        "deprecated": false,
+        "description": "model Square Usage",
+        "tags": [
+          "模型管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/models/{param}": {
+      "delete": {
+        "summary": "model meta",
+        "deprecated": false,
+        "description": "model meta",
+        "tags": [
+          "模型管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "get": {
+        "summary": "model meta",
+        "deprecated": false,
+        "description": "model meta",
+        "tags": [
+          "模型管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/oauth/email/bind/resend": {
+      "post": {
+        "summary": "email Bind Resend",
+        "deprecated": false,
+        "description": "email Bind Resend",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/oauth/email/bind/start": {
+      "post": {
+        "summary": "email Bind Start",
+        "deprecated": false,
+        "description": "email Bind Start",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/oauth/telegram/bind/{param}": {
+      "get": {
+        "summary": "telegram Legacy Auth",
+        "deprecated": false,
+        "description": "telegram Legacy Auth",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/oauth/{param}": {
+      "get": {
+        "summary": "handle oauth",
+        "deprecated": false,
+        "description": "handle oauth",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/option": {
+      "get": {
+        "summary": "options",
+        "deprecated": false,
+        "description": "options",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "put": {
+        "summary": "option",
+        "deprecated": false,
+        "description": "option",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/option/channel_affinity_cache": {
+      "delete": {
+        "summary": "clear Channel Affinity Cache",
+        "deprecated": false,
+        "description": "clear Channel Affinity Cache",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "get": {
+        "summary": "channel Affinity Cache Stats",
+        "deprecated": false,
+        "description": "channel Affinity Cache Stats",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/option/model_pricing": {
+      "get": {
+        "summary": "model Pricing Config",
+        "deprecated": false,
+        "description": "model Pricing Config",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "patch": {
+        "summary": "model Pricing Config",
+        "deprecated": false,
+        "description": "model Pricing Config",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/option/model_pricing/convert": {
+      "post": {
+        "summary": "preview Model Pricing Conversion",
+        "deprecated": false,
+        "description": "preview Model Pricing Conversion",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/option/model_pricing/issues": {
+      "get": {
+        "summary": "model Pricing Issues",
+        "deprecated": false,
+        "description": "model Pricing Issues",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/option/model_pricing/preview": {
+      "post": {
+        "summary": "preview Model Pricing",
+        "deprecated": false,
+        "description": "preview Model Pricing",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/option/passkey/domains": {
+      "put": {
+        "summary": "passkey domains",
+        "deprecated": false,
+        "description": "passkey domains",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/option/payment_compliance": {
+      "post": {
+        "summary": "confirm Payment Compliance",
+        "deprecated": false,
+        "description": "confirm Payment Compliance",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/option/request_policy": {
+      "get": {
+        "summary": "request policy",
+        "deprecated": false,
+        "description": "request policy",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "patch": {
+        "summary": "request policy",
+        "deprecated": false,
+        "description": "request policy",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/option/waffo-pancake/catalog": {
+      "get": {
+        "summary": "waffo Pancake Catalog",
+        "deprecated": false,
+        "description": "waffo Pancake Catalog",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/option/waffo-pancake/pair": {
+      "post": {
+        "summary": "waffo Pancake Pair",
+        "deprecated": false,
+        "description": "waffo Pancake Pair",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/option/waffo-pancake/save": {
+      "post": {
+        "summary": "save Waffo Pancake",
+        "deprecated": false,
+        "description": "save Waffo Pancake",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/option/waffo-pancake/subscription-product": {
+      "post": {
+        "summary": "waffo Pancake Subscription Product",
+        "deprecated": false,
+        "description": "waffo Pancake Subscription Product",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/option/waffo-pancake/subscription-product-options": {
+      "get": {
+        "summary": "waffo Pancake Subscription Product Options",
+        "deprecated": false,
+        "description": "waffo Pancake Subscription Product Options",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/perf-metrics": {
+      "get": {
+        "summary": "perf metrics",
+        "deprecated": false,
+        "description": "perf metrics",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/perf-metrics/summary": {
+      "get": {
+        "summary": "perf Metrics Summary",
+        "deprecated": false,
+        "description": "perf Metrics Summary",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/performance/disk_cache": {
+      "delete": {
+        "summary": "clear Disk Cache",
+        "deprecated": false,
+        "description": "clear Disk Cache",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/performance/gc": {
+      "post": {
+        "summary": "force gc",
+        "deprecated": false,
+        "description": "force gc",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/performance/logs": {
+      "delete": {
+        "summary": "cleanup Log Files",
+        "deprecated": false,
+        "description": "cleanup Log Files",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "get": {
+        "summary": "log files",
+        "deprecated": false,
+        "description": "log files",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/performance/reset_stats": {
+      "post": {
+        "summary": "reset Performance Stats",
+        "deprecated": false,
+        "description": "reset Performance Stats",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/performance/stats": {
+      "get": {
+        "summary": "performance stats",
+        "deprecated": false,
+        "description": "performance stats",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/plugin/task": {
+      "get": {
+        "summary": "task plugins",
+        "deprecated": false,
+        "description": "task plugins",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "post": {
+        "summary": "upload Task Plugin",
+        "deprecated": false,
+        "description": "upload Task Plugin",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "put": {
+        "summary": "upload Task Plugin",
+        "deprecated": false,
+        "description": "upload Task Plugin",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/plugin/task/marketplace/sources": {
+      "get": {
+        "summary": "task Plugin Marketplace Sources",
+        "deprecated": false,
+        "description": "task Plugin Marketplace Sources",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "put": {
+        "summary": "task Plugin Marketplace Sources",
+        "deprecated": false,
+        "description": "task Plugin Marketplace Sources",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/plugin/task/runtime/status": {
+      "get": {
+        "summary": "task Plugin Runtime",
+        "deprecated": false,
+        "description": "task Plugin Runtime",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/plugin/task/{param}": {
+      "get": {
+        "summary": "task plugin",
+        "deprecated": false,
+        "description": "task plugin",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/plugin/task/{param}/activate": {
+      "post": {
+        "summary": "activate Task Plugin",
+        "deprecated": false,
+        "description": "activate Task Plugin",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/plugin/task/{param}/dryrun": {
+      "post": {
+        "summary": "dry Run Task Plugin",
+        "deprecated": false,
+        "description": "dry Run Task Plugin",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/plugin/task/{param}/icon": {
+      "get": {
+        "summary": "task Plugin Icon",
+        "deprecated": false,
+        "description": "task Plugin Icon",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/plugin/task/{param}/status": {
+      "post": {
+        "summary": "set Task Plugin Status",
+        "deprecated": false,
+        "description": "set Task Plugin Status",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/plugin/task/{param}/versions": {
+      "get": {
+        "summary": "task Plugin Versions",
+        "deprecated": false,
+        "description": "task Plugin Versions",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/plugin/task/{param}/versions/{param}": {
+      "delete": {
+        "summary": "task Plugin Version",
+        "deprecated": false,
+        "description": "task Plugin Version",
+        "tags": [
+          "供应商"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/prefill_group": {
+      "get": {
+        "summary": "prefill groups",
+        "deprecated": false,
+        "description": "prefill groups",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "post": {
+        "summary": "prefill group",
+        "deprecated": false,
+        "description": "prefill group",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "put": {
+        "summary": "prefill group",
+        "deprecated": false,
+        "description": "prefill group",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/prefill_group/{param}": {
+      "delete": {
+        "summary": "prefill group",
+        "deprecated": false,
+        "description": "prefill group",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/rankings": {
+      "get": {
+        "summary": "rankings",
+        "deprecated": false,
+        "description": "rankings",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/redemption": {
+      "get": {
+        "summary": "all redemptions",
+        "deprecated": false,
+        "description": "all redemptions",
+        "tags": [
+          "兑换码"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "post": {
+        "summary": "add redemption",
+        "deprecated": false,
+        "description": "add redemption",
+        "tags": [
+          "兑换码"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "put": {
+        "summary": "redemption",
+        "deprecated": false,
+        "description": "redemption",
+        "tags": [
+          "兑换码"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/redemption/batch": {
+      "post": {
+        "summary": "redemption batch",
+        "deprecated": false,
+        "description": "redemption batch",
+        "tags": [
+          "兑换码"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/redemption/{param}": {
+      "delete": {
+        "summary": "redemption",
+        "deprecated": false,
+        "description": "redemption",
+        "tags": [
+          "兑换码"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "get": {
+        "summary": "redemption",
+        "deprecated": false,
+        "description": "redemption",
+        "tags": [
+          "兑换码"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/request_plugin/dry_run": {
+      "post": {
+        "summary": "dry Run Request Plugins",
+        "deprecated": false,
+        "description": "dry Run Request Plugins",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/request_plugin/instances": {
+      "get": {
+        "summary": "request Plugin Instances",
+        "deprecated": false,
+        "description": "request Plugin Instances",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "put": {
+        "summary": "request Plugin Instances",
+        "deprecated": false,
+        "description": "request Plugin Instances",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/subscription/admin/bind": {
+      "post": {
+        "summary": "admin Bind Subscription",
+        "deprecated": false,
+        "description": "admin Bind Subscription",
+        "tags": [
+          "充值"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/subscription/admin/plans": {
+      "get": {
+        "summary": "admin List Subscription Plans",
+        "deprecated": false,
+        "description": "admin List Subscription Plans",
+        "tags": [
+          "充值"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "post": {
+        "summary": "admin Create Subscription Plan",
+        "deprecated": false,
+        "description": "admin Create Subscription Plan",
+        "tags": [
+          "充值"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/subscription/admin/plans/{param}": {
+      "patch": {
+        "summary": "admin Update Subscription Plan Status",
+        "deprecated": false,
+        "description": "admin Update Subscription Plan Status",
+        "tags": [
+          "充值"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "put": {
+        "summary": "admin Update Subscription Plan",
+        "deprecated": false,
+        "description": "admin Update Subscription Plan",
+        "tags": [
+          "充值"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/subscription/admin/plans/{param}/subscriptions/reset": {
+      "post": {
+        "summary": "admin Reset Plan Subscriptions",
+        "deprecated": false,
+        "description": "admin Reset Plan Subscriptions",
+        "tags": [
+          "充值"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/subscription/admin/user_subscriptions/{param}": {
+      "delete": {
+        "summary": "admin Delete User Subscription",
+        "deprecated": false,
+        "description": "admin Delete User Subscription",
+        "tags": [
+          "充值"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/subscription/admin/user_subscriptions/{param}/invalidate": {
+      "post": {
+        "summary": "admin Invalidate User Subscription",
+        "deprecated": false,
+        "description": "admin Invalidate User Subscription",
+        "tags": [
+          "充值"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/subscription/admin/users/{param}/subscriptions": {
+      "get": {
+        "summary": "admin List User Subscriptions",
+        "deprecated": false,
+        "description": "admin List User Subscriptions",
+        "tags": [
+          "充值"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "post": {
+        "summary": "admin Create User Subscription",
+        "deprecated": false,
+        "description": "admin Create User Subscription",
+        "tags": [
+          "充值"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/subscription/admin/users/{param}/subscriptions/reset": {
+      "post": {
+        "summary": "admin Reset User Subscriptions By Plan",
+        "deprecated": false,
+        "description": "admin Reset User Subscriptions By Plan",
+        "tags": [
+          "充值"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/subscription/balance/pay": {
+      "post": {
+        "summary": "subscription Request Balance Pay",
+        "deprecated": false,
+        "description": "subscription Request Balance Pay",
+        "tags": [
+          "充值"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/subscription/creem/pay": {
+      "post": {
+        "summary": "subscription Request Creem Pay",
+        "deprecated": false,
+        "description": "subscription Request Creem Pay",
+        "tags": [
+          "充值"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/subscription/epay/notify": {
+      "get": {
+        "summary": "subscription Epay Notify",
+        "deprecated": false,
+        "description": "subscription Epay Notify",
+        "tags": [
+          "充值"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "post": {
+        "summary": "subscription Epay Notify",
+        "deprecated": false,
+        "description": "subscription Epay Notify",
+        "tags": [
+          "充值"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/subscription/epay/pay": {
+      "post": {
+        "summary": "subscription Request Epay",
+        "deprecated": false,
+        "description": "subscription Request Epay",
+        "tags": [
+          "充值"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/subscription/epay/return": {
+      "get": {
+        "summary": "subscription Epay Return",
+        "deprecated": false,
+        "description": "subscription Epay Return",
+        "tags": [
+          "充值"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "post": {
+        "summary": "subscription Epay Return",
+        "deprecated": false,
+        "description": "subscription Epay Return",
+        "tags": [
+          "充值"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/subscription/plans": {
+      "get": {
+        "summary": "subscription plans",
+        "deprecated": false,
+        "description": "subscription plans",
+        "tags": [
+          "充值"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/subscription/self": {
+      "get": {
+        "summary": "subscription self",
+        "deprecated": false,
+        "description": "subscription self",
+        "tags": [
+          "充值"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/subscription/self/preference": {
+      "put": {
+        "summary": "subscription preference",
+        "deprecated": false,
+        "description": "subscription preference",
+        "tags": [
+          "充值"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/subscription/stripe/pay": {
+      "post": {
+        "summary": "subscription Request Stripe Pay",
+        "deprecated": false,
+        "description": "subscription Request Stripe Pay",
+        "tags": [
+          "充值"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/subscription/waffo-pancake/pay": {
+      "post": {
+        "summary": "subscription Request Waffo Pancake Pay",
+        "deprecated": false,
+        "description": "subscription Request Waffo Pancake Pay",
+        "tags": [
+          "充值"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/system-info/instances": {
+      "get": {
+        "summary": "system instances",
+        "deprecated": false,
+        "description": "system instances",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/system-info/instances/{param}": {
+      "delete": {
+        "summary": "stale System Instance",
+        "deprecated": false,
+        "description": "stale System Instance",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/system-info/stale-instances": {
+      "delete": {
+        "summary": "stale System Instances",
+        "deprecated": false,
+        "description": "stale System Instances",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/system-info/sync": {
+      "get": {
+        "summary": "node sync",
+        "deprecated": false,
+        "description": "node sync",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/system-task/current": {
+      "get": {
+        "summary": "current System Task",
+        "deprecated": false,
+        "description": "current System Task",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/system-task/history": {
+      "delete": {
+        "summary": "system Task History",
+        "deprecated": false,
+        "description": "system Task History",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/system-task/list": {
+      "get": {
+        "summary": "system tasks",
+        "deprecated": false,
+        "description": "system tasks",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/system-task/{param}": {
+      "get": {
+        "summary": "system task",
+        "deprecated": false,
+        "description": "system task",
+        "tags": [
+          "系统设置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/task": {
+      "get": {
+        "summary": "all task",
+        "deprecated": false,
+        "description": "all task",
+        "tags": [
+          "任务"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/task/{param}/artifacts": {
+      "get": {
+        "summary": "dashboard Task Artifacts",
+        "deprecated": false,
+        "description": "dashboard Task Artifacts",
+        "tags": [
+          "任务"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/task_plugin_options": {
+      "get": {
+        "summary": "task Plugin Options",
+        "deprecated": false,
+        "description": "task Plugin Options",
+        "tags": [
+          "任务"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/token": {
+      "get": {
+        "summary": "all tokens",
+        "deprecated": false,
+        "description": "all tokens",
+        "tags": [
+          "令牌管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "post": {
+        "summary": "add token",
+        "deprecated": false,
+        "description": "add token",
+        "tags": [
+          "令牌管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "put": {
+        "summary": "token",
+        "deprecated": false,
+        "description": "token",
+        "tags": [
+          "令牌管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/token/auto-groups": {
+      "get": {
+        "summary": "token Auto Groups",
+        "deprecated": false,
+        "description": "token Auto Groups",
+        "tags": [
+          "令牌管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/token/batch/keys": {
+      "post": {
+        "summary": "token Keys Batch",
+        "deprecated": false,
+        "description": "token Keys Batch",
+        "tags": [
+          "令牌管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/token/{param}": {
+      "delete": {
+        "summary": "token",
+        "deprecated": false,
+        "description": "token",
+        "tags": [
+          "令牌管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "get": {
+        "summary": "token",
+        "deprecated": false,
+        "description": "token",
+        "tags": [
+          "令牌管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/token/{param}/key": {
+      "post": {
+        "summary": "token key",
+        "deprecated": false,
+        "description": "token key",
+        "tags": [
+          "令牌管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/usage/token": {
+      "get": {
+        "summary": "token usage",
+        "deprecated": false,
+        "description": "token usage",
+        "tags": [
+          "数据统计"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/user": {
+      "get": {
+        "summary": "all users",
+        "deprecated": false,
+        "description": "all users",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "post": {
+        "summary": "user",
+        "deprecated": false,
+        "description": "user",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "put": {
+        "summary": "user",
+        "deprecated": false,
+        "description": "user",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/user/access_tokens": {
+      "get": {
+        "summary": "access tokens",
+        "deprecated": false,
+        "description": "access tokens",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "post": {
+        "summary": "access token",
+        "deprecated": false,
+        "description": "access token",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/user/access_tokens/catalog": {
+      "get": {
+        "summary": "access Token Catalog",
+        "deprecated": false,
+        "description": "access Token Catalog",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/user/access_tokens/legacy": {
+      "delete": {
+        "summary": "revoke Legacy Access Token",
+        "deprecated": false,
+        "description": "revoke Legacy Access Token",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/user/access_tokens/scopes": {
+      "get": {
+        "summary": "access Token Scopes",
+        "deprecated": false,
+        "description": "access Token Scopes",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/user/access_tokens/{param}": {
+      "delete": {
+        "summary": "access token",
+        "deprecated": false,
+        "description": "access token",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "patch": {
+        "summary": "access token",
+        "deprecated": false,
+        "description": "access token",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/user/checkin": {
+      "get": {
+        "summary": "checkin status",
+        "deprecated": false,
+        "description": "checkin status",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "post": {
+        "summary": "do checkin",
+        "deprecated": false,
+        "description": "do checkin",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/user/login/encryption-key": {
+      "get": {
+        "summary": "password Encryption Key",
+        "deprecated": false,
+        "description": "password Encryption Key",
+        "tags": [
+          "用户登陆注册"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/user/login/passkey/begin": {
+      "post": {
+        "summary": "login Passkey Begin",
+        "deprecated": false,
+        "description": "login Passkey Begin",
+        "tags": [
+          "用户登陆注册"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/user/login/passkey/finish": {
+      "post": {
+        "summary": "login Passkey Finish",
+        "deprecated": false,
+        "description": "login Passkey Finish",
+        "tags": [
+          "用户登陆注册"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/user/login/verify": {
+      "post": {
+        "summary": "verify login",
+        "deprecated": false,
+        "description": "verify login",
+        "tags": [
+          "用户登陆注册"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/user/oauth/bindings": {
+      "get": {
+        "summary": "user OAuth Bindings",
+        "deprecated": false,
+        "description": "user OAuth Bindings",
+        "tags": [
+          "OAuth"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/user/oauth/bindings/{param}": {
+      "delete": {
+        "summary": "unbind Custom OAuth",
+        "deprecated": false,
+        "description": "unbind Custom OAuth",
+        "tags": [
+          "OAuth"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/user/sessions/{param}": {
+      "delete": {
+        "summary": "login session",
+        "deprecated": false,
+        "description": "login session",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/user/waffo-pancake/amount": {
+      "post": {
+        "summary": "request Waffo Pancake Amount",
+        "deprecated": false,
+        "description": "request Waffo Pancake Amount",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/user/waffo-pancake/pay": {
+      "post": {
+        "summary": "request Waffo Pancake Pay",
+        "deprecated": false,
+        "description": "request Waffo Pancake Pay",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/user/waffo/amount": {
+      "post": {
+        "summary": "request Waffo Amount",
+        "deprecated": false,
+        "description": "request Waffo Amount",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/user/waffo/pay": {
+      "post": {
+        "summary": "request Waffo Pay",
+        "deprecated": false,
+        "description": "request Waffo Pay",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/user/{param}": {
+      "delete": {
+        "summary": "user",
+        "deprecated": false,
+        "description": "user",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "get": {
+        "summary": "user",
+        "deprecated": false,
+        "description": "user",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/user/{param}/2fa": {
+      "delete": {
+        "summary": "admin Disable2 FA",
+        "deprecated": false,
+        "description": "admin Disable2 FA",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/user/{param}/bindings/{param}": {
+      "delete": {
+        "summary": "admin Clear User Binding",
+        "deprecated": false,
+        "description": "admin Clear User Binding",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/user/{param}/oauth/bindings": {
+      "get": {
+        "summary": "user OAuth Bindings By Admin",
+        "deprecated": false,
+        "description": "user OAuth Bindings By Admin",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/user/{param}/oauth/bindings/{param}": {
+      "delete": {
+        "summary": "unbind Custom OAuth By Admin",
+        "deprecated": false,
+        "description": "unbind Custom OAuth By Admin",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/user/{param}/reset_passkey": {
+      "delete": {
+        "summary": "admin Reset Passkey",
+        "deprecated": false,
+        "description": "admin Reset Passkey",
+        "tags": [
+          "用户管理"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/vendors": {
+      "get": {
+        "summary": "all vendors",
+        "deprecated": false,
+        "description": "all vendors",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "post": {
+        "summary": "vendor meta",
+        "deprecated": false,
+        "description": "vendor meta",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "put": {
+        "summary": "vendor meta",
+        "deprecated": false,
+        "description": "vendor meta",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/vendors/operations": {
+      "post": {
+        "summary": "apply Vendor Operation",
+        "deprecated": false,
+        "description": "apply Vendor Operation",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/vendors/operations/preview": {
+      "post": {
+        "summary": "preview Vendor Operation",
+        "deprecated": false,
+        "description": "preview Vendor Operation",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/vendors/{param}": {
+      "delete": {
+        "summary": "vendor meta",
+        "deprecated": false,
+        "description": "vendor meta",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      },
+      "get": {
+        "summary": "vendor meta",
+        "deprecated": false,
+        "description": "vendor meta",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/verify/methods": {
+      "get": {
+        "summary": "verification methods",
+        "deprecated": false,
+        "description": "verification methods",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/waffo-pancake/webhook/{param}": {
+      "post": {
+        "summary": "waffo Pancake Webhook",
+        "deprecated": false,
+        "description": "waffo Pancake Webhook",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/api/waffo/webhook": {
+      "post": {
+        "summary": "waffo webhook",
+        "deprecated": false,
+        "description": "waffo webhook",
+        "tags": [
+          "系统"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "headers": {}
+          }
+        }
       }
     }
   },

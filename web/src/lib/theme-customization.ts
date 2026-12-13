@@ -34,8 +34,8 @@ export const THEME_PRESETS = [
     swatches: ['oklch(0.145 0.006 250)', 'oklch(0.83 0.115 195)'],
   },
   {
-    value: 'default',
-    name: 'Default',
+    value: 'classic-blue',
+    name: 'Classic Blue',
     swatches: ['oklch(0.72 0.18 250)', 'oklch(0.7 0.12 280)'],
   },
   {

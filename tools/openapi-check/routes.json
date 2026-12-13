@@ -1,0 +1,1897 @@
+[
+  {
+    "path": "/api/about",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetAbout"
+  },
+  {
+    "path": "/api/audit",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetAuditLogs"
+  },
+  {
+    "path": "/api/audit/self",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetAuditLogs"
+  },
+  {
+    "path": "/api/authz/catalog",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetPermissionCatalog"
+  },
+  {
+    "path": "/api/channel",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetAllChannels"
+  },
+  {
+    "path": "/api/channel",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.AddChannel"
+  },
+  {
+    "path": "/api/channel",
+    "method": "put",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UpdateChannel"
+  },
+  {
+    "path": "/api/channel/batch",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DeleteChannelBatch"
+  },
+  {
+    "path": "/api/channel/batch/tag",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.BatchSetChannelTag"
+  },
+  {
+    "path": "/api/channel/copy/{param}",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.CopyChannel"
+  },
+  {
+    "path": "/api/channel/default_base_urls",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetChannelDefaultBaseURLs"
+  },
+  {
+    "path": "/api/channel/disabled",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DeleteDisabledChannel"
+  },
+  {
+    "path": "/api/channel/fetch_models",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.FetchModels"
+  },
+  {
+    "path": "/api/channel/fetch_models/{param}",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.FetchUpstreamModels"
+  },
+  {
+    "path": "/api/channel/fix",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.FixChannelsAbilities"
+  },
+  {
+    "path": "/api/channel/models",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ChannelListModels"
+  },
+  {
+    "path": "/api/channel/models_enabled",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.EnabledListModels"
+  },
+  {
+    "path": "/api/channel/multi_key/manage",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ManageMultiKeys"
+  },
+  {
+    "path": "/api/channel/ollama/delete",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.OllamaDeleteModel"
+  },
+  {
+    "path": "/api/channel/ollama/pull",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.OllamaPullModel"
+  },
+  {
+    "path": "/api/channel/ollama/pull/stream",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.OllamaPullModelStream"
+  },
+  {
+    "path": "/api/channel/ollama/version/{param}",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.OllamaVersion"
+  },
+  {
+    "path": "/api/channel/ops",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetChannelOps"
+  },
+  {
+    "path": "/api/channel/plugin_login/callback",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.CompletePluginLoginCallback"
+  },
+  {
+    "path": "/api/channel/priority/order",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetChannelPriorityOrder"
+  },
+  {
+    "path": "/api/channel/priority/reorder",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ReorderChannelPriority"
+  },
+  {
+    "path": "/api/channel/search",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.SearchChannels"
+  },
+  {
+    "path": "/api/channel/status/batch",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.BatchUpdateChannelStatus"
+  },
+  {
+    "path": "/api/channel/tag",
+    "method": "put",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.EditTagChannels"
+  },
+  {
+    "path": "/api/channel/tag/disabled",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DisableTagChannels"
+  },
+  {
+    "path": "/api/channel/tag/enabled",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.EnableTagChannels"
+  },
+  {
+    "path": "/api/channel/tag/models",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetTagModels"
+  },
+  {
+    "path": "/api/channel/test",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.TestAllChannels"
+  },
+  {
+    "path": "/api/channel/test/{param}",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.TestChannel"
+  },
+  {
+    "path": "/api/channel/update_balance",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UpdateAllChannelsBalance"
+  },
+  {
+    "path": "/api/channel/update_balance/task/{param}",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetChannelBalanceTask"
+  },
+  {
+    "path": "/api/channel/update_balance/{param}",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UpdateChannelBalance"
+  },
+  {
+    "path": "/api/channel/upstream_updates/apply",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ApplyChannelUpstreamModelUpdates"
+  },
+  {
+    "path": "/api/channel/upstream_updates/apply_all",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ApplyAllChannelUpstreamModelUpdates"
+  },
+  {
+    "path": "/api/channel/upstream_updates/detect",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DetectChannelUpstreamModelUpdates"
+  },
+  {
+    "path": "/api/channel/upstream_updates/detect_all",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DetectAllChannelUpstreamModelUpdates"
+  },
+  {
+    "path": "/api/channel/{param}",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DeleteChannel"
+  },
+  {
+    "path": "/api/channel/{param}",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetChannel"
+  },
+  {
+    "path": "/api/channel/{param}/codex/refresh",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RefreshCodexChannelCredential"
+  },
+  {
+    "path": "/api/channel/{param}/codex/usage",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetCodexChannelUsage"
+  },
+  {
+    "path": "/api/channel/{param}/codex/usage/reset",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ResetCodexChannelUsage"
+  },
+  {
+    "path": "/api/channel/{param}/codex/usage/reset-credits",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetCodexChannelRateLimitResetCredits"
+  },
+  {
+    "path": "/api/channel/{param}/key",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetChannelKey"
+  },
+  {
+    "path": "/api/channel/{param}/plugin_credentials",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetPluginCredentials"
+  },
+  {
+    "path": "/api/channel/{param}/plugin_login",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.StartPluginLogin"
+  },
+  {
+    "path": "/api/channel/{param}/plugin_login/continue",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ContinuePluginLogin"
+  },
+  {
+    "path": "/api/channel/{param}/sglang/status",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetSGLangChannelStatus"
+  },
+  {
+    "path": "/api/channel/{param}/status",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UpdateChannelStatus"
+  },
+  {
+    "path": "/api/channel/{param}/vllm/status",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetVLLMChannelStatus"
+  },
+  {
+    "path": "/api/creem/webhook",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.CreemWebhook"
+  },
+  {
+    "path": "/api/custom-oauth-provider",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetCustomOAuthProviders"
+  },
+  {
+    "path": "/api/custom-oauth-provider",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.CreateCustomOAuthProvider"
+  },
+  {
+    "path": "/api/custom-oauth-provider/discovery",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.FetchCustomOAuthDiscovery"
+  },
+  {
+    "path": "/api/custom-oauth-provider/{param}",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DeleteCustomOAuthProvider"
+  },
+  {
+    "path": "/api/custom-oauth-provider/{param}",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetCustomOAuthProvider"
+  },
+  {
+    "path": "/api/custom-oauth-provider/{param}",
+    "method": "put",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UpdateCustomOAuthProvider"
+  },
+  {
+    "path": "/api/data",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetAllQuotaDates"
+  },
+  {
+    "path": "/api/data/flow",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetAllFlowQuotaDates"
+  },
+  {
+    "path": "/api/data/flow/self",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetUserFlowQuotaDates"
+  },
+  {
+    "path": "/api/data/perf-metrics/summary",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetDashboardPerfMetricsSummary"
+  },
+  {
+    "path": "/api/data/self",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetUserQuotaDates"
+  },
+  {
+    "path": "/api/data/users",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetQuotaDatesByUser"
+  },
+  {
+    "path": "/api/deployments",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetAllDeployments"
+  },
+  {
+    "path": "/api/deployments",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.CreateDeployment"
+  },
+  {
+    "path": "/api/deployments/available-replicas",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetAvailableReplicas"
+  },
+  {
+    "path": "/api/deployments/check-name",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.CheckClusterNameAvailability"
+  },
+  {
+    "path": "/api/deployments/hardware-types",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetHardwareTypes"
+  },
+  {
+    "path": "/api/deployments/locations",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetLocations"
+  },
+  {
+    "path": "/api/deployments/price-estimation",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetPriceEstimation"
+  },
+  {
+    "path": "/api/deployments/search",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.SearchDeployments"
+  },
+  {
+    "path": "/api/deployments/settings",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetModelDeploymentSettings"
+  },
+  {
+    "path": "/api/deployments/settings/test-connection",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.TestIoNetConnection"
+  },
+  {
+    "path": "/api/deployments/test-connection",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.TestIoNetConnection"
+  },
+  {
+    "path": "/api/deployments/{param}",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DeleteDeployment"
+  },
+  {
+    "path": "/api/deployments/{param}",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetDeployment"
+  },
+  {
+    "path": "/api/deployments/{param}",
+    "method": "put",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UpdateDeployment"
+  },
+  {
+    "path": "/api/deployments/{param}/containers",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ListDeploymentContainers"
+  },
+  {
+    "path": "/api/deployments/{param}/containers/{param}",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetContainerDetails"
+  },
+  {
+    "path": "/api/deployments/{param}/extend",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ExtendDeployment"
+  },
+  {
+    "path": "/api/deployments/{param}/logs",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetDeploymentLogs"
+  },
+  {
+    "path": "/api/deployments/{param}/name",
+    "method": "put",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UpdateDeploymentName"
+  },
+  {
+    "path": "/api/group",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetGroups"
+  },
+  {
+    "path": "/api/home_page_content",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetHomePageContent"
+  },
+  {
+    "path": "/api/log",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetAllLogs"
+  },
+  {
+    "path": "/api/log/channel_affinity_usage_cache",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetChannelAffinityUsageCacheStats"
+  },
+  {
+    "path": "/api/log/export",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ExportAllLogs"
+  },
+  {
+    "path": "/api/log/search",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.SearchAllLogs"
+  },
+  {
+    "path": "/api/log/self",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetUserLogs"
+  },
+  {
+    "path": "/api/log/self/export",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ExportUserLogs"
+  },
+  {
+    "path": "/api/log/self/search",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.SearchUserLogs"
+  },
+  {
+    "path": "/api/log/self/stat",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetLogsSelfStat"
+  },
+  {
+    "path": "/api/log/stat",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetLogsStat"
+  },
+  {
+    "path": "/api/log/token",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetLogByKey"
+  },
+  {
+    "path": "/api/mj",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetAllMidjourney"
+  },
+  {
+    "path": "/api/mj/self",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetUserMidjourney"
+  },
+  {
+    "path": "/api/models",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DashboardListModels"
+  },
+  {
+    "path": "/api/models",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetAllModelsMeta"
+  },
+  {
+    "path": "/api/models",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.CreateModelMeta"
+  },
+  {
+    "path": "/api/models",
+    "method": "put",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UpdateModelMeta"
+  },
+  {
+    "path": "/api/models/delete",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.BatchDeleteModelMeta"
+  },
+  {
+    "path": "/api/models/missing",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetMissingModels"
+  },
+  {
+    "path": "/api/models/search",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.SearchModelsMeta"
+  },
+  {
+    "path": "/api/models/square_usage",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetModelSquareUsage"
+  },
+  {
+    "path": "/api/models/sync_upstream",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.SyncUpstreamModels"
+  },
+  {
+    "path": "/api/models/sync_upstream/preview",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.SyncUpstreamPreview"
+  },
+  {
+    "path": "/api/models/{param}",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DeleteModelMeta"
+  },
+  {
+    "path": "/api/models/{param}",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetModelMeta"
+  },
+  {
+    "path": "/api/notice",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetNotice"
+  },
+  {
+    "path": "/api/oauth/email/bind",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.EmailBind"
+  },
+  {
+    "path": "/api/oauth/email/bind/resend",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.EmailBindResend"
+  },
+  {
+    "path": "/api/oauth/email/bind/start",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.EmailBindStart"
+  },
+  {
+    "path": "/api/oauth/state",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GenerateOAuthCode"
+  },
+  {
+    "path": "/api/oauth/telegram/bind/start",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.TelegramLegacyAuth"
+  },
+  {
+    "path": "/api/oauth/telegram/bind/{param}",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.TelegramLegacyAuth"
+  },
+  {
+    "path": "/api/oauth/telegram/login",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.TelegramLegacyAuth"
+  },
+  {
+    "path": "/api/oauth/wechat",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.WeChatAuth"
+  },
+  {
+    "path": "/api/oauth/wechat/bind",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.WeChatBind"
+  },
+  {
+    "path": "/api/oauth/{param}",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.HandleOAuth"
+  },
+  {
+    "path": "/api/option",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetOptions"
+  },
+  {
+    "path": "/api/option",
+    "method": "put",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UpdateOption"
+  },
+  {
+    "path": "/api/option/channel_affinity_cache",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ClearChannelAffinityCache"
+  },
+  {
+    "path": "/api/option/channel_affinity_cache",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetChannelAffinityCacheStats"
+  },
+  {
+    "path": "/api/option/model_pricing",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetModelPricingConfig"
+  },
+  {
+    "path": "/api/option/model_pricing",
+    "method": "patch",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UpdateModelPricingConfig"
+  },
+  {
+    "path": "/api/option/model_pricing/convert",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.PreviewModelPricingConversion"
+  },
+  {
+    "path": "/api/option/model_pricing/issues",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetModelPricingIssues"
+  },
+  {
+    "path": "/api/option/model_pricing/preview",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.PreviewModelPricing"
+  },
+  {
+    "path": "/api/option/passkey/domains",
+    "method": "put",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UpdatePasskeyDomains"
+  },
+  {
+    "path": "/api/option/payment_compliance",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ConfirmPaymentCompliance"
+  },
+  {
+    "path": "/api/option/request_policy",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetRequestPolicy"
+  },
+  {
+    "path": "/api/option/request_policy",
+    "method": "patch",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UpdateRequestPolicy"
+  },
+  {
+    "path": "/api/option/rest_model_ratio",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ResetModelRatio"
+  },
+  {
+    "path": "/api/option/waffo-pancake/catalog",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ListWaffoPancakeCatalog"
+  },
+  {
+    "path": "/api/option/waffo-pancake/pair",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.CreateWaffoPancakePair"
+  },
+  {
+    "path": "/api/option/waffo-pancake/save",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.SaveWaffoPancake"
+  },
+  {
+    "path": "/api/option/waffo-pancake/subscription-product",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.CreateWaffoPancakeSubscriptionProduct"
+  },
+  {
+    "path": "/api/option/waffo-pancake/subscription-product-options",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ListWaffoPancakeSubscriptionProductOptions"
+  },
+  {
+    "path": "/api/perf-metrics",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetPerfMetrics"
+  },
+  {
+    "path": "/api/perf-metrics/summary",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetPerfMetricsSummary"
+  },
+  {
+    "path": "/api/performance/disk_cache",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ClearDiskCache"
+  },
+  {
+    "path": "/api/performance/gc",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ForceGC"
+  },
+  {
+    "path": "/api/performance/logs",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.CleanupLogFiles"
+  },
+  {
+    "path": "/api/performance/logs",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetLogFiles"
+  },
+  {
+    "path": "/api/performance/reset_stats",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ResetPerformanceStats"
+  },
+  {
+    "path": "/api/performance/stats",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetPerformanceStats"
+  },
+  {
+    "path": "/api/plugin/task",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ListTaskPlugins"
+  },
+  {
+    "path": "/api/plugin/task",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UploadTaskPlugin"
+  },
+  {
+    "path": "/api/plugin/task",
+    "method": "put",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UploadTaskPlugin"
+  },
+  {
+    "path": "/api/plugin/task/marketplace/sources",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetTaskPluginMarketplaceSources"
+  },
+  {
+    "path": "/api/plugin/task/marketplace/sources",
+    "method": "put",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UpdateTaskPluginMarketplaceSources"
+  },
+  {
+    "path": "/api/plugin/task/runtime/status",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetTaskPluginRuntime"
+  },
+  {
+    "path": "/api/plugin/task/{param}",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetTaskPlugin"
+  },
+  {
+    "path": "/api/plugin/task/{param}/activate",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ActivateTaskPlugin"
+  },
+  {
+    "path": "/api/plugin/task/{param}/dryrun",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DryRunTaskPlugin"
+  },
+  {
+    "path": "/api/plugin/task/{param}/icon",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetTaskPluginIcon"
+  },
+  {
+    "path": "/api/plugin/task/{param}/status",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.SetTaskPluginStatus"
+  },
+  {
+    "path": "/api/plugin/task/{param}/versions",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetTaskPluginVersions"
+  },
+  {
+    "path": "/api/plugin/task/{param}/versions/{param}",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DeleteTaskPluginVersion"
+  },
+  {
+    "path": "/api/prefill_group",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetPrefillGroups"
+  },
+  {
+    "path": "/api/prefill_group",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.CreatePrefillGroup"
+  },
+  {
+    "path": "/api/prefill_group",
+    "method": "put",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UpdatePrefillGroup"
+  },
+  {
+    "path": "/api/prefill_group/{param}",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DeletePrefillGroup"
+  },
+  {
+    "path": "/api/pricing",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetPricing"
+  },
+  {
+    "path": "/api/privacy-policy",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetPrivacyPolicy"
+  },
+  {
+    "path": "/api/rankings",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetRankings"
+  },
+  {
+    "path": "/api/ratio_config",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetRatioConfig"
+  },
+  {
+    "path": "/api/ratio_sync/channels",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetSyncableChannels"
+  },
+  {
+    "path": "/api/ratio_sync/fetch",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.FetchUpstreamRatios"
+  },
+  {
+    "path": "/api/redemption",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetAllRedemptions"
+  },
+  {
+    "path": "/api/redemption",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.AddRedemption"
+  },
+  {
+    "path": "/api/redemption",
+    "method": "put",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UpdateRedemption"
+  },
+  {
+    "path": "/api/redemption/batch",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DeleteRedemptionBatch"
+  },
+  {
+    "path": "/api/redemption/invalid",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DeleteInvalidRedemption"
+  },
+  {
+    "path": "/api/redemption/search",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.SearchRedemptions"
+  },
+  {
+    "path": "/api/redemption/{param}",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DeleteRedemption"
+  },
+  {
+    "path": "/api/redemption/{param}",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetRedemption"
+  },
+  {
+    "path": "/api/request_plugin/dry_run",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DryRunRequestPlugins"
+  },
+  {
+    "path": "/api/request_plugin/instances",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetRequestPluginInstances"
+  },
+  {
+    "path": "/api/request_plugin/instances",
+    "method": "put",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UpdateRequestPluginInstances"
+  },
+  {
+    "path": "/api/reset_password",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.SendPasswordResetEmail"
+  },
+  {
+    "path": "/api/setup",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetSetup"
+  },
+  {
+    "path": "/api/setup",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.PostSetup"
+  },
+  {
+    "path": "/api/status",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetStatus"
+  },
+  {
+    "path": "/api/status/test",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.TestStatus"
+  },
+  {
+    "path": "/api/stripe/webhook",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.StripeWebhook"
+  },
+  {
+    "path": "/api/subscription/admin/bind",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.AdminBindSubscription"
+  },
+  {
+    "path": "/api/subscription/admin/plans",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.AdminListSubscriptionPlans"
+  },
+  {
+    "path": "/api/subscription/admin/plans",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.AdminCreateSubscriptionPlan"
+  },
+  {
+    "path": "/api/subscription/admin/plans/{param}",
+    "method": "patch",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.AdminUpdateSubscriptionPlanStatus"
+  },
+  {
+    "path": "/api/subscription/admin/plans/{param}",
+    "method": "put",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.AdminUpdateSubscriptionPlan"
+  },
+  {
+    "path": "/api/subscription/admin/plans/{param}/subscriptions/reset",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.AdminResetPlanSubscriptions"
+  },
+  {
+    "path": "/api/subscription/admin/user_subscriptions/{param}",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.AdminDeleteUserSubscription"
+  },
+  {
+    "path": "/api/subscription/admin/user_subscriptions/{param}/invalidate",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.AdminInvalidateUserSubscription"
+  },
+  {
+    "path": "/api/subscription/admin/users/{param}/subscriptions",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.AdminListUserSubscriptions"
+  },
+  {
+    "path": "/api/subscription/admin/users/{param}/subscriptions",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.AdminCreateUserSubscription"
+  },
+  {
+    "path": "/api/subscription/admin/users/{param}/subscriptions/reset",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.AdminResetUserSubscriptionsByPlan"
+  },
+  {
+    "path": "/api/subscription/balance/pay",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.SubscriptionRequestBalancePay"
+  },
+  {
+    "path": "/api/subscription/creem/pay",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.SubscriptionRequestCreemPay"
+  },
+  {
+    "path": "/api/subscription/epay/notify",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.SubscriptionEpayNotify"
+  },
+  {
+    "path": "/api/subscription/epay/notify",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.SubscriptionEpayNotify"
+  },
+  {
+    "path": "/api/subscription/epay/pay",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.SubscriptionRequestEpay"
+  },
+  {
+    "path": "/api/subscription/epay/return",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.SubscriptionEpayReturn"
+  },
+  {
+    "path": "/api/subscription/epay/return",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.SubscriptionEpayReturn"
+  },
+  {
+    "path": "/api/subscription/plans",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetSubscriptionPlans"
+  },
+  {
+    "path": "/api/subscription/self",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetSubscriptionSelf"
+  },
+  {
+    "path": "/api/subscription/self/preference",
+    "method": "put",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UpdateSubscriptionPreference"
+  },
+  {
+    "path": "/api/subscription/stripe/pay",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.SubscriptionRequestStripePay"
+  },
+  {
+    "path": "/api/subscription/waffo-pancake/pay",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.SubscriptionRequestWaffoPancakePay"
+  },
+  {
+    "path": "/api/system-info/instances",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ListSystemInstances"
+  },
+  {
+    "path": "/api/system-info/instances/{param}",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DeleteStaleSystemInstance"
+  },
+  {
+    "path": "/api/system-info/stale-instances",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DeleteStaleSystemInstances"
+  },
+  {
+    "path": "/api/system-info/sync",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetNodeSync"
+  },
+  {
+    "path": "/api/system-task/current",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetCurrentSystemTask"
+  },
+  {
+    "path": "/api/system-task/history",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DeleteSystemTaskHistory"
+  },
+  {
+    "path": "/api/system-task/list",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ListSystemTasks"
+  },
+  {
+    "path": "/api/system-task/log-cleanup",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.CreateLogCleanupSystemTask"
+  },
+  {
+    "path": "/api/system-task/{param}",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetSystemTask"
+  },
+  {
+    "path": "/api/task",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetAllTask"
+  },
+  {
+    "path": "/api/task/self",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetUserTask"
+  },
+  {
+    "path": "/api/task/{param}/artifacts",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetDashboardTaskArtifacts"
+  },
+  {
+    "path": "/api/task_plugin_options",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetTaskPluginOptions"
+  },
+  {
+    "path": "/api/token",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetAllTokens"
+  },
+  {
+    "path": "/api/token",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.AddToken"
+  },
+  {
+    "path": "/api/token",
+    "method": "put",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UpdateToken"
+  },
+  {
+    "path": "/api/token/auto-groups",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetTokenAutoGroups"
+  },
+  {
+    "path": "/api/token/batch",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DeleteTokenBatch"
+  },
+  {
+    "path": "/api/token/batch/keys",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetTokenKeysBatch"
+  },
+  {
+    "path": "/api/token/search",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.SearchTokens"
+  },
+  {
+    "path": "/api/token/{param}",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DeleteToken"
+  },
+  {
+    "path": "/api/token/{param}",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetToken"
+  },
+  {
+    "path": "/api/token/{param}/key",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetTokenKey"
+  },
+  {
+    "path": "/api/uptime/status",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetUptimeKumaStatus"
+  },
+  {
+    "path": "/api/usage/token",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetTokenUsage"
+  },
+  {
+    "path": "/api/user",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetAllUsers"
+  },
+  {
+    "path": "/api/user",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.CreateUser"
+  },
+  {
+    "path": "/api/user",
+    "method": "put",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UpdateUser"
+  },
+  {
+    "path": "/api/user-agreement",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetUserAgreement"
+  },
+  {
+    "path": "/api/user/2fa/backup_codes",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RegenerateBackupCodes"
+  },
+  {
+    "path": "/api/user/2fa/disable",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.Disable2FA"
+  },
+  {
+    "path": "/api/user/2fa/enable",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.Enable2FA"
+  },
+  {
+    "path": "/api/user/2fa/setup",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.Setup2FA"
+  },
+  {
+    "path": "/api/user/2fa/stats",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.Admin2FAStats"
+  },
+  {
+    "path": "/api/user/2fa/status",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.Get2FAStatus"
+  },
+  {
+    "path": "/api/user/access_tokens",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ListAccessTokens"
+  },
+  {
+    "path": "/api/user/access_tokens",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.CreateAccessToken"
+  },
+  {
+    "path": "/api/user/access_tokens/catalog",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetAccessTokenCatalog"
+  },
+  {
+    "path": "/api/user/access_tokens/legacy",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RevokeLegacyAccessToken"
+  },
+  {
+    "path": "/api/user/access_tokens/scopes",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetAccessTokenScopes"
+  },
+  {
+    "path": "/api/user/access_tokens/{param}",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DeleteAccessToken"
+  },
+  {
+    "path": "/api/user/access_tokens/{param}",
+    "method": "patch",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UpdateAccessToken"
+  },
+  {
+    "path": "/api/user/aff",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetAffCode"
+  },
+  {
+    "path": "/api/user/aff_transfer",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.TransferAffQuota"
+  },
+  {
+    "path": "/api/user/amount",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RequestAmount"
+  },
+  {
+    "path": "/api/user/auth/logout",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.AuthLogout"
+  },
+  {
+    "path": "/api/user/auth/refresh",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RefreshAuth"
+  },
+  {
+    "path": "/api/user/checkin",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetCheckinStatus"
+  },
+  {
+    "path": "/api/user/checkin",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DoCheckin"
+  },
+  {
+    "path": "/api/user/creem/pay",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RequestCreemPay"
+  },
+  {
+    "path": "/api/user/epay/notify",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.EpayNotify"
+  },
+  {
+    "path": "/api/user/epay/notify",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.EpayNotify"
+  },
+  {
+    "path": "/api/user/groups",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetUserGroups"
+  },
+  {
+    "path": "/api/user/login",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.Login"
+  },
+  {
+    "path": "/api/user/login/2fa",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.Verify2FALogin"
+  },
+  {
+    "path": "/api/user/login/encryption-key",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetPasswordEncryptionKey"
+  },
+  {
+    "path": "/api/user/login/passkey/begin",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.LoginPasskeyBegin"
+  },
+  {
+    "path": "/api/user/login/passkey/finish",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.LoginPasskeyFinish"
+  },
+  {
+    "path": "/api/user/login/verify",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.VerifyLogin"
+  },
+  {
+    "path": "/api/user/manage",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ManageUser"
+  },
+  {
+    "path": "/api/user/models",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetUserModels"
+  },
+  {
+    "path": "/api/user/oauth/bindings",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetUserOAuthBindings"
+  },
+  {
+    "path": "/api/user/oauth/bindings/{param}",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UnbindCustomOAuth"
+  },
+  {
+    "path": "/api/user/passkey",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.PasskeyDelete"
+  },
+  {
+    "path": "/api/user/passkey",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.PasskeyStatus"
+  },
+  {
+    "path": "/api/user/passkey/login/begin",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.PasskeyLoginBegin"
+  },
+  {
+    "path": "/api/user/passkey/login/finish",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.PasskeyLoginFinish"
+  },
+  {
+    "path": "/api/user/passkey/register/begin",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.PasskeyRegisterBegin"
+  },
+  {
+    "path": "/api/user/passkey/register/finish",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.PasskeyRegisterFinish"
+  },
+  {
+    "path": "/api/user/passkey/verify/begin",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.PasskeyVerifyBegin"
+  },
+  {
+    "path": "/api/user/passkey/verify/finish",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.PasskeyVerifyFinish"
+  },
+  {
+    "path": "/api/user/pay",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RequestEpay"
+  },
+  {
+    "path": "/api/user/register",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.Register"
+  },
+  {
+    "path": "/api/user/reset",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ResetPassword"
+  },
+  {
+    "path": "/api/user/search",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.SearchUsers"
+  },
+  {
+    "path": "/api/user/self",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DeleteSelf"
+  },
+  {
+    "path": "/api/user/self",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetSelf"
+  },
+  {
+    "path": "/api/user/self",
+    "method": "put",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UpdateSelf"
+  },
+  {
+    "path": "/api/user/self/groups",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetUserGroups"
+  },
+  {
+    "path": "/api/user/sessions",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetLoginSessions"
+  },
+  {
+    "path": "/api/user/sessions/revoke-others",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RevokeOtherLoginSessions"
+  },
+  {
+    "path": "/api/user/sessions/{param}",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DeleteLoginSession"
+  },
+  {
+    "path": "/api/user/setting",
+    "method": "put",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UpdateUserSetting"
+  },
+  {
+    "path": "/api/user/stripe/amount",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RequestStripeAmount"
+  },
+  {
+    "path": "/api/user/stripe/pay",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RequestStripePay"
+  },
+  {
+    "path": "/api/user/topup",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetAllTopUps"
+  },
+  {
+    "path": "/api/user/topup",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.TopUp"
+  },
+  {
+    "path": "/api/user/topup/complete",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.AdminCompleteTopUp"
+  },
+  {
+    "path": "/api/user/topup/info",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetTopUpInfo"
+  },
+  {
+    "path": "/api/user/topup/self",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetUserTopUps"
+  },
+  {
+    "path": "/api/user/waffo-pancake/amount",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RequestWaffoPancakeAmount"
+  },
+  {
+    "path": "/api/user/waffo-pancake/pay",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RequestWaffoPancakePay"
+  },
+  {
+    "path": "/api/user/waffo/amount",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RequestWaffoAmount"
+  },
+  {
+    "path": "/api/user/waffo/pay",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RequestWaffoPay"
+  },
+  {
+    "path": "/api/user/{param}",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DeleteUser"
+  },
+  {
+    "path": "/api/user/{param}",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetUser"
+  },
+  {
+    "path": "/api/user/{param}/2fa",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.AdminDisable2FA"
+  },
+  {
+    "path": "/api/user/{param}/bindings/{param}",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.AdminClearUserBinding"
+  },
+  {
+    "path": "/api/user/{param}/oauth/bindings",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetUserOAuthBindingsByAdmin"
+  },
+  {
+    "path": "/api/user/{param}/oauth/bindings/{param}",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UnbindCustomOAuthByAdmin"
+  },
+  {
+    "path": "/api/user/{param}/reset_passkey",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.AdminResetPasskey"
+  },
+  {
+    "path": "/api/vendors",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetAllVendors"
+  },
+  {
+    "path": "/api/vendors",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.CreateVendorMeta"
+  },
+  {
+    "path": "/api/vendors",
+    "method": "put",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UpdateVendorMeta"
+  },
+  {
+    "path": "/api/vendors/operations",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ApplyVendorOperation"
+  },
+  {
+    "path": "/api/vendors/operations/preview",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.PreviewVendorOperation"
+  },
+  {
+    "path": "/api/vendors/search",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.SearchVendors"
+  },
+  {
+    "path": "/api/vendors/{param}",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.DeleteVendorMeta"
+  },
+  {
+    "path": "/api/vendors/{param}",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetVendorMeta"
+  },
+  {
+    "path": "/api/verification",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.SendEmailVerification"
+  },
+  {
+    "path": "/api/verify",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.UniversalVerify"
+  },
+  {
+    "path": "/api/verify/methods",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetVerificationMethods"
+  },
+  {
+    "path": "/api/waffo-pancake/webhook/{param}",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.WaffoPancakeWebhook"
+  },
+  {
+    "path": "/api/waffo/webhook",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.WaffoWebhook"
+  },
+  {
+    "path": "/v1/alpha/search",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.SetRelayRouter.func10"
+  },
+  {
+    "path": "/v1/audio/speech",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.SetRelayRouter.func17"
+  },
+  {
+    "path": "/v1/audio/transcriptions",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.SetRelayRouter.func15"
+  },
+  {
+    "path": "/v1/audio/translations",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.SetRelayRouter.func16"
+  },
+  {
+    "path": "/v1/chat/completions",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.SetRelayRouter.func8"
+  },
+  {
+    "path": "/v1/completions",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.SetRelayRouter.func7"
+  },
+  {
+    "path": "/v1/dashboard/billing/subscription",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetSubscription"
+  },
+  {
+    "path": "/v1/dashboard/billing/usage",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetUsage"
+  },
+  {
+    "path": "/v1/edits",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.SetRelayRouter.func13"
+  },
+  {
+    "path": "/v1/embeddings",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.SetRelayRouter.func14"
+  },
+  {
+    "path": "/v1/engines/{param}/embeddings",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.SetRelayRouter.func19"
+  },
+  {
+    "path": "/v1/files",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RelayNotImplemented"
+  },
+  {
+    "path": "/v1/files",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RelayNotImplemented"
+  },
+  {
+    "path": "/v1/files/{param}",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RelayNotImplemented"
+  },
+  {
+    "path": "/v1/files/{param}/content",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RelayNotImplemented"
+  },
+  {
+    "path": "/v1/fine-tunes",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RelayNotImplemented"
+  },
+  {
+    "path": "/v1/fine-tunes",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RelayNotImplemented"
+  },
+  {
+    "path": "/v1/fine-tunes/{param}",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RelayNotImplemented"
+  },
+  {
+    "path": "/v1/fine-tunes/{param}/cancel",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RelayNotImplemented"
+  },
+  {
+    "path": "/v1/fine-tunes/{param}/events",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RelayNotImplemented"
+  },
+  {
+    "path": "/v1/images/edits",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.taskPluginProtocolHandlers.func2"
+  },
+  {
+    "path": "/v1/images/generations",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.taskPluginProtocolHandlers.func2"
+  },
+  {
+    "path": "/v1/images/variations",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RelayNotImplemented"
+  },
+  {
+    "path": "/v1/messages",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.SetRelayRouter.func6"
+  },
+  {
+    "path": "/v1/models",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.SetRelayRouter.func1"
+  },
+  {
+    "path": "/v1/models/{param}",
+    "method": "delete",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RelayNotImplemented"
+  },
+  {
+    "path": "/v1/models/{param}",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.SetRelayRouter.func2"
+  },
+  {
+    "path": "/v1/models/{wildcard}path",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.SetRelayRouter.func20"
+  },
+  {
+    "path": "/v1/moderations",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.SetRelayRouter.func21"
+  },
+  {
+    "path": "/v1/realtime",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.SetRelayRouter.func5"
+  },
+  {
+    "path": "/v1/rerank",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.SetRelayRouter.func18"
+  },
+  {
+    "path": "/v1/responses",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.ResponsesWebSocket"
+  },
+  {
+    "path": "/v1/responses",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.taskPluginProtocolHandlers.func1"
+  },
+  {
+    "path": "/v1/responses/compact",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.SetRelayRouter.func9"
+  },
+  {
+    "path": "/v1/responses/{param}",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RetrieveTaskPluginResponse"
+  },
+  {
+    "path": "/v1/tasks/{param}",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetTask"
+  },
+  {
+    "path": "/v1/tasks/{param}",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RelayTask"
+  },
+  {
+    "path": "/v1/tasks/{param}/artifacts",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.GetTaskArtifacts"
+  },
+  {
+    "path": "/v1/tasks/{param}/artifacts/{param}/content",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.TaskArtifactContent"
+  },
+  {
+    "path": "/v1/tasks/{param}/artifacts/{param}/content",
+    "method": "head",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.TaskArtifactContent"
+  },
+  {
+    "path": "/v1/tools/fetch",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.SetRelayRouter.func12"
+  },
+  {
+    "path": "/v1/tools/search",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.SetRelayRouter.func11"
+  },
+  {
+    "path": "/v1/video/generations",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.SetVideoRouter.func1"
+  },
+  {
+    "path": "/v1/video/generations/{param}",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RelayTaskFetch"
+  },
+  {
+    "path": "/v1/videos",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.taskPluginProtocolHandlers.func3"
+  },
+  {
+    "path": "/v1/videos/{param}",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RelayTaskFetch"
+  },
+  {
+    "path": "/v1/videos/{param}/content",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.VideoProxy"
+  },
+  {
+    "path": "/v1/videos/{param}/content",
+    "method": "head",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.VideoProxy"
+  },
+  {
+    "path": "/v1/videos/{param}/remix",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/controller.RelayTask"
+  },
+  {
+    "path": "/v1beta/models",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.SetRelayRouter.func3"
+  },
+  {
+    "path": "/v1beta/models/{wildcard}path",
+    "method": "post",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.SetRelayRouter.func24"
+  },
+  {
+    "path": "/v1beta/openai/models",
+    "method": "get",
+    "handler": "github.com/A-L-L-A-H/craft-gateway/router.SetRelayRouter.func4"
+  }
+]

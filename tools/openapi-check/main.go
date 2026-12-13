@@ -49,11 +49,62 @@ import (
 // BaselinePath is where the set of undocumented routes is recorded.
 const BaselinePath = "tools/openapi-check/baseline.json"
 
-// SpecPath is the description the routes are compared against.
-const SpecPath = "docs/openapi/api.json"
+// The descriptions the routes are compared against. The console API and the
+// relay API are described separately, because they answer different
+// audiences: one is the administrative surface, the other is the
+// OpenAI-compatible surface a client program talks to.
+var specPaths = []string{
+	"docs/openapi/api.json",
+	"docs/openapi/relay.json",
+}
 
 type openAPIDoc struct {
 	Paths map[string]json.RawMessage `json:"paths"`
+}
+
+// routeListPath is where the route list is written for the fill tool.
+const routeListPath = "tools/openapi-check/routes.json"
+
+// routeEntry names one route and the handler behind it.
+type routeEntry struct {
+	Path    string `json:"path"`
+	Method  string `json:"method"`
+	Handler string `json:"handler"`
+}
+
+// writeRouteList writes the routes with their handler names, so the fill tool
+// can write a description for each of them.
+func writeRouteList(routes map[string]bool, described map[string]bool) error {
+	gin.SetMode(gin.ReleaseMode)
+	engine := gin.New()
+	router.SetRouter(engine, router.WebAssets{})
+
+	entries := make([]routeEntry, 0, len(routes))
+	for _, route := range engine.Routes() {
+		path := normalizePath(route.Path)
+		if !strings.HasPrefix(path, "/api") &&
+			!strings.HasPrefix(path, "/v1") &&
+			!strings.HasPrefix(path, "/v1beta") {
+			continue
+		}
+		entries = append(entries, routeEntry{
+			Path:    path,
+			Method:  strings.ToLower(route.Method),
+			Handler: route.Handler,
+		})
+	}
+	sort.Slice(entries, func(i, j int) bool {
+		if entries[i].Path == entries[j].Path {
+			return entries[i].Method < entries[j].Method
+		}
+		return entries[i].Path < entries[j].Path
+	})
+
+	body, err := json.MarshalIndent(entries, "", "  ")
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(routeListPath, append(body, '\n'), 0o644)
 }
 
 type baselineDoc struct {
@@ -80,6 +131,7 @@ func normalizePath(path string) string {
 
 func main() {
 	write := flag.Bool("write", false, "rewrite the baseline instead of checking it")
+	list := flag.Bool("list", false, "write the route list the fill tool reads")
 	flag.Parse()
 
 	routes, err := registeredRoutes()
@@ -101,6 +153,15 @@ func main() {
 		}
 	}
 	sort.Strings(undocumented)
+
+	if *list {
+		if err := writeRouteList(routes, described); err != nil {
+			fmt.Fprintf(os.Stderr, "openapi-check: %v\n", err)
+			os.Exit(1)
+		}
+		fmt.Printf("openapi-check: wrote the route list to %s\n", routeListPath)
+		return
+	}
 
 	if *write {
 		doc := baselineDoc{
@@ -138,7 +199,7 @@ func main() {
 		for _, route := range newRoutes {
 			fmt.Fprintf(os.Stderr, "  %s\n", route)
 		}
-		fmt.Fprintf(os.Stderr, "\nDescribe them in %s, then run:\n  go run ./tools/openapi-check --write\n", SpecPath)
+		fmt.Fprintf(os.Stderr, "\nDescribe them in docs/openapi, then run:\n  go run ./tools/openapi-check --write\n")
 		os.Exit(1)
 	}
 
@@ -163,19 +224,21 @@ func registeredRoutes() (map[string]bool, error) {
 	return routes, nil
 }
 
-// describedPaths reads the paths out of the OpenAPI description.
+// describedPaths reads the paths out of every OpenAPI description.
 func describedPaths() (map[string]bool, error) {
-	body, err := os.ReadFile(SpecPath)
-	if err != nil {
-		return nil, err
-	}
-	var doc openAPIDoc
-	if err := json.Unmarshal(body, &doc); err != nil {
-		return nil, err
-	}
-	paths := make(map[string]bool, len(doc.Paths))
-	for path := range doc.Paths {
-		paths[normalizePath(path)] = true
+	paths := make(map[string]bool)
+	for _, specPath := range specPaths {
+		body, err := os.ReadFile(specPath)
+		if err != nil {
+			return nil, err
+		}
+		var doc openAPIDoc
+		if err := json.Unmarshal(body, &doc); err != nil {
+			return nil, err
+		}
+		for path := range doc.Paths {
+			paths[normalizePath(path)] = true
+		}
 	}
 	return paths, nil
 }
