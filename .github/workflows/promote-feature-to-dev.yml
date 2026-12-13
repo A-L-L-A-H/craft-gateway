@@ -102,30 +102,36 @@ jobs:
             const { owner, repo } = context.repo
             const number = Number('${{ steps.pr.outputs.number }}')
 
-            // The checks are read from the pull request itself. The merge
-            // ref does not exist until the pull request is merged, so asking
-            // for its check runs returns nothing.
+            // The checks are read from the head commit of the pull request.
+            // The pull request's own status rollup can be empty while the
+            // checks are running, and the merge ref does not exist until
+            // the pull request is merged, so neither is a reliable place
+            // to look.
+            const { data: pr } = await github.rest.pulls.get({
+              owner,
+              repo,
+              pull_number: number,
+            })
+            const head = pr.head.sha
+
             const deadline = Date.now() + 25 * 60 * 1000
             let failed = false
             let done = false
             let pending = 0
             while (Date.now() < deadline) {
-              const { data: pr } = await github.rest.pulls.get({
+              const { data: runs } = await github.rest.checks.listForRef({
                 owner,
                 repo,
-                pull_number: number,
+                ref: head,
+                check_name: undefined,
               })
-              const rollup = pr.status_check_rollup || []
-              const relevant = rollup.filter(
-                (c) =>
-                  c.status === 'completed' ||
-                  c.status === 'in_progress' ||
-                  c.status === 'queued' ||
-                  c.status === 'pending'
+              // The promotion workflow is itself a check on this commit,
+              // and it cannot finish before the merge it is waiting for.
+              const relevant = runs.check_runs.filter(
+                (c) => c.name !== 'Open, merge and delete'
               )
-              pending = relevant.filter(
-                (c) => c.status !== 'completed'
-              ).length
+              pending = relevant.filter((c) => c.status !== 'completed')
+                .length
               done = relevant.length > 0 && pending === 0
               if (done) {
                 failed = relevant.some((c) => c.conclusion !== 'success')
