@@ -4,14 +4,11 @@ WORKDIR /build/web
 COPY web/package.json web/bun.lock ./
 RUN bun install --frozen-lockfile
 COPY ./web ./
-COPY ./VERSION /build/VERSION
-# VERSION is empty in a plain checkout (CI fills it with the release tag).
-# .git is excluded from the build context, so the fallback is a build arg.
+# The version comes in as a build argument. There is no VERSION file in the
+# tree: it only ever recorded the last release, and a copy of it that the
+# build context did not have failed the whole image.
 ARG APP_VERSION=""
-RUN VERSION_VALUE="$(cat /build/VERSION | tr -d '[:space:]')"; \
-    if [ -z "$VERSION_VALUE" ]; then VERSION_VALUE="${APP_VERSION:-dev}"; fi; \
-    echo "$VERSION_VALUE" > /build/VERSION; \
-    DISABLE_ESLINT_PLUGIN='true' VITE_REACT_APP_VERSION="$VERSION_VALUE" bun run build
+RUN DISABLE_ESLINT_PLUGIN='true' VITE_REACT_APP_VERSION="${APP_VERSION:-dev}" bun run build
 
 FROM golang:1.26.10-alpine@sha256:9ce231b28998b32e116927c61aa5c406183061d4f3f2d61b292c88e7f6bdf7ca AS builder2
 ENV GO111MODULE=on CGO_ENABLED=0 GOWORK=off
@@ -34,10 +31,9 @@ RUN go mod download
 
 COPY . .
 COPY --from=builder /build/web/dist ./web/dist
-# /build/VERSION only exists in the web-builder stage, so the version is
-# passed in as an argument instead of read from the file. Reading it here
-# failed silently and left common.Version empty, which the console then
-# reported as "Unknown version".
+# The version comes in as a build argument, the same one the web builder
+# uses. Reading it from a file left common.Version empty, which the console
+# then reported as "Unknown version".
 ARG APP_VERSION=""
 RUN go build -pgo="$(go list -m -f '{{.Dir}}' github.com/MoeForge/moejs)/default.pgo" -ldflags "-s -w -X 'github.com/A-L-L-A-H/craft-gateway/common.Version=${APP_VERSION:-dev}'" -o craft-gateway
 
