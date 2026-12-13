@@ -9,7 +9,14 @@ permissions:
   actions: read
 
 on:
-  push:
+  # A release follows the promotion that merged into main, rather than the
+  # push that carried it. The promotion is the thing that decides a change
+  # is released; a push to main can be anything.
+  workflow_run:
+    workflows:
+      - Promote dev to main
+    types:
+      - completed
     branches:
       - main
   workflow_dispatch:
@@ -21,6 +28,10 @@ concurrency:
 jobs:
   tag:
     name: Tag the release
+    # A promotion that failed or was skipped released nothing.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -39,20 +50,27 @@ jobs:
         run: |
           set -euo pipefail
 
-          # The number of merges since the last release is the number of this
-          # one. A repository that has never been released starts at 1.
-          LAST=$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || echo '')
-          if [ -n "$LAST" ]; then
-            COUNT=$(git rev-list --count "$LAST"..HEAD)
-            BASE=$(echo "$LAST" | sed 's/^v//')
-            # The patch part moves; the minor part is the release number.
+          # The version moves up from the highest tag that exists, not from
+          # the last one that happens to be reachable from this commit — a
+          # reachable tag would keep producing the same version.
+          HIGHEST=$(git tag --list 'v[0-9]*' --sort=-v:refname | head -1)
+          if [ -n "$HIGHEST" ]; then
+            BASE=$(echo "$HIGHEST" | sed 's/^v//')
+            MAJOR=$(echo "$BASE" | cut -d. -f1)
             MINOR=$(echo "$BASE" | cut -d. -f2)
-            PATCH=$(echo "$BASE" | cut -d. -f3)
             NEXT_MINOR=$((MINOR + 1))
-            VERSION="v${NEXT_MINOR}.0.0"
+            VERSION="v${MAJOR}.${NEXT_MINOR}.0"
           else
             VERSION="v1.0.0"
           fi
+
+          # A tag that is already there means this release was already
+          # published; a second one would only point at the same commit.
+          while git rev-parse "$VERSION" >/dev/null 2>&1; do
+            BASE=$(echo "$VERSION" | sed 's/^v//')
+            MINOR=$(echo "$BASE" | cut -d. -f2)
+            VERSION="v$(echo "$BASE" | cut -d. -f1).$((MINOR + 1)).0"
+          done
 
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "tag=$VERSION" >> "$GITHUB_OUTPUT"
