@@ -85,23 +85,32 @@ jobs:
           script: |
             const { owner, repo } = context.repo
             const number = Number('${{ steps.pr.outputs.number }}')
-            const head = `refs/pull/${number}/merge`
 
-            // The checks run against the pull request ref, so they are the
-            // ones that have to pass before the merge is allowed.
+            // The checks are read from the pull request itself. The merge
+            // ref does not exist until the pull request is merged, so asking
+            // for its check runs returns nothing.
             const deadline = Date.now() + 25 * 60 * 1000
             let failed = false
             let done = false
+            let pending = 0
             while (Date.now() < deadline) {
-              const checks = await github.rest.checks.listForRef({
+              const { data: pr } = await github.rest.pulls.get({
                 owner,
                 repo,
-                ref: head,
+                pull_number: number,
               })
-              const relevant = checks.check_runs.filter(
-                (c) => c.status === 'completed' || c.status === 'in_progress'
+              const rollup = pr.status_check_rollup || []
+              const relevant = rollup.filter(
+                (c) =>
+                  c.status === 'completed' ||
+                  c.status === 'in_progress' ||
+                  c.status === 'queued' ||
+                  c.status === 'pending'
               )
-              done = relevant.length > 0 && relevant.every((c) => c.status === 'completed')
+              pending = relevant.filter(
+                (c) => c.status !== 'completed'
+              ).length
+              done = relevant.length > 0 && pending === 0
               if (done) {
                 failed = relevant.some((c) => c.conclusion !== 'success')
                 break
@@ -110,7 +119,9 @@ jobs:
             }
 
             if (!done) {
-              core.setFailed('the checks did not finish in time')
+              core.setFailed(
+                `${pending} check(s) did not finish in time`
+              )
             }
             if (failed) {
               const { data: run } = await github.rest.actions.getWorkflowRun(
