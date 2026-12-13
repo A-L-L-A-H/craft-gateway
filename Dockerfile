@@ -34,7 +34,12 @@ RUN go mod download
 
 COPY . .
 COPY --from=builder /build/web/dist ./web/dist
-RUN go build -pgo="$(go list -m -f '{{.Dir}}' github.com/MoeForge/moejs)/default.pgo" -ldflags "-s -w -X 'github.com/A-L-L-A-H/craft-gateway/common.Version=$(cat /build/VERSION)'" -o craft-gateway
+# /build/VERSION only exists in the web-builder stage, so the version is
+# passed in as an argument instead of read from the file. Reading it here
+# failed silently and left common.Version empty, which the console then
+# reported as "Unknown version".
+ARG APP_VERSION=""
+RUN go build -pgo="$(go list -m -f '{{.Dir}}' github.com/MoeForge/moejs)/default.pgo" -ldflags "-s -w -X 'github.com/A-L-L-A-H/craft-gateway/common.Version=${APP_VERSION:-dev}'" -o craft-gateway
 
 FROM debian:bookworm-slim@sha256:f06537653ac770703bc45b4b113475bd402f451e85223f0f2837acbf89ab020a
 
