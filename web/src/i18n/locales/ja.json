@@ -5069,7 +5069,6 @@
     "Preset Template": "プリセットテンプレート",
     "Preset templates": "プリセットのテンプレート",
     "preset.anthropic": "Anthropic",
-    "preset.default": "デフォルト",
     "preset.forest-whisper": "フォレストウィスパー",
     "preset.lake-view": "レイクビュー",
     "preset.lavender-dream": "ラベンダードリーム",
@@ -7814,6 +7813,8 @@
     "Prepaid quota": "プリペイド枠",
     "Rate limit": "レート制限",
     "Served by": "応答元",
-    "The flow history could not be loaded. Check the date range and try again.": "フローの履歴を読み込めませんでした。日付範囲を確認して再試行してください。"
+    "The flow history could not be loaded. Check the date range and try again.": "フローの履歴を読み込めませんでした。日付範囲を確認して再試行してください。",
+    "preset.signal": "Signal",
+    "preset.classic-blue": "クラシックブルー"
   }
 }

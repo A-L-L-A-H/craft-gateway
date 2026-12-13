@@ -235,16 +235,18 @@ export function SummaryCards() {
     todayUsageDisplay,
     currencyEnabled,
     currencyLabel,
-  }).map((config, index) => {
-    const tones = ['accent-1', 'accent-2', 'accent-3'] as const
-
+  }).map((config) => {
     return {
       key: config.key,
       title: config.title,
       value: config.value,
       desc: config.description,
       icon: config.icon,
-      tone: tones[index] ?? 'accent-3',
+      // One accent for all three. The colours used to cycle by position, so
+      // three figures sat next to each other in three unrelated hues and
+      // none of the colours meant anything — the labels already say which
+      // figure is which.
+      tone: 'accent-1' as const,
       sparkline:
         config.key === 'todayUsage'
           ? sparklineData.usage

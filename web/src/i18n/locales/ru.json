@@ -5069,7 +5069,6 @@
     "Preset Template": "Предустановленный шаблон",
     "Preset templates": "Предустановленные шаблоны",
     "preset.anthropic": "Anthropic",
-    "preset.default": "По умолчанию",
     "preset.forest-whisper": "Лесной шёпот",
     "preset.lake-view": "Озёрный вид",
     "preset.lavender-dream": "Лавандовый сон",
@@ -7814,6 +7813,8 @@
     "Prepaid quota": "Prepaid quota",
     "Rate limit": "Rate limit",
     "Served by": "Served by",
-    "The flow history could not be loaded. Check the date range and try again.": "Не удалось загрузить историю потока. Проверьте диапазон дат и повторите попытку."
+    "The flow history could not be loaded. Check the date range and try again.": "Не удалось загрузить историю потока. Проверьте диапазон дат и повторите попытку.",
+    "preset.signal": "Signal",
+    "preset.classic-blue": "Классический синий"
   }
 }

@@ -5069,7 +5069,6 @@
     "Preset Template": "預設模板",
     "Preset templates": "預設模板",
     "preset.anthropic": "Anthropic",
-    "preset.default": "預設",
     "preset.forest-whisper": "森林低語",
     "preset.lake-view": "湖光",
     "preset.lavender-dream": "薰衣草夢",
@@ -7814,6 +7813,8 @@
     "Prepaid quota": "預付額度",
     "Rate limit": "速率限制",
     "Served by": "由…提供服務",
-    "The flow history could not be loaded. Check the date range and try again.": "無法載入流量歷史。請檢查日期範圍後重試。"
+    "The flow history could not be loaded. Check the date range and try again.": "無法載入流量歷史。請檢查日期範圍後重試。",
+    "preset.signal": "Signal",
+    "preset.classic-blue": "經典藍"
   }
 }
