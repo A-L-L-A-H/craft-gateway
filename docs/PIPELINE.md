@@ -19,3 +19,7 @@ from the branch itself, so a branch created before a workflow existed will not b
 by it. Start a new branch from `dev`, not from an old one.
 
 The rules for writing a commit message, and what the checks are, are in `CONTRIBUTING.md`.
+
+The changelog is written from the commit messages, so the notes always
+match what shipped. A squash commit therefore carries the list of what
+went in as its body, and the notes read that list.
