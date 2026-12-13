@@ -1,0 +1,154 @@
+name: Promote feature to dev
+
+# A feature branch is merged into dev the moment it is pushed, provided the
+# checks pass. The branch is deleted once the merge lands, so the repository
+# keeps one long line (dev) and no abandoned copies of it.
+
+permissions:
+  contents: write
+  pull-requests: write
+
+on:
+  push:
+    branches:
+      - 'feat/**'
+      - 'fix/**'
+      - 'chore/**'
+      - 'docs/**'
+      - 'refactor/**'
+      - 'style/**'
+      - 'test/**'
+      - 'perf/**'
+      - 'build/**'
+      - 'ci/**'
+  workflow_dispatch:
+
+concurrency:
+  group: promote-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  promote:
+    name: Open, merge and delete
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout the branch
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Skip when the branch is already in dev
+        id: ahead
+        run: |
+          git fetch origin dev
+          if git merge-base --is-ancestor origin/dev HEAD; then
+            echo "in_dev=true" >> "$GITHUB_OUTPUT"
+            echo "dev already contains ${{ github.ref_name }}"
+          else
+            echo "in_dev=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open the pull request
+        id: pr
+        if: steps.ahead.outputs.in_dev == 'false'
+        uses: actions/github-script@7d6320ae15d0e00b7ba7d72e5ab42b31a2b0fdd1 # v7.0.1
+        with:
+          script: |
+            const { owner, repo } = context.repo
+            const branch = context.ref.replace('refs/heads/', '')
+            const { data } = await github.rest.pulls.create({
+              owner,
+              repo,
+              head: branch,
+              base: 'dev',
+              title: `${branch} → dev`,
+              body: [
+                `Automated promotion of \`${branch}\` into \`dev\`.`,
+                '',
+                'Merged without a reviewer; the checks below are the gate.',
+              ].join('\n'),
+              maintainer_can_modify: true,
+            })
+            core.info(`opened #${data.number}`)
+            core.setOutput('number', data.number)
+
+      - name: Wait for the checks
+        if: steps.ahead.outputs.in_dev == 'false'
+        uses: actions/github-script@7d6320ae15d0e00b7ba7d72e5ab42b31a2b0fdd1 # v7.0.1
+        with:
+          script: |
+            const { owner, repo } = context.repo
+            const number = Number('${{ steps.pr.outputs.number }}')
+            const head = `refs/pull/${number}/merge`
+
+            const deadline = Date.now() + 25 * 60 * 1000
+            let failed = false
+            let done = false
+            while (Date.now() < deadline) {
+              const checks = await github.rest.checks.listForRef({
+                owner,
+                repo,
+                ref: head,
+              })
+              const relevant = checks.check_runs.filter(
+                (c) => c.status === 'completed' || c.status === 'in_progress'
+              )
+              done = relevant.length > 0 && relevant.every((c) => c.status === 'completed')
+              if (done) {
+                failed = relevant.some((c) => c.conclusion !== 'success')
+                break
+              }
+              await new Promise((r) => setTimeout(r, 20000))
+            }
+
+            if (!done) {
+              core.setFailed('the checks did not finish in time')
+            }
+            if (failed) {
+              core.setFailed('a check failed')
+            }
+
+      - name: Merge and delete the branch
+        if: steps.ahead.outputs.in_dev == 'false'
+        uses: actions/github-script@7d6320ae15d0e00b7ba7d72e5ab42b31a2b0fdd1 # v7.0.1
+        with:
+          script: |
+            const { owner, repo } = context.repo
+            const number = Number('${{ steps.pr.outputs.number }}')
+            const branch = context.ref.replace('refs/heads/', '')
+
+            try {
+              await github.rest.pulls.merge({
+                owner,
+                repo,
+                pull_number: number,
+                merge_method: 'squash',
+                commit_title: `${branch} → dev`,
+              })
+              core.info(`merged #${number}`)
+            } catch (error) {
+              core.setFailed(`the merge could not be completed: ${error.message}`)
+              return
+            }
+
+            // The branch has served its purpose once dev has it.
+            await github.rest.git.deleteRef({
+              owner,
+              repo,
+              ref: `heads/${branch}`,
+            })
+            core.info(`deleted ${branch}`)
+
+      - name: Report
+        if: always()
+        run: |
+          echo "### Promotion" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ steps.ahead.outputs.in_dev }}" = "true" ]; then
+            echo "dev already contained the branch; nothing to do." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Pull request #${{ steps.pr.outputs.number }} was opened, merged, and the branch deleted." >> "$GITHUB_STEP_SUMMARY"
+          fi

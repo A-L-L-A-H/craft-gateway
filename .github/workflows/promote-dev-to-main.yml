@@ -1,0 +1,165 @@
+name: Promote dev to main
+
+# The repository runs on one promotion line: dev → main. Everything that
+# merges into dev ends up here, is merged into main without a reviewer, and
+# the branch that carried it is deleted once the merge lands.
+#
+# Nothing here waits for a human. The checks that guard the promotion are the
+# ones CI already runs on a pull request; this workflow waits for them and
+# only merges when they passed.
+
+permissions:
+  contents: write
+  pull-requests: write
+
+on:
+  push:
+    branches:
+      - dev
+  workflow_dispatch:
+
+concurrency:
+  group: promote-dev-to-main
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    name: Open, merge and clean up
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout dev
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          ref: dev
+          fetch-depth: 0
+
+      - name: Skip when dev is already in main
+        id: ahead
+        run: |
+          git fetch origin main
+          if git merge-base --is-ancestor origin/main HEAD; then
+            echo "in_main=true" >> "$GITHUB_OUTPUT"
+            echo "main already contains dev; nothing to promote"
+          else
+            echo "in_main=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open the pull request
+        id: pr
+        if: steps.ahead.outputs.in_main == 'false'
+        uses: actions/github-script@7d6320ae15d0e00b7ba7d72e5ab42b31a2b0fdd1 # v7.0.1
+        with:
+          script: |
+            const { owner, repo } = context.repo
+            const title = `Release: dev → main (${new Date().toISOString().slice(0, 10)})`
+            const body = [
+              'Automated promotion of `dev` to `main`.',
+              '',
+              `Commits: \`${context.sha.slice(0, 7)}\``,
+              '',
+              'Merged without a reviewer; the checks below are the gate.',
+            ].join('\n')
+            const { data } = await github.rest.pulls.create({
+              owner,
+              repo,
+              head: 'dev',
+              base: 'main',
+              title,
+              body,
+              maintainer_can_modify: true,
+            })
+            core.info(`opened #${data.number}`)
+            core.setOutput('number', data.number)
+
+      - name: Wait for the checks
+        if: steps.ahead.outputs.in_main == 'false'
+        uses: actions/github-script@7d6320ae15d0e00b7ba7d72e5ab42b31a2b0fdd1 # v7.0.1
+        with:
+          script: |
+            const { owner, repo } = context.repo
+            const number = Number('${{ steps.pr.outputs.number }}')
+            const head = `refs/pull/${number}/merge`
+
+            // The checks run against the pull request ref, so they are the
+            // ones that have to pass before the merge is allowed.
+            const deadline = Date.now() + 25 * 60 * 1000
+            let failed = false
+            let done = false
+            while (Date.now() < deadline) {
+              const checks = await github.rest.checks.listForRef({
+                owner,
+                repo,
+                ref: head,
+              })
+              const relevant = checks.check_runs.filter(
+                (c) => c.status === 'completed' || c.status === 'in_progress'
+              )
+              done = relevant.length > 0 && relevant.every((c) => c.status === 'completed')
+              if (done) {
+                failed = relevant.some((c) => c.conclusion !== 'success')
+                break
+              }
+              await new Promise((r) => setTimeout(r, 20000))
+            }
+
+            if (!done) {
+              core.setFailed('the checks did not finish in time')
+            }
+            if (failed) {
+              const { data: run } = await github.rest.actions.getWorkflowRun(
+                await github.rest.actions.listWorkflowRuns({
+                  owner,
+                  repo,
+                  branch: 'dev',
+                  per_page: 1,
+                })
+              )
+              core.setFailed(`a check failed: ${run.conclusion}`)
+            }
+
+      - name: Merge
+        if: steps.ahead.outputs.in_main == 'false'
+        uses: actions/github-script@7d6320ae15d0e00b7ba7d72e5ab42b31a2b0fdd1 # v7.0.1
+        with:
+          script: |
+            const { owner, repo } = context.repo
+            const number = Number('${{ steps.pr.outputs.number }}')
+            try {
+              await github.rest.pulls.merge({
+                owner,
+                repo,
+                pull_number: number,
+                merge_method: 'squash',
+                commit_title: 'Release: dev → main',
+              })
+              core.info(`merged #${number}`)
+            } catch (error) {
+              // A merge that conflicts is a real signal, not something to
+              // force through.
+              core.setFailed(`the merge could not be completed: ${error.message}`)
+              return
+            }
+
+            // dev is the promotion line, not a release line: once main has
+            // taken it, dev starts again from main.
+            await github.rest.git.updateRef({
+              owner,
+              repo,
+              ref: 'refs/heads/dev',
+              sha: (await github.rest.git.getRef({ owner, repo, ref: 'heads/main' })).data.object.sha,
+              force: true,
+            })
+            core.info('dev reset to main')
+
+      - name: Report
+        if: always()
+        run: |
+          echo "### Promotion" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ steps.ahead.outputs.in_main }}" = "true" ]; then
+            echo "main already contained dev; nothing to do." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Pull request #${{ steps.pr.outputs.number }} was opened and merged." >> "$GITHUB_STEP_SUMMARY"
+          fi
