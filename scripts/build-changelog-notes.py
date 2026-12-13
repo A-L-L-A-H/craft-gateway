@@ -57,17 +57,32 @@ def main() -> int:
         if len(parts) < 2:
             continue
         subject = parts[1].strip()
-        match = SUBJECT.match(subject)
-        if match:
-            kind, scope, breaking, summary = match.groups()
-            line = f'- {summary}'
-            if scope:
-                line += f' _({scope})_'
-            if breaking:
-                line += ' **breaking**'
-            grouped[kind].append(line)
-        else:
-            other.append(f'- {subject}')
+        body = parts[2].strip() if len(parts) > 2 else ''
+
+        # A squash commit carries the list of what went in as its body.
+        # Each of those is a change of its own and is read the same way.
+        entries = []
+        if body:
+            for line in body.split('\n'):
+                line = line.strip()
+                if line.startswith('- '):
+                    entries.append(line[2:].strip())
+
+        if not entries:
+            entries = [subject]
+
+        for entry in entries:
+            match = SUBJECT.match(entry)
+            if match:
+                kind, scope, breaking, summary = match.groups()
+                line = f'- {summary}'
+                if scope:
+                    line += f' _({scope})_'
+                if breaking:
+                    line += ' **breaking**'
+                grouped[kind].append(line)
+            else:
+                other.append(f'- {entry}')
 
     print('### Changes')
     print()

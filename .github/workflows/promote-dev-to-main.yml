@@ -170,13 +170,31 @@ jobs:
           script: |
             const { owner, repo } = context.repo
             const number = Number('${{ steps.pr.outputs.number }}')
+            // The body of the squashed commit carries the list of what
+            // went in, so the changelog can name them.
+            const { data: pr } = await github.rest.pulls.get({
+              owner,
+              repo,
+              pull_number: number,
+            })
+            const { data: commits } = await github.rest.pulls.listCommits({
+              owner,
+              repo,
+              pull_request_number: number,
+              per_page: 100,
+            })
+            const lines = commits
+              .map((c) => `- ${c.commit.message.split('\n')[0]}`)
+              .join('\n')
+
             try {
               await github.rest.pulls.merge({
                 owner,
                 repo,
                 pull_number: number,
                 merge_method: 'squash',
-                commit_title: 'Release: dev → main',
+                commit_title: 'chore(release): promote dev to main',
+                commit_message: lines,
               })
               core.info(`merged #${number}`)
             } catch (error) {

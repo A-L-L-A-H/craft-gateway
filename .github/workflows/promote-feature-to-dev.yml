@@ -168,7 +168,7 @@ jobs:
                 repo,
                 pull_number: number,
                 merge_method: 'squash',
-                commit_title: `${branch} → dev`,
+                commit_title: `feat(dev): merge ${branch}`,
               })
               core.info(`merged #${number}`)
             } catch (error) {

@@ -86,7 +86,7 @@ jobs:
                 repo,
                 pull_number: number,
                 merge_method: 'squash',
-                commit_title: `chore(deps): ${branch.split('/').pop()}`,
+                commit_title: `chore(deps): update ${branch.split('/').pop()}`,
               })
               core.info(`merged #${number}`)
             } catch (error) {
