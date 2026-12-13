@@ -343,7 +343,10 @@ export function FlowCharts(props: FlowChartsProps) {
     queryFn: async () =>
       requireServerSuccess(await getFlowQuotaDates(flowQueryParams, isAdmin)),
     select: (res) =>
-      requireSuccessfulFlowRows(res, t('Please try again later.')),
+      requireSuccessfulFlowRows(
+        res,
+        t('The flow history could not be loaded. Check the date range and try again.')
+      ),
     staleTime: 60_000,
   })
 
@@ -499,7 +502,7 @@ export function FlowCharts(props: FlowChartsProps) {
   const flowErrorMessage =
     flowError instanceof Error
       ? flowError.message
-      : t('Please try again later.')
+      : t('The flow history could not be loaded. Check the date range and try again.')
   let chartContent = (
     <VChart
       key={`flow-${chartKey}`}

@@ -7813,6 +7813,7 @@
     "Self-hosted and extensible. The gateway is a plain Go binary next to a Postgres database.": "Auto-hébergé et extensible. La passerelle est un simple binaire Go posé à côté d'une base Postgres.",
     "Prepaid quota": "Quota prépayé",
     "Rate limit": "Limite de débit",
-    "Served by": "Servi par"
+    "Served by": "Servi par",
+    "The flow history could not be loaded. Check the date range and try again.": "L'historique du flux n'a pas pu être chargé. Vérifiez la plage de dates et réessayez."
   }
 }

@@ -7813,6 +7813,7 @@
     "Self-hosted and extensible. The gateway is a plain Go binary next to a Postgres database.": "Tự lưu trữ và có thể mở rộng. Gateway chỉ là một binary Go đặt cạnh một cơ sở dữ liệu Postgres.",
     "Prepaid quota": "Hạn mức trả trước",
     "Rate limit": "Giới hạn tốc độ",
-    "Served by": "Phục vụ bởi"
+    "Served by": "Phục vụ bởi",
+    "The flow history could not be loaded. Check the date range and try again.": "Không thể tải lịch sử luồng. Kiểm tra khoảng thời gian và thử lại."
   }
 }

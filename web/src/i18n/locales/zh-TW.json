@@ -7813,6 +7813,7 @@
     "Self-hosted and extensible. The gateway is a plain Go binary next to a Postgres database.": "可自託管、可擴充。閘道就是放在 Postgres 資料庫旁邊的一般 Go 二進位檔。",
     "Prepaid quota": "預付額度",
     "Rate limit": "速率限制",
-    "Served by": "由…提供服務"
+    "Served by": "由…提供服務",
+    "The flow history could not be loaded. Check the date range and try again.": "無法載入流量歷史。請檢查日期範圍後重試。"
   }
 }

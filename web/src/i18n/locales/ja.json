@@ -7813,6 +7813,7 @@
     "Self-hosted and extensible. The gateway is a plain Go binary next to a Postgres database.": "セルフホストで拡張可能。gateway は Postgres DB の隣に置かれた普通の Go バイナリにすぎない。",
     "Prepaid quota": "プリペイド枠",
     "Rate limit": "レート制限",
-    "Served by": "応答元"
+    "Served by": "応答元",
+    "The flow history could not be loaded. Check the date range and try again.": "フローの履歴を読み込めませんでした。日付範囲を確認して再試行してください。"
   }
 }

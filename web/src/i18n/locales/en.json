@@ -7813,6 +7813,7 @@
     "Self-hosted and extensible. The gateway is a plain Go binary next to a Postgres database.": "Self-hosted and extensible. The gateway is a plain Go binary next to a Postgres database.",
     "Prepaid quota": "Prepaid quota",
     "Rate limit": "Rate limit",
-    "Served by": "Served by"
+    "Served by": "Served by",
+    "The flow history could not be loaded. Check the date range and try again.": "The flow history could not be loaded. Check the date range and try again."
   }
 }

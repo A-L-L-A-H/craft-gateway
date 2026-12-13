@@ -33,13 +33,15 @@ export function IconCard({ iconName, size = 32, className }: IconCardProps) {
   return (
     <div
       className={cn(
-        'glass-morphism group/card border-border/50 dark:border-border/20',
-        'relative overflow-hidden rounded-2xl border p-5',
-        'transition-all duration-500 hover:scale-105',
+        'group/card border-border/50 dark:border-border/20',
+        'relative overflow-hidden rounded-lg border p-5',
+        'transition-colors duration-200 hover:border-foreground/20',
         className
       )}
     >
-      <div className='absolute -top-8 left-1/2 h-16 w-32 -translate-x-1/2 rounded-full bg-radial from-amber-500/10 to-amber-500/0 opacity-0 blur-xl transition-opacity duration-500 group-hover/card:opacity-100' />
+      {/* A hairline along the top edge marks the hover. A blurred blob behind
+          the card had no subject to sit on. */}
+      <div className='bg-foreground/15 absolute inset-x-0 top-0 h-px origin-left scale-x-0 transition-transform duration-200 group-hover/card:scale-x-100' />
       <div className='relative flex items-center justify-center'>
         {getLobeIcon(iconName, size)}
       </div>
