@@ -60,12 +60,30 @@ jobs:
           script: |
             const { owner, repo } = context.repo
             const branch = context.ref.replace('refs/heads/', '')
+            const title = `${branch} → dev`
+
+            // A pull request for this branch may already be open — the
+            // workflow runs again on every push to it. Reuse it rather
+            // than opening a second one.
+            const { data: existing } = await github.rest.pulls.list({
+              owner,
+              repo,
+              state: 'open',
+              head: `${owner}:${branch}`,
+              base: 'dev',
+            })
+            if (existing.length > 0) {
+              core.info(`reusing #${existing[0].number}`)
+              core.setOutput('number', existing[0].number)
+              return
+            }
+
             const { data } = await github.rest.pulls.create({
               owner,
               repo,
               head: branch,
               base: 'dev',
-              title: `${branch} → dev`,
+              title,
               body: [
                 `Automated promotion of \`${branch}\` into \`dev\`.`,
                 '',

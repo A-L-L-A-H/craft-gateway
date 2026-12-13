@@ -59,6 +59,21 @@ jobs:
           script: |
             const { owner, repo } = context.repo
             const title = `Release: dev → main (${new Date().toISOString().slice(0, 10)})`
+
+            // A pull request may already be open from an earlier run.
+            const { data: existing } = await github.rest.pulls.list({
+              owner,
+              repo,
+              state: 'open',
+              head: `${owner}:dev`,
+              base: 'main',
+            })
+            if (existing.length > 0) {
+              core.info(`reusing #${existing[0].number}`)
+              core.setOutput('number', existing[0].number)
+              return
+            }
+
             const body = [
               'Automated promotion of `dev` to `main`.',
               '',
