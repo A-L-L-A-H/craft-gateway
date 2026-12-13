@@ -11,6 +11,15 @@ on:
   push:
     branches:
       - main
+  # The changelog follows the release: it is written from the commits that
+  # the release tag covers, so the two cannot disagree.
+  workflow_run:
+    workflows:
+      - Release
+    types:
+      - completed
+    branches:
+      - main
   workflow_dispatch:
 
 concurrency:
