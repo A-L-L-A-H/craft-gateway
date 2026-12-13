@@ -36,7 +36,11 @@ export function AnimateInView(props: AnimateInViewProps) {
     as: Tag = 'div',
     delay = 0,
     threshold = 0.15,
-    animation = 'fade-up',
+    // A fade, not a rise. Every section sliding up as it enters the viewport
+    // is the motion tell of a generated page; content that simply appears
+    // reads as a page that was always there. The travelling entrance is
+    // reserved for the hero, which runs one sequence on load.
+    animation = 'fade-in',
     once = true,
   } = props
 
