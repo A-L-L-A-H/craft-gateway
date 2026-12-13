@@ -1,6 +1,11 @@
 # Changelog
 
 All notable changes to Craft Gateway.
+## v1.1.0 — 2026-12-13
+
+### Changes
+
+
 ## v1.0.0 — 2026-12-13
 
 ### Changes
