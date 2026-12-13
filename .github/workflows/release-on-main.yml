@@ -17,8 +17,6 @@ on:
       - Promote dev to main
     types:
       - completed
-    branches:
-      - main
   workflow_dispatch:
 
 concurrency:
