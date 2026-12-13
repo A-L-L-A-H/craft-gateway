@@ -33,14 +33,25 @@ import { useLogsViewScope, useUsageLogsContext } from './usage-logs-provider'
 
 const route = getRouteApi('/_authenticated/usage-logs/$section')
 
+/**
+ * A ruled strip rather than three coloured pills.
+ *
+ * The pills each carried their own accent bar — sky, rose, slate — so three
+ * unrelated hues sat next to each other and none of them meant anything. The
+ * strip now reads as one row of figures: a hairline between them, the accent
+ * used once, and the numbers in mono with tabular figures so a column of
+ * them lines up.
+ */
 function StatBadge(props: {
   label: string
   value: string | number
-  accent: string
+  accent?: string
 }) {
   return (
-    <span className='border-border/60 bg-muted/25 inline-flex h-7 items-center gap-2 rounded-md border px-2.5 text-xs shadow-xs'>
-      <span className={cn('h-3.5 w-0.5 rounded-full', props.accent)} />
+    <span className='inline-flex items-baseline gap-2 px-4 first:pl-0 text-xs'>
+      {props.accent ? (
+        <span className={cn('h-3 w-0.5 self-center rounded-full', props.accent)} />
+      ) : null}
       <span className='text-muted-foreground'>{props.label}</span>
       <span className='text-foreground/85 font-mono font-semibold tabular-nums'>
         {props.value}
@@ -79,31 +90,23 @@ export function CommonLogsStats() {
 
   if (isLoading) {
     return (
-      <div className='flex items-center gap-2'>
-        <Skeleton className='h-7 w-[150px] rounded-md' />
-        <Skeleton className='h-7 w-[100px] rounded-md' />
-        <Skeleton className='h-7 w-[120px] rounded-md' />
+      <div className='border-border/60 divide-border/60 flex flex-wrap items-center divide-x border-y'>
+        <Skeleton className='h-4 w-[150px] rounded-sm' />
+        <Skeleton className='h-4 w-[100px] rounded-sm' />
+        <Skeleton className='h-4 w-[120px] rounded-sm' />
       </div>
     )
   }
 
   return (
-    <div className='flex flex-wrap items-center gap-2'>
+    <div className='border-border/60 divide-border/60 flex flex-wrap items-center divide-x border-y'>
       <StatBadge
         label={t('Usage')}
         value={sensitiveVisible ? formatLogQuota(stats?.quota || 0) : '••••'}
-        accent='bg-sky-500/70'
+        accent='bg-primary'
       />
-      <StatBadge
-        label={t('RPM')}
-        value={stats?.rpm || 0}
-        accent='bg-rose-500/65'
-      />
-      <StatBadge
-        label={t('TPM')}
-        value={stats?.tpm || 0}
-        accent='bg-slate-400/70'
-      />
+      <StatBadge label={t('RPM')} value={stats?.rpm || 0} />
+      <StatBadge label={t('TPM')} value={stats?.tpm || 0} />
     </div>
   )
 }
