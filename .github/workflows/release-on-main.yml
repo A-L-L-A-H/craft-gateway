@@ -72,18 +72,11 @@ jobs:
           git tag -a "$TAG" -m "Craft Gateway $TAG"
           git push origin "$TAG"
 
-      - name: Write the version to the file the build reads
-        run: |
-          echo "${{ steps.version.outputs.version }}" > VERSION
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add VERSION
-          if git diff --cached --quiet; then
-            echo "the version file already holds this"
-            exit 0
-          fi
-          git commit -m "build: record the released version"
-          git push origin HEAD:main
+      # The version is handed to the build as an argument, so there is
+      # nothing to write into the repository. Writing it here would put a
+      # commit on main that dev does not have, and the two branches would
+      # no longer be able to merge — the promotion would stop at a conflict
+      # every time.
 
   summary:
     name: Summary
