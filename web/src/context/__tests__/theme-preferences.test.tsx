@@ -56,8 +56,8 @@ function ThemeControls() {
       >
         Anthropic preset
       </button>
-      <button type='button' onClick={() => customization.setPreset('default')}>
-        Default preset
+      <button type='button' onClick={() => customization.setPreset('signal')}>
+        Signal preset
       </button>
       <button
         type='button'
@@ -286,7 +286,7 @@ describe('theme font selection', () => {
     expect(document.body).toHaveAttribute('data-theme-font', 'system')
   })
 
-  it('uses the preset font in Auto and restores the browser font on the default preset', async () => {
+  it('uses the preset font in Auto and restores the browser font on the Signal preset', async () => {
     const user = userEvent.setup()
     render(<ThemeFixture />)
 
@@ -294,7 +294,7 @@ describe('theme font selection', () => {
 
     expect(document.body).toHaveAttribute('data-theme-font', 'serif')
 
-    await user.click(screen.getByRole('button', { name: 'Default preset' }))
+    await user.click(screen.getByRole('button', { name: 'Signal preset' }))
 
     expect(document.body).toHaveAttribute('data-theme-font', 'system')
     expect(localStorage.getItem('craft-gateway:theme:v1:font')).toBeNull()

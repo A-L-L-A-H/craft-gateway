@@ -96,6 +96,7 @@ export const queryKeys = {
 
   user: {
     all: () => ['users'] as const,
+    self: () => ['users', 'self'] as const,
     detail: (id: number | string) => ['users', 'detail', id] as const,
     bindings: () => ['user-bindings'] as const,
   },
