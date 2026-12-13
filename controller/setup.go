@@ -25,21 +25,17 @@ type SetupRequest struct {
 }
 
 func GetSetup(c *gin.Context) {
-	setup := Setup{
-		Status: constant.Setup,
-	}
-	if constant.Setup {
-		c.JSON(200, gin.H{
-			"success": true,
-			"data":    setup,
-		})
-		return
-	}
-	setup.RootInit = model.RootUserExists()
-	setup.DatabaseType = string(common.MainDatabaseType())
+	// The answer describes the state the instance is in: whether a root
+	// account exists and which database it runs on. Reporting an empty
+	// root_init once the instance is set up would tell the reader the
+	// opposite.
 	c.JSON(200, gin.H{
 		"success": true,
-		"data":    setup,
+		"data": Setup{
+			Status:       constant.Setup,
+			RootInit:     model.RootUserExists(),
+			DatabaseType: string(common.MainDatabaseType()),
+		},
 	})
 }
 
