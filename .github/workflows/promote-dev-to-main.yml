@@ -38,12 +38,17 @@ jobs:
       - name: Skip when dev is already in main
         id: ahead
         run: |
+          set -euo pipefail
           git fetch origin main
-          if git merge-base --is-ancestor origin/main HEAD; then
+          # Skip only when main already holds every commit of dev. The
+          # comparison is made against the fetched main, not the local one,
+          # so a promotion that happened moments ago is recognised.
+          if git merge-base --is-ancestor HEAD origin/main; then
             echo "in_main=true" >> "$GITHUB_OUTPUT"
             echo "main already contains dev; nothing to promote"
           else
             echo "in_main=false" >> "$GITHUB_OUTPUT"
+            echo "dev carries $(git rev-list --count origin/main..HEAD) commit(s) that main does not"
           fi
 
       - name: Open the pull request

@@ -44,7 +44,8 @@ jobs:
         id: ahead
         run: |
           git fetch origin dev
-          if git merge-base --is-ancestor origin/dev HEAD; then
+          # Skip only when dev already holds every commit of this branch.
+          if git merge-base --is-ancestor HEAD origin/dev; then
             echo "in_dev=true" >> "$GITHUB_OUTPUT"
             echo "dev already contains ${{ github.ref_name }}"
           else
