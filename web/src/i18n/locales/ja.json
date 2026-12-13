@@ -7812,6 +7812,7 @@
     "Requests spread across healthy channels and step back when one stops answering.": "リクエストは健全なチャネルへ分散され、一つの応答が止まれば他へ退避する。",
     "Self-hosted and extensible. The gateway is a plain Go binary next to a Postgres database.": "セルフホストで拡張可能。gateway は Postgres DB の隣に置かれた普通の Go バイナリにすぎない。",
     "Prepaid quota": "プリペイド枠",
-    "Rate limit": "レート制限"
+    "Rate limit": "レート制限",
+    "Served by": "応答元"
   }
 }

@@ -7812,6 +7812,7 @@
     "Requests spread across healthy channels and step back when one stops answering.": "Requests spread across healthy channels and step back when one stops answering.",
     "Self-hosted and extensible. The gateway is a plain Go binary next to a Postgres database.": "Self-hosted and extensible. The gateway is a plain Go binary next to a Postgres database.",
     "Prepaid quota": "Prepaid quota",
-    "Rate limit": "Rate limit"
+    "Rate limit": "Rate limit",
+    "Served by": "Served by"
   }
 }

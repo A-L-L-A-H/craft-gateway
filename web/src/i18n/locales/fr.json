@@ -7812,6 +7812,7 @@
     "Requests spread across healthy channels and step back when one stops answering.": "Les requêtes se répartissent sur des canaux sains et se replient quand l'un cesse de répondre.",
     "Self-hosted and extensible. The gateway is a plain Go binary next to a Postgres database.": "Auto-hébergé et extensible. La passerelle est un simple binaire Go posé à côté d'une base Postgres.",
     "Prepaid quota": "Quota prépayé",
-    "Rate limit": "Limite de débit"
+    "Rate limit": "Limite de débit",
+    "Served by": "Servi par"
   }
 }

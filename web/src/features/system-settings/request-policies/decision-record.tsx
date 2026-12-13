@@ -22,52 +22,108 @@ import { useTranslation } from 'react-i18next'
 import type { PolicyEvent } from './api'
 import { policyLabel } from './policy-label'
 
+/**
+ * The routing trace for one request.
+ *
+ * This is the answer to the question an engineer actually opens the log to
+ * ask — "why was my request slow, and where did it end up?" — so it reads as
+ * a sequence of attempts rather than a list of decisions: one line per
+ * attempt, the channel it went to, how long that took, and whether it
+ * worked.
+ *
+ * The state is carried by shape as well as colour (a filled dot for the
+ * attempt that succeeded, an open ring for the ones that did not), so the
+ * trace is still readable without colour.
+ */
 export function PolicyDecisionRecord(props: {
   events: PolicyEvent[] | null
   channelNames?: Record<number, string>
 }) {
   const { t } = useTranslation()
+  const events = props.events ?? []
+
   return (
-    <ol aria-label={t('Request decision flow')} className='space-y-0 text-sm'>
-      {(props.events ?? []).map((event, index) => (
-        <li
-          key={`${event.attempt}:${event.channel_id ?? 0}:${event.decision.action}:${event.decision.reason}:${event.rule ?? ''}`}
-          className='border-border relative ml-3 min-w-0 border-l pb-5 pl-6 last:border-transparent last:pb-1'
-        >
-          <span
-            aria-hidden='true'
-            className='border-border bg-background absolute -left-3 flex size-6 items-center justify-center rounded-full border text-xs'
-          >
-            {index + 1}
-          </span>
-          <p
-            className={
-              event.decision.action === 'stop'
-                ? 'font-medium text-amber-700 dark:text-amber-400'
-                : 'font-medium'
-            }
-          >
-            {policyLabel(t, event.decision.reason)}
-            {event.channel_id
-              ? ` · ${props.channelNames?.[event.channel_id] ?? `#${event.channel_id}`}`
-              : ''}
-            {event.status && event.decision.action === 'failure'
-              ? ` · HTTP ${event.status}`
-              : ''}
-          </p>
-          <p className='text-muted-foreground text-xs break-words'>
-            {event.attempt > 0 ? `${t('Attempt')} ${event.attempt} · ` : ''}
-            {event.elapsed_ms} ms
-            {event.group ? ` · ${event.group}` : ''}
-            {event.rule ? ` · ${event.rule}` : ''}
-            {event.status ? ` · HTTP ${event.status}` : ''}
-          </p>
-          <p className='text-muted-foreground text-xs'>
-            {t('Source')}: {policyLabel(t, event.decision.source)}
-            {event.health ? ` · ${policyLabel(t, event.health)}` : ''}
-          </p>
-        </li>
-      ))}
-    </ol>
+    <div>
+      <ol
+        aria-label={t('Request decision flow')}
+        className='text-sm'
+      >
+        {events.map((event, index) => {
+          const failed = event.decision.action === 'failure'
+          const stopped = event.decision.action === 'stop'
+          const succeeded = !failed && !stopped
+          const isLast = index === events.length - 1
+          return (
+            <li
+              key={`${event.attempt}:${event.channel_id ?? 0}:${event.decision.action}:${event.decision.reason}:${event.rule ?? ''}`}
+              className='border-border/60 relative ml-3 min-w-0 border-l pb-4 pl-7 last:pb-0'
+            >
+              {/*
+                The marker carries the outcome: a filled dot for the attempt
+                that answered, an open ring for the ones that did not.
+              */}
+              <span
+                aria-hidden='true'
+                className={
+                  succeeded
+                    ? 'bg-primary absolute -left-[0.4375rem] top-1 size-2.5 rounded-full ring-4 ring-background'
+                    : 'bg-background absolute -left-[0.3125rem] top-1 size-2.5 rounded-full border-2 border-muted-foreground/50'
+                }
+              />
+              <div className='flex flex-wrap items-baseline gap-x-2'>
+                <span
+                  className={
+                    stopped
+                      ? 'font-medium text-amber-700 dark:text-amber-400'
+                      : failed
+                        ? 'font-medium text-destructive'
+                        : 'font-medium'
+                  }
+                >
+                  {policyLabel(t, event.decision.reason)}
+                </span>
+                {event.channel_id ? (
+                  <span className='text-muted-foreground font-mono text-xs'>
+                    {props.channelNames?.[event.channel_id] ?? `#${event.channel_id}`}
+                  </span>
+                ) : null}
+              </div>
+              <p className='text-muted-foreground mt-0.5 flex flex-wrap items-center gap-x-2 text-xs tabular-nums'>
+                <span>{t('Attempt')} {event.attempt + 1}</span>
+                <span aria-hidden='true'>·</span>
+                <span className='font-mono'>{event.elapsed_ms} ms</span>
+                {event.group ? (
+                  <>
+                    <span aria-hidden='true'>·</span>
+                    <span>{event.group}</span>
+                  </>
+                ) : null}
+                {event.status ? (
+                  <>
+                    <span aria-hidden='true'>·</span>
+                    <span className='font-mono'>HTTP {event.status}</span>
+                  </>
+                ) : null}
+              </p>
+              {event.rule || event.health ? (
+                <p className='text-muted-foreground/70 mt-0.5 text-xs'>
+                  {event.rule ? event.rule : ''}
+                  {event.rule && event.health ? ' · ' : ''}
+                  {event.health ? policyLabel(t, event.health) : ''}
+                </p>
+              ) : null}
+              {isLast && succeeded ? (
+                <p className='text-primary mt-1 text-xs font-medium'>
+                  {t('Served by')} {event.channel_id
+                    ? (props.channelNames?.[event.channel_id] ?? `#${event.channel_id}`)
+                    : ''}{' '}
+                  · {event.elapsed_ms} ms
+                </p>
+              ) : null}
+            </li>
+          )
+        })}
+      </ol>
+    </div>
   )
 }

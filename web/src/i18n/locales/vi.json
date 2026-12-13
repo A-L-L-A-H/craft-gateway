@@ -7812,6 +7812,7 @@
     "Requests spread across healthy channels and step back when one stops answering.": "Yêu cầu được phân tán qua các kênh khỏe mạnh và lùi lại khi một kênh ngừng phản hồi.",
     "Self-hosted and extensible. The gateway is a plain Go binary next to a Postgres database.": "Tự lưu trữ và có thể mở rộng. Gateway chỉ là một binary Go đặt cạnh một cơ sở dữ liệu Postgres.",
     "Prepaid quota": "Hạn mức trả trước",
-    "Rate limit": "Giới hạn tốc độ"
+    "Rate limit": "Giới hạn tốc độ",
+    "Served by": "Phục vụ bởi"
   }
 }

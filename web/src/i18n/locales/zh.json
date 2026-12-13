@@ -7812,6 +7812,7 @@
     "Requests spread across healthy channels and step back when one stops answering.": "请求分散到健康的渠道上，某个渠道停止响应时自动退避。",
     "Self-hosted and extensible. The gateway is a plain Go binary next to a Postgres database.": "可自托管、可扩展。网关就是一个放在 Postgres 数据库旁边的普通 Go 二进制文件。",
     "Prepaid quota": "预付额度",
-    "Rate limit": "速率限制"
+    "Rate limit": "速率限制",
+    "Served by": "由…提供服务"
   }
 }
