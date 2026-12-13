@@ -128,11 +128,15 @@ export function ThemeCustomizationProvider(props: {
 
   // Mirror state to the <body> via data-* attributes so theme-presets.css can
   // override CSS variables at the right cascade layer.
+  //
+  // The attribute is always written, including for the default preset. It used
+  // to be dropped when the preset matched the default, which meant the base
+  // :root palette was the one that applied — so a preset could be listed and
+  // selectable while never actually being shown to a visitor who had not
+  // changed anything. Writing it always lets the default preset's own block
+  // define what an untouched installation looks like.
   useEffect(() => {
-    applyAttribute(
-      'data-theme-preset',
-      preset === DEFAULT_THEME_CUSTOMIZATION.preset ? null : preset
-    )
+    applyAttribute('data-theme-preset', preset)
   }, [preset])
 
   // Resolve Auto into the preset font or the browser's sans-serif while

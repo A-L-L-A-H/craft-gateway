@@ -292,6 +292,113 @@ See NOTICE for the origin of this project.
   --sidebar-ring: oklch(0.6359 0.1699 307.95);
 }
 
+/* ── Classic Blue ──────────────────────────────────────────────────────
+ * The palette the product shipped with before Signal: a sky-blue accent
+ * over a plain white and charcoal surface. Kept so an installation that
+ * preferred it can still choose it. */
+[data-theme-preset='classic-blue'] {
+  --radius: 1rem;
+  --app-header-height: 3rem;
+  --shadow-color: 220 30% 12%;
+  --shadow-xs: 0 1px 2px 0 hsl(var(--shadow-color) / 0.05);
+  --shadow-sm: --shadow-md:
+  --shadow-lg:
+  --shadow-xl: 0 24px 56px -12px hsl(var(--shadow-color) / 0.18);
+  --shadow-2xl: 0 32px 80px -16px hsl(var(--shadow-color) / 0.24);
+  --shadow-glow: 0 0 8px hsl(var(--success) / 0.45);
+  --shadow-ring: 0 0 0 1px var(--border);
+  --shadow-edge-left: -8px 0 10px -10px hsl(var(--foreground) / 0.25);
+  --shadow-edge-right: 8px 0 10px -10px hsl(var(--foreground) / 0.25);
+  --app-rev: '2k6e8r7p';
+  --font-ui-sans: sans-serif;
+  --font-body: var(--font-ui-sans);
+  --background: oklch(0.985 0.003 200);
+  --foreground: oklch(0.18 0.01 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.01 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.01 250);
+  --primary: oklch(0.58 0.11 195);
+  --primary-foreground: oklch(0.99 0.005 195);
+  --secondary: oklch(0.94 0.008 220);
+  --secondary-foreground: oklch(0.24 0.02 250);
+  --muted: oklch(0.955 0.006 220);
+  --muted-foreground: oklch(0.44 0.012 250);
+  --accent: oklch(0.94 0.008 220);
+  --accent-foreground: oklch(0.24 0.02 250);
+  --destructive: oklch(0.55 0.19 25);
+  --destructive-foreground: oklch(0.99 0.005 25);
+  --success: oklch(0.55 0.13 155);
+  --success-foreground: oklch(0.99 0.005 155);
+  --warning: oklch(0.6 0.13 85);
+  --warning-foreground: oklch(0.99 0.005 85);
+  --info: oklch(0.55 0.11 230);
+  --info-foreground: oklch(0.99 0.005 230);
+  --neutral: oklch(0.55 0.01 250);
+  --neutral-foreground: oklch(0.99 0 0);
+  --border: oklch(0.9 0.008 220);
+  --input: oklch(0.9 0.008 220);
+  --ring: oklch(0.58 0.11 195);
+  --chart-1: oklch(0.58 0.11 195);
+  --chart-2: oklch(0.55 0.11 230);
+  --chart-3: oklch(0.6 0.13 85);
+  --chart-4: oklch(0.55 0.13 155);
+  --chart-5: oklch(0.55 0.19 25);
+  --sidebar: oklch(0.965 0.005 220);
+  --sidebar-foreground: oklch(0.18 0.01 250);
+  --sidebar-primary: oklch(0.58 0.11 195);
+  --sidebar-primary-foreground: oklch(0.99 0.005 195);
+  --sidebar-accent: oklch(0.93 0.008 220);
+  --sidebar-accent-foreground: oklch(0.24 0.02 250);
+  --sidebar-border: oklch(0.9 0.008 220);
+  --radius: 0.5rem;
+}
+
+.dark [data-theme-preset='classic-blue'] {
+  color-scheme: dark;
+  --shadow-color: 220 60% 2%;
+  --background: oklch(0.145 0.006 250);
+  --foreground: oklch(0.93 0.006 200);
+  --card: oklch(0.175 0.007 250);
+  --card-foreground: oklch(0.93 0.006 200);
+  --popover: oklch(0.175 0.007 250);
+  --popover-foreground: oklch(0.93 0.006 200);
+  --primary: oklch(0.83 0.115 195);
+  --primary-foreground: oklch(0.15 0.02 195);
+  --secondary: oklch(0.245 0.008 250);
+  --secondary-foreground: oklch(0.93 0.006 200);
+  --muted: oklch(0.215 0.008 250);
+  --muted-foreground: oklch(0.66 0.008 220);
+  --accent: oklch(0.245 0.008 250);
+  --accent-foreground: oklch(0.93 0.006 200);
+  --destructive: oklch(0.68 0.17 25);
+  --destructive-foreground: oklch(0.15 0.02 25);
+  --success: oklch(0.79 0.16 155);
+  --success-foreground: oklch(0.15 0.02 155);
+  --warning: oklch(0.82 0.14 85);
+  --warning-foreground: oklch(0.15 0.02 85);
+  --info: oklch(0.72 0.11 230);
+  --info-foreground: oklch(0.15 0.02 230);
+  --neutral: oklch(0.32 0.008 250);
+  --neutral-foreground: oklch(0.93 0.006 200);
+  --border: oklch(0.26 0.008 250);
+  --input: oklch(0.26 0.008 250);
+  --ring: oklch(0.83 0.115 195);
+  --chart-1: oklch(0.83 0.115 195);
+  --chart-2: oklch(0.72 0.11 230);
+  --chart-3: oklch(0.82 0.14 85);
+  --chart-4: oklch(0.79 0.16 155);
+  --chart-5: oklch(0.68 0.17 25);
+  --sidebar: oklch(0.165 0.007 250);
+  --sidebar-foreground: oklch(0.93 0.006 200);
+  --sidebar-primary: oklch(0.83 0.115 195);
+  --sidebar-primary-foreground: oklch(0.15 0.02 195);
+  --sidebar-accent: oklch(0.245 0.008 250);
+  --sidebar-accent-foreground: oklch(0.93 0.006 200);
+  --sidebar-border: oklch(0.26 0.008 250);
+  --radius: 0.5rem;
+}
+
 /* ── Signal ───────────────────────────────────────────────────────────────
  * The Craft Gateway house palette. One accent (teal) on a near-black
  * surface, a single radius and a mono stack for data. Every other preset
@@ -509,7 +616,7 @@ See NOTICE for the origin of this project.
 /* Overview accents mirror the public blue/cyan/violet palette by default.
  * Named presets map those slots to their own chart palette so the overview
  * stays coherent with the user's selected theme. */
-[data-theme-preset]:not([data-theme-preset='default']) {
+[data-theme-preset]:not([data-theme-preset='classic-blue']) {
   --overview-accent-1: var(--chart-1);
   --overview-accent-2: var(--chart-2);
   --overview-accent-3: var(--chart-3);
@@ -525,12 +632,12 @@ See NOTICE for the origin of this project.
  * either match that specificity or opt out here — the latter is cleaner.
  *
  * Opt-outs:
- *   - `default`: keeps neutral surfaces from :root.
+ *   - `classic-blue`: keeps neutral surfaces from :root.
  *   - `anthropic`: warm cream surfaces are a brand choice, NOT a primary-mix
  *     derivation (the Anthropic system deliberately uses warm neutrals for
  *     cards/borders rather than tinting them with the clay accent).
  *   - `simple-large`: keeps intentionally neutral, high-contrast surfaces. */
-[data-theme-preset]:not([data-theme-preset='default']):not(
+[data-theme-preset]:not([data-theme-preset='classic-blue']):not(
     [data-theme-preset='anthropic']
   ):not([data-theme-preset='simple-large']) {
   --card: color-mix(in oklch, var(--primary) 3%, var(--background));
@@ -555,7 +662,7 @@ See NOTICE for the origin of this project.
   --neutral: var(--muted-foreground);
 }
 .dark
-  [data-theme-preset]:not([data-theme-preset='default']):not(
+  [data-theme-preset]:not([data-theme-preset='classic-blue']):not(
     [data-theme-preset='anthropic']
   ):not([data-theme-preset='simple-large']) {
   --card: color-mix(in oklch, var(--primary) 8%, var(--background));
