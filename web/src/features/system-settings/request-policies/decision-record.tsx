@@ -71,7 +71,7 @@ export function PolicyDecisionRecord(props: {
                 <span
                   className={
                     stopped
-                      ? 'font-medium text-amber-700 dark:text-amber-400'
+                      ? 'text-warning dark:text-warning font-medium'
                       : failed
                         ? 'text-destructive font-medium'
                         : 'font-medium'

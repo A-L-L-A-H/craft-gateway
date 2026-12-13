@@ -34,31 +34,32 @@ const alertConfig = {
   note: {
     label: 'Note',
     className:
-      'border-blue-500/40 bg-blue-500/8 text-blue-950 dark:text-blue-100',
-    markerClassName: 'text-blue-600 dark:text-blue-300',
+      'border-chart-1/40 bg-chart-1/8 text-chart-1 dark:text-chart-1/10',
+    markerClassName: 'text-chart-1 dark:text-chart-1',
   },
   tip: {
     label: 'Tip',
     className:
-      'border-emerald-500/40 bg-emerald-500/8 text-emerald-950 dark:text-emerald-100',
-    markerClassName: 'text-emerald-600 dark:text-emerald-300',
+      'border-success/40 bg-success/8 text-success dark:text-success/10',
+    markerClassName: 'text-success dark:text-success',
   },
   important: {
     label: 'Important',
     className:
-      'border-violet-500/40 bg-violet-500/8 text-violet-950 dark:text-violet-100',
-    markerClassName: 'text-violet-600 dark:text-violet-300',
+      'border-chart-4/40 bg-chart-4/8 text-chart-4 dark:text-chart-4/10',
+    markerClassName: 'text-chart-4 dark:text-chart-4',
   },
   warning: {
     label: 'Warning',
     className:
-      'border-amber-500/40 bg-amber-500/8 text-amber-950 dark:text-amber-100',
-    markerClassName: 'text-amber-600 dark:text-amber-300',
+      'border-warning/40 bg-warning/8 text-warning dark:text-warning/10',
+    markerClassName: 'text-warning dark:text-warning',
   },
   caution: {
     label: 'Caution',
-    className: 'border-red-500/40 bg-red-500/8 text-red-950 dark:text-red-100',
-    markerClassName: 'text-red-600 dark:text-red-300',
+    className:
+      'border-destructive/40 bg-destructive/8 text-destructive dark:text-destructive/10',
+    markerClassName: 'text-destructive dark:text-destructive',
   },
 } satisfies Record<AlertKind, AlertConfig>
 

@@ -17,6 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 See NOTICE for the origin of this project.
 */
+import { resolveThemeColor } from '@/lib/theme-color'
 export function formatThroughput(tps: number): string {
   if (!Number.isFinite(tps) || tps <= 0) return '—'
   if (tps >= 1_000) return `${(tps / 1_000).toFixed(1)}K t/s`
@@ -62,28 +63,30 @@ export function getSuccessRateLevel(rate: number): SuccessRateLevel {
 }
 
 const SUCCESS_RATE_TEXT_CLASS: Record<SuccessRateLevel, string> = {
-  excellent: 'text-emerald-600 dark:text-emerald-400',
-  good: 'text-emerald-500 dark:text-emerald-300',
-  warning: 'text-amber-600 dark:text-amber-400',
-  critical: 'text-red-600 dark:text-red-400',
+  excellent: 'text-success dark:text-success',
+  good: 'text-success dark:text-success',
+  warning: 'text-warning dark:text-warning',
+  critical: 'text-destructive dark:text-destructive',
   unknown: 'text-muted-foreground',
 }
 
 const SUCCESS_RATE_DOT_CLASS: Record<SuccessRateLevel, string> = {
-  excellent: 'bg-emerald-500',
-  good: 'bg-emerald-400',
-  warning: 'bg-amber-500',
-  critical: 'bg-red-500',
+  excellent: 'bg-success',
+  good: 'bg-success',
+  warning: 'bg-warning',
+  critical: 'bg-destructive',
   unknown: 'bg-muted-foreground',
 }
 
-// Hex colors for non-CSS contexts (e.g. chart libraries that need raw values).
-const SUCCESS_RATE_HEX_COLOR: Record<SuccessRateLevel, string> = {
-  excellent: '#10b981', // emerald-500 (full green)
-  good: '#34d399', // emerald-400 (slightly lighter green)
-  warning: '#f59e0b', // amber-500
-  critical: '#ef4444', // red-500
-  unknown: '#9ca3af', // gray-400
+// The colour for a level in a context that cannot read a class, such as a
+// chart library. The tokens are the source, so the value follows the theme
+// instead of staying the colour it was written down as.
+const SUCCESS_RATE_TOKEN: Record<SuccessRateLevel, string> = {
+  excellent: '--success',
+  good: '--chart-3',
+  warning: '--warning',
+  critical: '--destructive',
+  unknown: '--muted-foreground',
 }
 
 export function getSuccessRateTextClass(rate: number): string {
@@ -95,5 +98,9 @@ export function getSuccessRateDotClass(rate: number): string {
 }
 
 export function getSuccessRateColor(rate: number): string {
-  return SUCCESS_RATE_HEX_COLOR[getSuccessRateLevel(rate)]
+  const token = SUCCESS_RATE_TOKEN[getSuccessRateLevel(rate)]
+  // The token is resolved against the document, so the value follows the
+  // theme. Without a document there is nothing to resolve, and the caller
+  // falls back to the inherited colour.
+  return resolveThemeColor(token) ?? 'currentColor'
 }

@@ -86,6 +86,12 @@ const ALLOWED_FILES = [
   // The chart library reads its colours from the DOM, not from the class
   // list, so the values live in the selector and not in a class.
   'src/components/ui/chart.tsx',
+  // The chart library carries its own palette and its own border colour.
+  'src/features/dashboard/lib/charts.ts',
+  // The syntax highlighting theme is the editor's own palette.
+  'src/components/ai-elements/code-block.tsx',
+  // The preset swatches are the palette definition itself.
+  'src/lib/theme-customization.ts',
   // Brand assets.
   'src/assets/',
 ]
@@ -103,6 +109,9 @@ const COLOUR_CLASS_PATTERN =
   /\b(?:bg|text|border|ring|fill|stroke|from|via|to|shadow|outline|decoration|accent|caret|divide|placeholder)-[a-z]+(?:-\d{2,3})?\b/
 
 function isAllowed(filePath) {
+  // A test fixture is not what a reader sees.
+  if (/(?:^|[\\/])__tests__[\\/]/.test(filePath)) return true
+  if (/\.(?:test|spec)\.[jt]sx?$/.test(filePath)) return true
   return ALLOWED_FILES.some((allowed) => filePath.includes(allowed))
 }
 
@@ -171,6 +180,8 @@ export default {
         if (isAllowed(filePath)) return {}
 
         function report(node) {
+          // A comment mentions colours; it does not style anything.
+          if (node.type === 'Line' || node.type === 'Block') return
           for (const value of stringValues(node)) {
             const palette = PALETTE_PATTERN.exec(value)
             if (palette) {

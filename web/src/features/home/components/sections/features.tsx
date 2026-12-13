@@ -45,14 +45,14 @@ export function Features(_props: FeaturesProps) {
         'A provider dies mid-stream and the retry shows up in the request log with the upstream error, the fallback target and the extra latency — never a silent retry.'
       ),
       span: 'md:col-span-2',
-      icon: <Zap className='size-4 text-blue-400' />,
+      icon: <Zap className='text-chart-1 size-4' />,
       visual: (
         <div className='mt-4 grid grid-cols-3 gap-2'>
           {['OpenAI', 'Claude', 'Gemini', 'DeepSeek', 'Qwen', 'Llama'].map(
             (name) => (
               <div
                 key={name}
-                className='border-border/30 bg-muted/20 text-muted-foreground flex items-center justify-center rounded-lg border px-3 py-2 text-xs transition-colors duration-300 hover:border-blue-500/30 hover:bg-blue-500/5'
+                className='border-border/30 bg-muted/20 text-muted-foreground hover:border-chart-1/30 hover:bg-chart-1/5 flex items-center justify-center rounded-lg border px-3 py-2 text-xs transition-colors duration-300'
               >
                 {name}
               </div>
@@ -69,17 +69,14 @@ export function Features(_props: FeaturesProps) {
         'Tag every key to a team or a product line. Spend lands per team, per model, per hour, with the token split that produced it.'
       ),
       span: 'md:col-span-1',
-      icon: <Shield className='size-4 text-emerald-400' />,
+      icon: <Shield className='text-success size-4' />,
       visual: (
         <div className='mt-4 flex items-center justify-center'>
           <div className='relative'>
-            <div className='flex size-16 items-center justify-center rounded-2xl border border-emerald-500/20 bg-emerald-500/5'>
-              <Shield
-                className='size-7 text-emerald-500/70'
-                strokeWidth={1.5}
-              />
+            <div className='border-success/20 bg-success/5 flex size-16 items-center justify-center rounded-2xl border'>
+              <Shield className='text-success/70 size-7' strokeWidth={1.5} />
             </div>
-            <div className='absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-emerald-500'>
+            <div className='bg-success absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full'>
               <svg
                 className='size-2.5 text-white'
                 fill='none'
@@ -106,7 +103,7 @@ export function Features(_props: FeaturesProps) {
         'Users see their own balance before they hit a wall. Prepaid quotas, rate limits and refunds all post to the same ledger, so the number on the dashboard is the number on the invoice.'
       ),
       span: 'md:col-span-1',
-      icon: <DollarSign className='size-4 text-amber-400' />,
+      icon: <DollarSign className='text-warning size-4' />,
       visual: (
         // A ledger: the same line the dashboard shows, so the claim on this
         // page is the thing the product actually does.

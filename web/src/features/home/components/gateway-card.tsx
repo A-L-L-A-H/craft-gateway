@@ -40,7 +40,7 @@ export function GatewayCard({ logo, systemName }: GatewayCardProps) {
   return (
     <div className='glass-3 group border-border/50 dark:border-border/20 relative overflow-hidden rounded-4xl border p-10 shadow-2xl transition-all duration-500 sm:p-12 dark:shadow-2xl'>
       {/* Top gradient border effect */}
-      <Separator className='absolute top-0 left-[10%] h-[2px] w-[80%] bg-gradient-to-r from-transparent via-amber-500/80 to-transparent' />
+      <Separator className='via-warning/80 absolute top-0 left-[10%] h-[2px] w-[80%] bg-gradient-to-r from-transparent to-transparent' />
 
       {/* A hairline along the top edge instead of a blurred circle: the card
           sits on a flat surface, so the glow had nothing to sit on. */}
@@ -61,9 +61,9 @@ export function GatewayCard({ logo, systemName }: GatewayCardProps) {
           {features.map((feature, i) => (
             <div
               key={i}
-              className='group/item border-border/40 dark:border-border/20 relative overflow-hidden rounded-lg border px-4 py-3.5 text-center transition-colors duration-200 hover:-translate-y-0.5 hover:border-amber-500/40'
+              className='group/item border-border/40 dark:border-border/20 hover:border-warning/40 relative overflow-hidden rounded-lg border px-4 py-3.5 text-center transition-colors duration-200 hover:-translate-y-0.5'
             >
-              <div className='absolute inset-0 bg-gradient-to-br from-amber-500/0 to-amber-500/0 transition-all duration-300 group-hover/item:from-amber-500/10' />
+              <div className='from-warning/0 to-warning/0 group-hover/item:from-warning/10 absolute inset-0 bg-gradient-to-br transition-all duration-300' />
               <span className='text-foreground/90 group-hover/item:text-foreground relative text-sm font-medium'>
                 {feature}
               </span>

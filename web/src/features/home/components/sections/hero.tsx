@@ -70,7 +70,7 @@ export function Hero(props: HeroProps) {
   }
 
   return (
-    <section className='relative z-10 overflow-hidden px-6 pt-24 pb-16 md:pt-32 md:pb-24 lg:pt-36 lg:pb-28'>
+    <section className='relative z-10 overflow-hidden px-6 pt-24 pb-12 md:pt-28 md:pb-16 lg:pt-32 lg:pb-20'>
       {/* Surface gradient — one soft wash from the top-left, no bloom, no colour cast */}
       <div
         aria-hidden
@@ -194,7 +194,7 @@ export function Hero(props: HeroProps) {
                 />
                 <span
                   style={{ display: 'none' }}
-                  className='text-3xs size-6 shrink-0 items-center justify-center rounded-md bg-blue-500/10 font-bold text-blue-600 dark:bg-blue-400/10 dark:text-blue-400'
+                  className='text-3xs bg-chart-1/10 text-chart-1 dark:bg-chart-1/10 dark:text-chart-1 size-6 shrink-0 items-center justify-center rounded-md font-bold'
                 >
                   CC
                 </span>
