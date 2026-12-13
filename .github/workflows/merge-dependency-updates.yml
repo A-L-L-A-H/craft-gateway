@@ -1,0 +1,102 @@
+name: Merge dependency updates
+
+# Dependency updates are the one kind of change that needs no judgement of
+# its own: the lockfile moves, the checks decide whether it is safe. They
+# are merged into dev the same way everything else is, and the branch is
+# deleted afterwards.
+
+permissions:
+  contents: write
+  pull-requests: write
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+    branches:
+      - dev
+
+concurrency:
+  group: merge-dependency-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  merge:
+    name: Merge when the checks pass
+    # Only dependency updates; anything else goes through the promotion
+    # workflow, which is the one that owns a merge into dev.
+    if: startsWith(github.head_ref, 'dependabot/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Wait for the checks
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
+        with:
+          script: |
+            const { owner, repo } = context.repo
+            const number = context.payload.pull_request.number
+            const head = context.payload.pull_request.head.sha
+
+            const deadline = Date.now() + 25 * 60 * 1000
+            let failed = false
+            let done = false
+            let pending = 0
+            while (Date.now() < deadline) {
+              const { data: runs } = await github.rest.checks.listForRef({
+                owner,
+                repo,
+                ref: head,
+              })
+              const relevant = runs.check_runs.filter(
+                (c) =>
+                  c.name !== 'Promote' &&
+                  c.name !== 'Merge when the checks pass'
+              )
+              pending = relevant.filter((c) => c.status !== 'completed')
+                .length
+              done = relevant.length > 0 && pending === 0
+              if (done) {
+                failed = relevant.some((c) => c.conclusion !== 'success')
+                break
+              }
+              await new Promise((r) => setTimeout(r, 20000))
+            }
+
+            if (!done) {
+              core.setFailed(`${pending} check(s) did not finish in time`)
+            }
+            if (failed) {
+              core.setFailed('a check failed')
+            }
+
+      - name: Merge and delete
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
+        with:
+          script: |
+            const { owner, repo } = context.repo
+            const number = context.payload.pull_request.number
+            const branch = context.payload.pull_request.head.ref
+
+            try {
+              await github.rest.pulls.merge({
+                owner,
+                repo,
+                pull_number: number,
+                merge_method: 'squash',
+                commit_title: `chore(deps): ${branch.split('/').pop()}`,
+              })
+              core.info(`merged #${number}`)
+            } catch (error) {
+              core.setFailed(`the merge could not be completed: ${error.message}`)
+              return
+            }
+
+            await github.rest.git.deleteRef({
+              owner,
+              repo,
+              ref: `heads/${branch}`,
+            })
+            core.info(`deleted ${branch}`)

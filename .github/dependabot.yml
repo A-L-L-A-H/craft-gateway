@@ -2,5 +2,8 @@ version: 2
 updates:
   - package-ecosystem: "bun"
     directory: "/web"
+    # Dependency updates land in dev like every other change; main only
+    # receives what dev has already carried.
+    target-branch: "dev"
     schedule:
       interval: "weekly"

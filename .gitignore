@@ -48,3 +48,4 @@ go.work.sum
 
 # The locally built contract tool.
 openapi-check
+VERSION
