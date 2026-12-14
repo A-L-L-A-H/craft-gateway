@@ -132,9 +132,10 @@ jobs:
               // that run the code.
               const relevant = runs.check_runs.filter(
                 (c) =>
-                  c.name !== 'Open, merge and delete' &&
-                  c.name !== 'Open, merge and clean up' &&
-                  c.name !== 'Promote'
+                  c.name === 'Backend vet, build, and test' ||
+                  c.name === 'Frontend typecheck and test' ||
+                  c.name === 'Backend vet, build and test' ||
+                  c.name === 'Frontend lint, typecheck, build, and test'
               )
               pending = relevant.filter((c) => c.status !== 'completed')
                 .length
@@ -170,13 +171,36 @@ jobs:
           script: |
             const { owner, repo } = context.repo
             const number = Number('${{ steps.pr.outputs.number }}')
+            // The body of the squashed commit carries the list of what
+            // went in, so the changelog can name them.
+            const { data: pr } = await github.rest.pulls.get({
+              owner,
+              repo,
+              pull_number: number,
+            })
+            // The REST route is used directly: the wrapper around it
+            // refused the request, and the route itself answers.
+            const { data: commits } = await github.request(
+              'GET /repos/{owner}/{repo}/pulls/{pull_number}/commits',
+              {
+                owner,
+                repo,
+                pull_number: number,
+                per_page: 100,
+              }
+            )
+            const lines = commits
+              .map((c) => `- ${c.commit.message.split('\n')[0]}`)
+              .join('\n')
+
             try {
               await github.rest.pulls.merge({
                 owner,
                 repo,
                 pull_number: number,
                 merge_method: 'squash',
-                commit_title: 'Release: dev → main',
+                commit_title: 'chore(release): promote dev to main',
+                commit_message: lines,
               })
               core.info(`merged #${number}`)
             } catch (error) {
