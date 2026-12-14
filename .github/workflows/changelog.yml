@@ -117,6 +117,10 @@ jobs:
           fi
           git commit -m "docs: record the changes in $VERSION"
           git push origin dev:dev
+          # The commit carries no checks of its own, so the promotion that
+          # follows it would have nothing to wait for. The checks are
+          # started here.
+          gh workflow run CI --repo "$GITHUB_REPOSITORY" --ref dev || true
 
       - name: Publish the notes to the run summary
         run: cat /tmp/notes.md >> "$GITHUB_STEP_SUMMARY"
