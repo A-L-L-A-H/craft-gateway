@@ -50,13 +50,25 @@ jobs:
                 repo,
                 ref: head,
               })
-              const relevant = runs.check_runs.filter(
-                (c) =>
-                  c.name === 'Backend vet, build, and test' ||
-                  c.name === 'Frontend typecheck and test' ||
-                  c.name === 'Backend vet, build and test' ||
-                  c.name === 'Frontend lint, typecheck, build, and test'
-              )
+              // The same check can appear twice on a commit — once from
+              // the push and once from the pull request. Only the newest
+              // run of each name counts, and a run that is still waiting
+              // on the hosting provider does not count as finished.
+              const CODE_CHECKS = [
+                'Backend vet, build, and test',
+                'Frontend typecheck and test',
+                'Backend vet, build and test',
+                'Frontend lint, typecheck, build, and test',
+              ]
+              const newest = new Map()
+              for (const run of runs.check_runs) {
+                if (!CODE_CHECKS.includes(run.name)) continue
+                const seen = newest.get(run.name)
+                if (!seen || run.started_at > seen.started_at) {
+                  newest.set(run.name, run)
+                }
+              }
+              const relevant = Array.from(newest.values())
               pending = relevant.filter((c) => c.status !== 'completed')
                 .length
               done = relevant.length > 0 && pending === 0
