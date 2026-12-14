@@ -22,17 +22,17 @@ import { useTranslation } from 'react-i18next'
 import { ConfirmDialog } from '@/components/confirm-dialog'
 import { CopyButton } from '@/components/copy-button'
 import { Alert, AlertDescription } from '@/components/ui/alert'
-import {
-  parseTiersFromExpr,
-  splitBillingExprAndRequestRules,
-} from '@/features/pricing/lib/billing-expr'
-import { compileBillingExpression } from '@/features/pricing/lib/billing-expression/parser'
 import { getDynamicPriceEntries } from '@/features/pricing/lib/dynamic-price'
 import {
   buildPreviewRows,
   createInitialLaneState,
   pricingAdjustmentRows,
 } from '@/features/system-settings/models/model-pricing-core'
+import {
+  parseTiersFromExpr,
+  splitBillingExprAndRequestRules,
+} from '@/lib/pricing/billing-expr'
+import { compileBillingExpression } from '@/lib/pricing/billing-expression/parser'
 
 import { formatPricingAmount, type PricingCurrency } from './currency'
 import {

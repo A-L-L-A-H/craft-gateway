@@ -23,9 +23,9 @@ import { useTranslation } from 'react-i18next'
 
 import { ErrorState } from '@/components/error-state'
 import { SectionPageLayout } from '@/components/layout'
+import { useSystemOptions, getOptionValue } from '@/hooks/use-system-options'
+import type { SystemOption } from '@/lib/types/settings'
 
-import { useSystemOptions, getOptionValue } from '../hooks/use-system-options'
-import type { SystemOption } from '../types'
 import { SettingsPageProvider } from './settings-page-context'
 
 type SettingsPageProps<

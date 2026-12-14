@@ -17,12 +17,12 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 See NOTICE for the origin of this project.
 */
+import type { PolicyEvent } from '@/features/system-settings/request-policies/api'
+import type { LocalizedTextValue } from '@/lib/localized-text'
 /**
  * Type definitions for usage logs
  */
-import type { RequestRuleTrace } from '@/features/pricing/lib/billing-expr'
-import type { PolicyEvent } from '@/features/system-settings/request-policies/api'
-import type { LocalizedTextValue } from '@/lib/localized-text'
+import type { RequestRuleTrace } from '@/lib/pricing/billing-expr'
 
 import type { UsageLog } from './data/schema'
 // ============================================================================

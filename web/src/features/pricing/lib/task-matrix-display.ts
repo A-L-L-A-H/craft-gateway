@@ -17,14 +17,15 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 See NOTICE for the origin of this project.
 */
-import type { BillingUsageSchema } from '../types'
 import {
   parseTaskTiersFromExpr,
   splitBillingExprAndRequestRules,
   type ParsedTaskTier,
   type TaskTierCondition,
-} from './billing-expr'
-import { readConditionalTaskPricing } from './billing-expression/task-display'
+} from '@/lib/pricing/billing-expr'
+import { readConditionalTaskPricing } from '@/lib/pricing/billing-expression/task-display'
+
+import type { BillingUsageSchema } from '../types'
 import {
   getTaskEnumFields,
   taskMatrixRowLabel,

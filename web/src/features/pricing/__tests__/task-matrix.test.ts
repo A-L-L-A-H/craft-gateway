@@ -21,8 +21,9 @@ import assert from 'node:assert/strict'
 
 import { describe, test } from 'vitest'
 
-import { parseTaskTiersFromExpr } from '../lib/billing-expr'
-import { evaluateBillingExpression } from '../lib/billing-expression/runtime'
+import { parseTaskTiersFromExpr } from '@/lib/pricing/billing-expr'
+import { evaluateBillingExpression } from '@/lib/pricing/billing-expression/runtime'
+
 import {
   createDefaultTaskMatrixConfig,
   createDefaultTaskVisualConfig,

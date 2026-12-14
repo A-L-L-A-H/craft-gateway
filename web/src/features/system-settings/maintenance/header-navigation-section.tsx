@@ -24,6 +24,13 @@ import { useTranslation } from 'react-i18next'
 import * as z from 'zod'
 
 import {
+  SettingsControlChildren,
+  SettingsForm,
+  SettingsSwitchContent,
+  SettingsControlGroup,
+  SettingsSwitchItem,
+} from '@/components/settings-form-layout'
+import {
   Form,
   FormControl,
   FormDescription,
@@ -33,13 +40,6 @@ import {
 } from '@/components/ui/form'
 import { Switch } from '@/components/ui/switch'
 
-import {
-  SettingsControlChildren,
-  SettingsForm,
-  SettingsSwitchContent,
-  SettingsControlGroup,
-  SettingsSwitchItem,
-} from '../components/settings-form-layout'
 import { SettingsPageFormActions } from '../components/settings-page-context'
 import { SettingsSection } from '../components/settings-section'
 import { useUpdateOption } from '../hooks/use-update-option'

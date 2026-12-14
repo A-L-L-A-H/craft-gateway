@@ -25,6 +25,7 @@ import { toast } from 'sonner'
 
 import { Dialog } from '@/components/dialog'
 import { JsonCodeEditor } from '@/components/json-code-editor'
+import { SettingsSwitchField } from '@/components/settings-form-layout'
 import { Button } from '@/components/ui/button'
 import {
   Collapsible,
@@ -44,9 +45,8 @@ import {
 } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
 import { Textarea } from '@/components/ui/textarea'
+import { policyLabel } from '@/lib/policy-label'
 
-import { SettingsSwitchField } from '../../components/settings-form-layout'
-import { policyLabel } from '../../request-policies/policy-label'
 import { RULE_TEMPLATES } from './constants'
 import type { AffinityRule, KeySource, SessionMode } from './types'
 

@@ -19,8 +19,9 @@ See NOTICE for the origin of this project.
 */
 import { useTranslation } from 'react-i18next'
 
+import { policyLabel } from '@/lib/policy-label'
+
 import type { PolicyEvent } from './api'
-import { policyLabel } from './policy-label'
 
 /**
  * The routing trace for one request.

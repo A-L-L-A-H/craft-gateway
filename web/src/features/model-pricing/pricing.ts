@@ -19,7 +19,6 @@ See NOTICE for the origin of this project.
 */
 import { t } from 'i18next'
 
-import { combineBillingExpr } from '@/features/pricing/lib/billing-expr'
 import { splitPluginBillingExprKey } from '@/features/pricing/lib/plugin-pricing'
 import type { PricingModel } from '@/features/pricing/types'
 import {
@@ -32,6 +31,7 @@ import {
   type ModelPricingSnapshot,
   type ModelRow,
 } from '@/features/system-settings/models/model-pricing-snapshots'
+import { combineBillingExpr } from '@/lib/pricing/billing-expr'
 
 import type { ModelPricingEntry } from './api'
 

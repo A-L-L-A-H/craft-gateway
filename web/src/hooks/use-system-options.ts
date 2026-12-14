@@ -19,10 +19,9 @@ See NOTICE for the origin of this project.
 */
 import { useQuery } from '@tanstack/react-query'
 
+import { getSystemOptions } from '@/features/system-settings/api'
 import { queryKeys } from '@/lib/query-keys'
 import { requireServerSuccess } from '@/lib/server-error-message'
-
-import { getSystemOptions } from '../api'
 
 export function useSystemOptions(enabled = true) {
   return useQuery({

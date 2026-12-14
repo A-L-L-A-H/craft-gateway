@@ -23,6 +23,11 @@ import { useTranslation } from 'react-i18next'
 import * as z from 'zod'
 
 import {
+  SettingsForm,
+  SettingsFormGrid,
+  SettingsFormGridItem,
+} from '@/components/settings-form-layout'
+import {
   Form,
   FormControl,
   FormDescription,
@@ -36,11 +41,6 @@ import { Textarea } from '@/components/ui/textarea'
 
 import { FormDirtyIndicator } from '../components/form-dirty-indicator'
 import { FormNavigationGuard } from '../components/form-navigation-guard'
-import {
-  SettingsForm,
-  SettingsFormGrid,
-  SettingsFormGridItem,
-} from '../components/settings-form-layout'
 import { SettingsPageFormActions } from '../components/settings-page-context'
 import { SettingsSection } from '../components/settings-section'
 import { useSettingsForm } from '../hooks/use-settings-form'

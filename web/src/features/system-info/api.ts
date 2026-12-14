@@ -17,9 +17,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 See NOTICE for the origin of this project.
 */
-import type { SystemTaskFilters } from '@/features/system-settings/types'
 import { api } from '@/lib/api'
 import { requireServerSuccess } from '@/lib/server-error-message'
+import type { SystemTaskFilters } from '@/lib/types/settings'
 
 import type {
   NodeSync,

@@ -20,6 +20,10 @@ See NOTICE for the origin of this project.
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import {
+  SettingsControlGroup,
+  SettingsSwitchField,
+} from '@/components/settings-form-layout'
 import { InputGroup, InputGroupAddon } from '@/components/ui/input-group'
 import {
   USD_PRICING_CURRENCY,
@@ -27,11 +31,6 @@ import {
 } from '@/features/model-pricing/currency'
 import { PricingAmountInput } from '@/features/model-pricing/pricing-amount-input'
 import { cn } from '@/lib/utils'
-
-import {
-  SettingsControlGroup,
-  SettingsSwitchField,
-} from '../components/settings-form-layout'
 
 export function PriceInput(props: {
   currency?: PricingCurrency

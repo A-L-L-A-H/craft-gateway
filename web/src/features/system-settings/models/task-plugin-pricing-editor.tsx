@@ -26,23 +26,23 @@ import {
 } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { SettingsSwitchField } from '@/components/settings-form-layout'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import type { ModelPricingPluginVariant } from '@/features/model-pricing/api'
 import type { PricingCurrency } from '@/features/model-pricing/currency'
-import {
-  combineBillingExpr,
-  splitBillingExprAndRequestRules,
-} from '@/features/pricing/lib/billing-expr'
 import { taskExpressionCompatible } from '@/features/pricing/lib/plugin-pricing'
 import {
   createDefaultTaskVisualConfig,
   generateTaskExprFromConfig,
 } from '@/features/pricing/lib/task-expr'
 import { PluginIcon } from '@/features/task-plugins/components/plugin-icon'
+import {
+  combineBillingExpr,
+  splitBillingExprAndRequestRules,
+} from '@/lib/pricing/billing-expr'
 
-import { SettingsSwitchField } from '../components/settings-form-layout'
 import { TaskUsagePricingEditor } from './task-usage-pricing-editor'
 
 type TaskPluginPricingEditorProps = {

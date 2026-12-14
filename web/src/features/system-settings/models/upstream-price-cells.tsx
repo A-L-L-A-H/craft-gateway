@@ -22,9 +22,9 @@ import { useTranslation } from 'react-i18next'
 import { CopyButton } from '@/components/copy-button'
 import { StatusBadge } from '@/components/status-badge'
 import { Checkbox } from '@/components/ui/checkbox'
+import type { PricingSyncValues } from '@/lib/types/settings'
 import { cn } from '@/lib/utils'
 
-import type { PricingSyncValues } from '../types'
 import { PriceAdjustmentSelect } from './price-adjustment-select'
 import {
   getSyncPriceKind,

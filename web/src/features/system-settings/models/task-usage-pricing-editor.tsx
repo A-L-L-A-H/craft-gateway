@@ -44,10 +44,6 @@ import {
 } from '@/features/model-pricing/currency'
 import { PricingAmountInput } from '@/features/model-pricing/pricing-amount-input'
 import {
-  combineBillingExpr,
-  splitBillingExprAndRequestRules,
-} from '@/features/pricing/lib/billing-expr'
-import {
   getTaskUsagePriceUnitLabelKey,
   getTaskUsageQuantityUnitLabelKey,
 } from '@/features/pricing/lib/dynamic-price'
@@ -74,6 +70,10 @@ import type {
   BillingUsageExample,
   BillingUsageSchema,
 } from '@/features/pricing/types'
+import {
+  combineBillingExpr,
+  splitBillingExprAndRequestRules,
+} from '@/lib/pricing/billing-expr'
 
 import { formatPricingNumber } from './pricing-format'
 import { RequestSimulation } from './request-simulation'

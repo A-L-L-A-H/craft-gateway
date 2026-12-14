@@ -29,6 +29,11 @@ import {
 } from '@/components/drawer-layout'
 import { JsonCodeEditor } from '@/components/json-code-editor'
 import {
+  SettingsForm,
+  SettingsSwitchContent,
+  SettingsSwitchItem,
+} from '@/components/settings-form-layout'
+import {
   Accordion,
   AccordionContent,
   AccordionItem,
@@ -54,11 +59,6 @@ import {
 } from '@/components/ui/sheet'
 import { Switch } from '@/components/ui/switch'
 
-import {
-  SettingsForm,
-  SettingsSwitchContent,
-  SettingsSwitchItem,
-} from '../components/settings-form-layout'
 import { SettingsPageActionsPortal } from '../components/settings-page-context'
 import { safeNumberFieldProps } from '../utils/numeric-field'
 import {

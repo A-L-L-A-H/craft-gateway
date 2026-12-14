@@ -17,6 +17,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 See NOTICE for the origin of this project.
 */
+import { compileBillingExpression } from '@/lib/pricing/billing-expression/parser'
+import { visitExpression } from '@/lib/pricing/billing-expression/types'
+
 import {
   SORT_OPTIONS,
   MODEL_ORDER_SORTS,
@@ -28,8 +31,6 @@ import {
   type SortOption,
 } from '../constants'
 import type { ModelOrder, PricingModel } from '../types'
-import { compileBillingExpression } from './billing-expression/parser'
-import { visitExpression } from './billing-expression/types'
 import {
   getCardExamplePrice,
   getDynamicPricingSummary,

@@ -17,13 +17,17 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 See NOTICE for the origin of this project.
 */
+import { compileBillingExpression } from '@/lib/pricing/billing-expression/parser'
+import {
+  BILLING_VARIABLES,
+  visitExpression,
+} from '@/lib/pricing/billing-expression/types'
+
 import type {
   BillingPluginVariant,
   BillingUsageSchema,
   PricingModel,
 } from '../types'
-import { compileBillingExpression } from './billing-expression/parser'
-import { BILLING_VARIABLES, visitExpression } from './billing-expression/types'
 
 export function splitPluginBillingExprKey(
   key: string

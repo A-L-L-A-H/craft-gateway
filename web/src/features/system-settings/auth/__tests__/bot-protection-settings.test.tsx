@@ -33,9 +33,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import zh from '@/i18n/locales/zh.json'
 import { api } from '@/lib/api'
+import type { UpdateOptionRequest } from '@/lib/types/settings'
 
 import { SettingsPageProvider } from '../../components/settings-page-context'
-import type { UpdateOptionRequest } from '../../types'
 import { BotProtectionSection } from '../bot-protection-section'
 
 const defaults = {

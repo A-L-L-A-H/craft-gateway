@@ -49,8 +49,8 @@ import {
 } from '@/components/ui/tooltip'
 import { toIntlLocale } from '@/i18n/languages'
 import { formatNumber } from '@/lib/format'
+import { policyLabel } from '@/lib/policy-label'
 
-import { policyLabel } from '../../request-policies/policy-label'
 import type { AffinityRule, CacheStats, SessionMode } from './types'
 
 interface SessionRulesTableProps {

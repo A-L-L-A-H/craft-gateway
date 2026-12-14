@@ -43,7 +43,7 @@ import {
   type VisualBillingIssue,
   type VisualComparison,
   type VisualCondition,
-} from '@/features/pricing/lib/billing-expression/visual'
+} from '@/lib/pricing/billing-expression/visual'
 
 import {
   BillingConditionValueInput,

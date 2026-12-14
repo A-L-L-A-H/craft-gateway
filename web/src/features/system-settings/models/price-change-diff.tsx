@@ -24,9 +24,9 @@ import { ConfirmDialog } from '@/components/confirm-dialog'
 import { StaticDataTable } from '@/components/data-table'
 import { StatusBadge } from '@/components/status-badge'
 import { Button } from '@/components/ui/button'
-import { combineBillingExpr } from '@/features/pricing/lib/billing-expr'
+import { combineBillingExpr } from '@/lib/pricing/billing-expr'
+import type { PricingSyncValues } from '@/lib/types/settings'
 
-import type { PricingSyncValues } from '../types'
 import {
   getPriceChangeKind,
   hasPricingValue,

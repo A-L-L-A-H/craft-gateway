@@ -25,16 +25,16 @@ import {
   USD_PRICING_CURRENCY,
   type PricingCurrency,
 } from '@/features/model-pricing/currency'
+import { toIntlLocale } from '@/i18n/languages'
 import {
   BILLING_PRICING_VARS,
   parseTiersFromExpr,
   splitBillingExprAndRequestRules,
-} from '@/features/pricing/lib/billing-expr'
-import { formatBillingCondition } from '@/features/pricing/lib/billing-expression/condition-display'
-import { compileBillingExpression } from '@/features/pricing/lib/billing-expression/parser'
-import { toIntlLocale } from '@/i18n/languages'
+} from '@/lib/pricing/billing-expr'
+import { formatBillingCondition } from '@/lib/pricing/billing-expression/condition-display'
+import { compileBillingExpression } from '@/lib/pricing/billing-expression/parser'
+import type { PricingSyncValues } from '@/lib/types/settings'
 
-import type { PricingSyncValues } from '../types'
 import {
   OFFICIAL_CHANNEL_ID,
   OFFICIAL_CHANNEL_NAME,

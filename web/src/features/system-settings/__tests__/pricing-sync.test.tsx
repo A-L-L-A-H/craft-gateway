@@ -37,6 +37,7 @@ import {
   pricingValuesByModel,
 } from '@/features/model-pricing/pricing'
 import { api } from '@/lib/api'
+import type { PricingSyncModels } from '@/lib/types/settings'
 import {
   DEFAULT_CURRENCY_CONFIG,
   useSystemConfigStore,
@@ -51,7 +52,6 @@ import {
   type PricingSourceSelections,
 } from '../models/upstream-ratio-sync-helpers'
 import { UpstreamRatioSyncTable } from '../models/upstream-ratio-sync-table'
-import type { PricingSyncModels } from '../types'
 
 const expression = 'tier("base", p * 2 + cr * 0 + c * 8)'
 const differences = {
