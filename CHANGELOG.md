@@ -1,6 +1,19 @@
 # Changelog
 
 All notable changes to Craft Gateway.
+## v1.4.0 — 2026-12-14
+
+### Changes
+
+#### Fixed
+
+- write the notes for the release, not from the release _(ci)_
+
+#### Documentation
+
+- record the changes in v1.3.0
+
+
 ## v1.3.0 — 2026-12-14
 
 ### Changes
