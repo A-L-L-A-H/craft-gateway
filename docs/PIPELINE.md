@@ -3,7 +3,7 @@
 The repository moves on one line, and nothing waits for a person.
 
 ```
-feature/*  ──▶  dev  ──▶  main  ──▶  tag + image + release
+feature/*  ──▶  dev  ──▶  main  ──▶  tag + image + release + changelog
 ```
 
 | Step | What happens |
