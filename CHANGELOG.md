@@ -1,6 +1,19 @@
 # Changelog
 
 All notable changes to Craft Gateway.
+## v1.6.0 — 2026-12-14
+
+### Changes
+
+#### Added
+
+- merge feat/pipeline-check _(dev)_
+
+#### Fixed
+
+- write the notes to dev in one step _(ci)_
+
+
 ## v1.4.0 — 2026-12-14
 
 ### Changes
