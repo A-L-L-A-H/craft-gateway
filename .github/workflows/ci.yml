@@ -97,6 +97,12 @@ jobs:
       - name: Check the OpenAPI description against the router
         run: go run ./tools/openapi-check
 
+      - name: Check the plugin protocol descriptions against each other
+        run: go run ./tools/openapi-check/pluginkit
+
+      - name: Check that the features do not depend on each other in a circle
+        run: go run ./tools/boundary-check
+
   frontend:
     name: Frontend typecheck and test
     if: github.event.action != 'closed' || github.event.pull_request.merged == true

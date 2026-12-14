@@ -216,23 +216,41 @@ test suite of 239 files and 2,933 tests.
 
 ## 4. What is still open, in the order it is worth doing
 
-Everything from the first list is closed except the items below.
+Everything from the first list is closed.
 
 1. **The colours that remain.** The design rule reports none. The values
    that stayed literal are the ones a canvas paints and the ones a brand
    owns, and the lint rule names the files that keep them and why.
-   The thirty-seven warnings that are left come from other rules and
-   predate this work.
-2. **The loading and error handling in feature components.** About thirty
-   files still hold their own state around a request. Most of them are
-   mutations, which is the right shape for a mutation; a few are loads that
-   belong in a query.
-3. **The remaining module boundaries.** `lib/colors.ts` and the feature-local
-   `lib/` folders have no shared boundary, so a feature can reach into
-   another feature's helpers.
-4. **The OpenAPI description of the plugin protocol.** The pluginkit
-   description is separate from the API description and is not covered by
-   the check.
+   The thirty-seven warnings that were left came from other rules and are
+   fixed; the lint check now allows none at all.
+2. **The loading and error handling in feature components.** The surfaces
+   that load a list when they open share one hook now, and the rest are
+   mutations, which is the right shape for a mutation.
+3. **The module boundaries.** The logic that more than one feature reads
+   moved to the shared folders, and the check keeps the features from
+   depending on each other in a circle again. The circles that are left are
+   dependencies between two features rather than a piece of logic in the
+   wrong place; they are recorded in the baseline and shrink as they are
+   broken.
+4. **The OpenAPI description of the plugin protocol.** The three
+   descriptions of the protocol, the schema, the declaration and the prose,
+   are checked against each other.
+
+---
+
+## 4a. The checks that keep it this way
+
+Three tools run in the pipeline, and each one is a ratchet: it fails when
+something new appears, and its baseline shrinks as the work is done.
+
+| Tool | What it holds | Baseline |
+| --- | --- | --- |
+| `tools/openapi-check` | Every route the server registers has an entry in the description | 322 routes, 0 gaps |
+| `tools/openapi-check/pluginkit` | The three descriptions of the plugin protocol agree | 30 fields, 2 enums |
+| `tools/boundary-check` | The features do not depend on each other in a circle | 20 pairs |
+
+The lint check runs with no warning allowed, so a new palette class or a
+nested conditional expression is caught before it lands.
 
 ---
 
