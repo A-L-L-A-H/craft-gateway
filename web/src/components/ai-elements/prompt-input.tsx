@@ -691,8 +691,8 @@ export const PromptInput = ({
     const blob = await response.blob()
     return new Promise((resolve, reject) => {
       const reader = new FileReader()
-      reader.onloadend = () => resolve(reader.result as string)
-      reader.onerror = reject
+      reader.addEventListener('loadend', () => resolve(reader.result as string))
+      reader.addEventListener('error', reject)
       reader.readAsDataURL(blob)
     })
   }
@@ -1133,15 +1133,15 @@ export const PromptInputSpeechButton = ({
       speechRecognition.interimResults = true
       speechRecognition.lang = 'en-US'
 
-      speechRecognition.onstart = () => {
+      const handleStart = () => {
         setIsListening(true)
       }
 
-      speechRecognition.onend = () => {
+      const handleEnd = () => {
         setIsListening(false)
       }
 
-      speechRecognition.onresult = (event) => {
+      const handleResult = (event: SpeechRecognitionEvent) => {
         let finalTranscript = ''
 
         for (let index = 0; index < event.results.length; index++) {
@@ -1163,22 +1163,42 @@ export const PromptInputSpeechButton = ({
         }
       }
 
-      speechRecognition.onerror = (event) => {
+      const handleError = (event: SpeechRecognitionErrorEvent) => {
         // eslint-disable-next-line no-console
         console.error('Speech recognition error:', event.error)
         setIsListening(false)
       }
 
+      // The speech events carry their own payload, so the listener is cast
+      // to the event the handler expects.
+      speechRecognition.addEventListener('start', handleStart)
+      speechRecognition.addEventListener('end', handleEnd)
+      speechRecognition.addEventListener(
+        'result',
+        handleResult as EventListener
+      )
+      speechRecognition.addEventListener('error', handleError as EventListener)
+
       recognitionRef.current = speechRecognition
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setRecognition(speechRecognition)
-    }
 
-    return () => {
-      if (recognitionRef.current) {
-        recognitionRef.current.stop()
+      return () => {
+        speechRecognition.stop()
+        speechRecognition.removeEventListener('start', handleStart)
+        speechRecognition.removeEventListener('end', handleEnd)
+        speechRecognition.removeEventListener(
+          'result',
+          handleResult as EventListener
+        )
+        speechRecognition.removeEventListener(
+          'error',
+          handleError as EventListener
+        )
       }
     }
+
+    return undefined
   }, [textareaRef, onTranscriptionChange])
 
   const toggleListening = useCallback(() => {

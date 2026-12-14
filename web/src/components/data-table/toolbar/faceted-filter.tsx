@@ -129,6 +129,41 @@ function DataTableFacetedFilterInner<TData, TValue>({
             <CommandGroup>
               {options.map((option) => {
                 const isSelected = selectedValues.has(option.value)
+                // The icon and the count are two independent pieces, so they
+                // are worked out before the markup rather than inside it.
+                const Icon = option.icon
+                const facetCount = facets?.get(option.value)
+                const count =
+                  typeof option.count === 'number' ? option.count : facetCount
+                // The icon and the count are worked out before the markup,
+                // so the markup itself holds no choices.
+                let iconElement = null
+                if (option.iconNode) {
+                  iconElement = (
+                    <span className='text-muted-foreground flex size-4 items-center justify-center'>
+                      {option.iconNode}
+                    </span>
+                  )
+                } else if (Icon) {
+                  iconElement = (
+                    <Icon className='text-muted-foreground size-4' />
+                  )
+                }
+
+                let countElement = null
+                if (typeof option.count === 'number') {
+                  countElement = (
+                    <span className='text-muted-foreground ms-auto flex h-4 min-w-4 items-center justify-center font-mono text-xs'>
+                      {option.count}
+                    </span>
+                  )
+                } else if (count != null) {
+                  countElement = (
+                    <span className='ms-auto flex h-4 w-4 items-center justify-center font-mono text-xs'>
+                      {count}
+                    </span>
+                  )
+                }
                 return (
                   <CommandItem
                     key={option.value}
@@ -144,28 +179,14 @@ function DataTableFacetedFilterInner<TData, TValue>({
                     >
                       <CheckIcon className={cn('text-background h-4 w-4')} />
                     </div>
-                    {option.iconNode ? (
-                      <span className='text-muted-foreground flex size-4 items-center justify-center'>
-                        {option.iconNode}
-                      </span>
-                    ) : option.icon ? (
-                      <option.icon className='text-muted-foreground size-4' />
-                    ) : null}
+                    {iconElement}
                     <span
                       className='min-w-0 flex-1 truncate'
                       title={t(option.label)}
                     >
                       {t(option.label)}
                     </span>
-                    {typeof option.count === 'number' ? (
-                      <span className='text-muted-foreground ms-auto flex h-4 min-w-4 items-center justify-center font-mono text-xs'>
-                        {option.count}
-                      </span>
-                    ) : facets?.get(option.value) ? (
-                      <span className='ms-auto flex h-4 w-4 items-center justify-center font-mono text-xs'>
-                        {facets.get(option.value)}
-                      </span>
-                    ) : null}
+                    {countElement}
                   </CommandItem>
                 )
               })}

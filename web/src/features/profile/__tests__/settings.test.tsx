@@ -59,10 +59,18 @@ const settings = {
 
 afterEach(() => vi.restoreAllMocks())
 
-/** The body a PUT sends over the wire: undefined fields are left out. */
+/**
+ * The body a PUT sends over the wire: undefined fields are left out.
+ *
+ * A round trip through JSON is what the request does, so it is what the
+ * assertion needs. A structured clone would keep a field that carries
+ * undefined, which the wire drops.
+ */
+/* oxlint-disable unicorn/prefer-structured-clone -- a round trip through JSON is what the request does, and it is what the assertion needs. */
 function sentBody(put: { mock: { calls: unknown[][] } }): unknown {
   return JSON.parse(JSON.stringify(put.mock.calls[0][1]))
 }
+/* oxlint-enable unicorn/prefer-structured-clone */
 
 describe('user settings saves across profile and security', () => {
   it('disabling IP recording sends the latest complete notification settings', async () => {
