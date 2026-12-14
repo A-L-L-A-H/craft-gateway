@@ -3,6 +3,9 @@ name: CI
 on:
   pull_request:
     types: [opened, synchronize, closed]
+  # The checks are started by hand when a commit arrives that carries none
+  # of its own — the changelog commit is one.
+  workflow_dispatch:
   push:
     branches:
       - main
