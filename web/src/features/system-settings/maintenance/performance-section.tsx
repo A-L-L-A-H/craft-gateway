@@ -18,7 +18,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 See NOTICE for the origin of this project.
 */
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -51,6 +51,7 @@ import { Input } from '@/components/ui/input'
 import { Progress } from '@/components/ui/progress'
 import { Separator } from '@/components/ui/separator'
 import { Switch } from '@/components/ui/switch'
+import { useOpenQuery } from '@/hooks/use-open-query'
 import { api } from '@/lib/api'
 import { handleServerError } from '@/lib/handle-server-error'
 
@@ -189,7 +190,6 @@ type PerformanceStats = {
 export function PerformanceSection(props: Props) {
   const { t } = useTranslation()
   const updateOption = useUpdateOption()
-  const [stats, setStats] = useState<PerformanceStats | null>(null)
 
   const formDefaults = useMemo(
     () => buildFormDefaults(props.defaultValues),
@@ -214,22 +214,22 @@ export function PerformanceSection(props: Props) {
     form.reset(buildFormDefaults(props.defaultValues))
   }, [props.defaultValues, form])
 
-  const fetchStats = useCallback(async () => {
-    try {
-      const res = await api.get('/api/performance/stats')
-      if (res.data.success) {
-        setStats(res.data.data)
-      } else {
-        handleServerError(res.data)
-      }
-    } catch (error) {
-      handleServerError(error)
-    }
-  }, [])
-
-  useEffect(() => {
-    fetchStats()
-  }, [fetchStats])
+  // The statistics are loaded once and again whenever the reader asks for
+  // them.
+  const { data: stats, refetch: fetchStats } =
+    useOpenQuery<PerformanceStats | null>({
+      open: true,
+      load: async () => {
+        try {
+          const res = await api.get('/api/performance/stats')
+          if (res.data.success) return res.data.data
+          handleServerError(res.data)
+        } catch (error) {
+          handleServerError(error)
+        }
+        return null
+      },
+    })
 
   const onSubmit = async (values: PerfFormValues) => {
     const normalized = normalizeFormValues(values)

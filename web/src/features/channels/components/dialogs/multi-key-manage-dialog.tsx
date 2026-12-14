@@ -19,7 +19,7 @@ See NOTICE for the origin of this project.
 */
 import { useQueryClient } from '@tanstack/react-query'
 import { Loader2, RefreshCw, Trash2, Power, PowerOff } from 'lucide-react'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 
@@ -37,6 +37,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
+import { useOpenQuery } from '@/hooks/use-open-query'
 import { toIntlLocale } from '@/i18n/languages'
 import {
   ADMIN_PERMISSION_ACTIONS,
@@ -72,7 +73,11 @@ import {
   isDestructiveAction,
 } from '../../lib'
 import { formatChannelBalanceSummary } from '../../lib/channel-balance'
-import type { KeyStatus, MultiKeyConfirmAction } from '../../types'
+import type {
+  KeyStatus,
+  MultiKeyConfirmAction,
+  MultiKeyStatusResponse,
+} from '../../types'
 import { ChannelBalanceDetails } from '../channel-balance-details'
 import { useChannels } from '../channels-provider'
 import { StatisticsCard } from './multi-key-statistics-card'
@@ -104,15 +109,11 @@ export function MultiKeyManageDialog({
   )
 
   // Data state
-  const [isLoading, setIsLoading] = useState(false)
-  const [keys, setKeys] = useState<KeyStatus[]>([])
   const [currentPage, setCurrentPage] = useState(1)
   const [pageSize, setPageSize] = useState(10)
-  const [total, setTotal] = useState(0)
-  const [totalPages, setTotalPages] = useState(0)
-  const [enabledCount, setEnabledCount] = useState(0)
-  const [manualDisabledCount, setManualDisabledCount] = useState(0)
-  const [autoDisabledCount, setAutoDisabledCount] = useState(0)
+  // The server answers with the whole page at once, so the state holds it as
+  // one value rather than as eight pieces that always change together.
+  const [page, setPage] = useState<MultiKeyStatusResponse['data'] | null>(null)
 
   // UI state
   const [statusFilter, setStatusFilter] = useState<number | null>(null)
@@ -138,61 +139,47 @@ export function MultiKeyManageDialog({
       : bodyRef.current
   }
 
-  // Reset and load data when dialog opens
-  useEffect(() => {
-    if (open && currentRow) {
-      setCurrentPage(1)
-      setStatusFilter(null)
-      loadKeyStatus(1, pageSize, null)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, currentRow?.id])
+  // The page is loaded when the dialog opens and again whenever the page, the
+  // size or the filter changes.
+  const { loading: isLoading, refetch: reloadKeyStatus } = useOpenQuery<
+    MultiKeyStatusResponse['data'] | null
+  >({
+    open: open && Boolean(currentRow),
+    deps: [currentRow?.id, currentPage, pageSize, statusFilter],
+    load: async () => {
+      if (!currentRow) return null
 
-  const loadKeyStatus = async (
-    page: number = currentPage,
-    size: number = pageSize,
-    status: number | null = statusFilter
-  ) => {
-    if (!currentRow) return
-
-    setIsLoading(true)
-    try {
       const response = await getMultiKeyStatus(
         currentRow.id,
-        page,
-        size,
-        status === null ? undefined : status
+        currentPage,
+        pageSize,
+        statusFilter === null ? undefined : statusFilter
       )
 
-      if (response.success && response.data) {
-        setKeys(response.data.keys || [])
-        setTotal(response.data.total || 0)
-        setCurrentPage(response.data.page || 1)
-        setPageSize(response.data.page_size || 10)
-        setTotalPages(response.data.total_pages || 0)
-        setEnabledCount(response.data.enabled_count || 0)
-        setManualDisabledCount(response.data.manual_disabled_count || 0)
-        setAutoDisabledCount(response.data.auto_disabled_count || 0)
-      } else {
+      if (!response.success || !response.data) {
         handleServerError(response, t('Failed to load key status'))
+        return null
       }
-    } catch (error: unknown) {
-      handleServerError(error, t('Failed to load key status'))
-    } finally {
-      setIsLoading(false)
-    }
-  }
+      return response.data
+    },
+    onSuccess: (loaded) => {
+      if (!loaded) return
+      setPage(loaded)
+      setCurrentPage(loaded.page || 1)
+      setPageSize(loaded.page_size || 10)
+    },
+  })
 
   const handleStatusFilterChange = (value: string) => {
     const newFilter = value === 'all' ? null : Number.parseInt(value)
     setStatusFilter(newFilter)
     setCurrentPage(1)
-    loadKeyStatus(1, pageSize, newFilter)
+    reloadKeyStatus()
   }
 
   const handlePageChange = (newPage: number) => {
     setCurrentPage(newPage)
-    loadKeyStatus(newPage, pageSize)
+    setCurrentPage(newPage)
   }
 
   const performAction = async () => {
@@ -238,9 +225,9 @@ export function MultiKeyManageDialog({
         const isBulkAction = type.includes('all') || type === 'delete-disabled'
         if (isBulkAction) {
           setCurrentPage(1)
-          loadKeyStatus(1, pageSize)
+          setCurrentPage(1)
         } else {
-          loadKeyStatus(currentPage, pageSize)
+          reloadKeyStatus()
         }
       } else {
         handleServerError(response, t('Operation failed'))
@@ -318,18 +305,18 @@ export function MultiKeyManageDialog({
           <div className='grid shrink-0 grid-cols-3 gap-3'>
             <StatisticsCard
               label={t('Enabled')}
-              count={enabledCount}
-              total={total}
+              count={page?.enabled_count ?? 0}
+              total={page?.total ?? 0}
             />
             <StatisticsCard
               label={t('Manual Disabled')}
-              count={manualDisabledCount}
-              total={total}
+              count={page?.manual_disabled_count ?? 0}
+              total={page?.total ?? 0}
             />
             <StatisticsCard
               label={t('Auto Disabled')}
-              count={autoDisabledCount}
-              total={total}
+              count={page?.auto_disabled_count ?? 0}
+              total={page?.total ?? 0}
             />
           </div>
 
@@ -363,13 +350,15 @@ export function MultiKeyManageDialog({
               <Button
                 variant='outline'
                 size='sm'
-                onClick={() => loadKeyStatus()}
+                onClick={() => reloadKeyStatus()}
                 disabled={isLoading}
               >
                 <RefreshCw className='h-4 w-4' />
               </Button>
 
-              {manualDisabledCount + autoDisabledCount > 0 && (
+              {(page?.manual_disabled_count ?? 0) +
+                (page?.auto_disabled_count ?? 0) >
+                0 && (
                 <Button
                   variant='default'
                   size='sm'
@@ -380,7 +369,7 @@ export function MultiKeyManageDialog({
                 </Button>
               )}
 
-              {enabledCount > 0 && (
+              {(page?.enabled_count ?? 0) > 0 && (
                 <Button
                   variant='destructive'
                   size='sm'
@@ -391,7 +380,7 @@ export function MultiKeyManageDialog({
                 </Button>
               )}
 
-              {autoDisabledCount > 0 && (
+              {(page?.auto_disabled_count ?? 0) > 0 && (
                 <Button
                   variant='destructive'
                   size='sm'
@@ -425,16 +414,16 @@ export function MultiKeyManageDialog({
                 <Loader2 className='text-muted-foreground h-8 w-8 animate-spin' />
               </div>
             )}
-            {!isLoading && keys.length === 0 && (
+            {!isLoading && (page?.keys.length ?? 0) === 0 && (
               <div className='text-muted-foreground py-12 text-center'>
                 {t('No keys found')}
               </div>
             )}
-            {!isLoading && !(keys.length === 0) && (
+            {!isLoading && (page?.keys.length ?? 0) > 0 && (
               <StaticDataTable
                 className='rounded-none border-0'
                 tableClassName='min-w-[800px]'
-                data={keys}
+                data={page?.keys ?? []}
                 getRowKey={(key) => key.index}
                 columns={[
                   {
@@ -515,12 +504,12 @@ export function MultiKeyManageDialog({
           </div>
 
           {/* Pagination */}
-          {totalPages > 1 && (
+          {(page?.total_pages ?? 0) > 1 && (
             <div className='flex shrink-0 items-center justify-between'>
               <div className='text-muted-foreground text-sm'>
                 {t('Page {{current}} of {{total}}', {
                   current: currentPage,
-                  total: totalPages,
+                  total: page?.total_pages ?? 0,
                 })}
               </div>
               <div className='flex gap-2'>
@@ -536,7 +525,9 @@ export function MultiKeyManageDialog({
                   variant='outline'
                   size='sm'
                   onClick={() => handlePageChange(currentPage + 1)}
-                  disabled={currentPage >= totalPages || isLoading}
+                  disabled={
+                    currentPage >= (page?.total_pages ?? 0) || isLoading
+                  }
                 >
                   {t('Next')}
                 </Button>
