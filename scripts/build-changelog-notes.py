@@ -38,8 +38,12 @@ def main() -> int:
         return 2
 
     from_commit, to_commit = sys.argv[1], sys.argv[2]
+    # A squash commit is a merge commit with one message for the whole
+    # branch. Leaving merges out would lose exactly the commits the
+    # release is made of, so they are kept and the ones that carry no
+    # list of their own are skipped below.
     raw = subprocess.run(
-        ['git', 'log', '--no-merges', '--pretty=format:%H%x1f%s%x1f%b%x1e',
+        ['git', 'log', '--pretty=format:%H%x1f%s%x1f%b%x1e',
          f'{from_commit}..{to_commit}'],
         capture_output=True,
         text=True,
