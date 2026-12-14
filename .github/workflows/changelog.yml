@@ -100,7 +100,25 @@ jobs:
             exit 0
           fi
           git commit -m "docs: record the changes in $VERSION"
-          git push origin HEAD:main
+          # The notes are committed to dev, which is the branch the next
+          # promotion carries into main. Committing them to main alone
+          # left a commit that dev did not have, and the two branches
+          # could no longer be merged.
+          # The notes go to dev, which is the branch the next promotion
+          # carries into main. Committing them to main alone left a commit
+          # that dev did not have, and the two branches could no longer be
+          # merged.
+          git fetch origin dev
+          git checkout -B dev origin/dev
+          git show "$GITHUB_SHA" --stat --format= | head -1
+          git show "$GITHUB_SHA":CHANGELOG.md > CHANGELOG.md
+          git add CHANGELOG.md
+          if git diff --cached --quiet; then
+            echo "dev already holds these notes"
+          else
+            git commit -m "docs: record the changes in $VERSION"
+            git push origin dev:dev
+          fi
 
       - name: Publish the notes to the run summary
         run: cat /tmp/notes.md >> "$GITHUB_STEP_SUMMARY"
