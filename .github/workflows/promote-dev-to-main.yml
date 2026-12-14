@@ -178,12 +178,17 @@ jobs:
               repo,
               pull_number: number,
             })
-            const { data: commits } = await github.rest.pulls.listCommits({
-              owner,
-              repo,
-              pull_request_number: number,
-              per_page: 100,
-            })
+            // The REST route is used directly: the wrapper around it
+            // refused the request, and the route itself answers.
+            const { data: commits } = await github.request(
+              'GET /repos/{owner}/{repo}/pulls/{pull_number}/commits',
+              {
+                owner,
+                repo,
+                pull_number: number,
+                per_page: 100,
+              }
+            )
             const lines = commits
               .map((c) => `- ${c.commit.message.split('\n')[0]}`)
               .join('\n')
