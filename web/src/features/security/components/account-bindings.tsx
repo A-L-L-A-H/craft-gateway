@@ -18,7 +18,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 See NOTICE for the origin of this project.
 */
 import { Mail, Shield, Send, Link2, Unlink } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 
@@ -45,6 +45,7 @@ import type {
   AccountSecurityResult,
 } from '@/features/profile/types'
 import { useDialogs } from '@/hooks/use-dialog'
+import { useOpenQuery } from '@/hooks/use-open-query'
 import { useStatus } from '@/hooks/use-status'
 import { api } from '@/lib/api'
 import {
@@ -102,21 +103,28 @@ export function AccountBindings({ profile, onUpdate }: AccountBindingsProps) {
     [customBindings]
   )
 
-  const fetchCustomBindings = useCallback(async () => {
-    if (!customProviders || customProviders.length === 0) return
-    try {
-      const res = await getSelfOAuthBindings()
-      if (res.success && res.data) {
-        setCustomBindings(res.data)
+  // The bindings are loaded once the custom providers are known. There are
+  // none when the deployment has no custom provider, and the load is skipped.
+  const { refetch: fetchCustomBindings } = useOpenQuery<
+    CustomOAuthBinding[] | null
+  >({
+    open: Boolean(customProviders && customProviders.length > 0),
+    deps: [customProviders],
+    load: async () => {
+      try {
+        const res = await getSelfOAuthBindings()
+        // The answer has to be a list. Anything else is a failure, and the
+        // caller must not be handed a value it cannot read.
+        if (res.success && Array.isArray(res.data)) return res.data
+      } catch {
+        // ignore
       }
-    } catch {
-      // ignore
-    }
-  }, [customProviders])
-
-  useEffect(() => {
-    fetchCustomBindings()
-  }, [fetchCustomBindings])
+      return null
+    },
+    onSuccess: (bindings) => {
+      if (bindings) setCustomBindings(bindings)
+    },
+  })
 
   const handleUnbindCustom = async () => {
     if (!unbindTarget) return

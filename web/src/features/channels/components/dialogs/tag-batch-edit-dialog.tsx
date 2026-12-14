@@ -19,7 +19,7 @@ See NOTICE for the origin of this project.
 */
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Loader2, AlertCircle } from 'lucide-react'
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 
@@ -31,6 +31,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Textarea } from '@/components/ui/textarea'
+import { useOpenQuery } from '@/hooks/use-open-query'
 import { handleServerError } from '@/lib/handle-server-error'
 import { queryKeys } from '@/lib/query-keys'
 import { requireServerSuccess } from '@/lib/server-error-message'
@@ -58,7 +59,6 @@ export function TagBatchEditDialog({
   const { t } = useTranslation()
   const { currentTag } = useChannels()
   const queryClient = useQueryClient()
-  const [isLoading, setIsLoading] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
 
   // Form fields
@@ -83,24 +83,21 @@ export function TagBatchEditDialog({
     }))
   }, [groupsData, groups])
 
-  useEffect(() => {
-    if (open && currentTag) {
-      loadTagData()
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, currentTag])
+  // The tag data is loaded when the dialog opens. The models of the current
+  // tag fill the form, and the name of the tag starts the new one.
+  const { loading: isLoading } = useOpenQuery<string>({
+    open: open && Boolean(currentTag),
+    deps: [currentTag],
+    load: async () => {
+      if (!currentTag) return ''
 
-  const loadTagData = async () => {
-    if (!currentTag) return
-
-    setIsLoading(true)
-    try {
       // Fetch current tag models
       const tagModelsResponse = await getTagModels(currentTag)
       requireServerSuccess(tagModelsResponse)
-      if (tagModelsResponse.success && tagModelsResponse.data) {
-        setModels(tagModelsResponse.data)
-      }
+      const tagModels =
+        tagModelsResponse.success && tagModelsResponse.data
+          ? tagModelsResponse.data
+          : ''
 
       // Fetch all available models (for future use if needed)
       const allModelsResponse = requireServerSuccess(await getAllModels())
@@ -108,14 +105,14 @@ export function TagBatchEditDialog({
         // Available models could be used for autocomplete in the future
       }
 
+      return tagModels
+    },
+    onSuccess: (tagModels) => {
+      setModels(tagModels)
       // Initialize new tag with current tag name
-      setNewTag(currentTag)
-    } catch (_error: unknown) {
-      handleServerError(_error, t('Failed to load tag data'))
-    } finally {
-      setIsLoading(false)
-    }
-  }
+      setNewTag(currentTag ?? '')
+    },
+  })
 
   const handleSave = async () => {
     if (!currentTag) return
