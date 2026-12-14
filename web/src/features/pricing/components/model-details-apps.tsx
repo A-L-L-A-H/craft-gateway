@@ -30,6 +30,11 @@ import {
   StaticDataTable,
   staticDataTableClassNames as tableStyles,
 } from '@/components/data-table'
+import {
+  statusToneClasses,
+  toneForChange,
+  toneForRank,
+} from '@/lib/status-tone'
 import { cn } from '@/lib/utils'
 
 import {
@@ -47,14 +52,7 @@ const COMPACT_NUMBER = new Intl.NumberFormat(undefined, {
 function RankBadge(props: { rank: number }) {
   const rank = props.rank
   const isPodium = rank <= 3
-  const palette =
-    rank === 1
-      ? 'bg-warning/10 text-warning dark:bg-warning/20 dark:text-warning'
-      : rank === 2
-        ? 'bg-muted/10 text-muted dark:bg-muted/20 dark:text-muted'
-        : rank === 3
-          ? 'bg-warning/10 text-warning dark:bg-warning/20 dark:text-warning'
-          : 'bg-muted text-muted-foreground'
+  const palette = statusToneClasses(toneForRank(rank))
   return (
     <span
       className={cn(
@@ -71,12 +69,13 @@ function GrowthChip(props: { value: number }) {
   const value = props.value
   const isUp = value > 0
   const isDown = value < 0
-  const palette = isUp
-    ? 'bg-success/10 text-success dark:bg-success/20 dark:text-success'
-    : isDown
-      ? 'bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive'
-      : 'bg-muted text-muted-foreground'
-  const Icon = isUp ? ArrowUpRight : isDown ? ArrowDownRight : null
+  const palette = statusToneClasses(toneForChange(value))
+  let Icon = null
+  if (isUp) {
+    Icon = ArrowUpRight
+  } else if (isDown) {
+    Icon = ArrowDownRight
+  }
   const formatted = `${value > 0 ? '+' : ''}${value.toFixed(1)}%`
   return (
     <span

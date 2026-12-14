@@ -50,6 +50,14 @@ export function PolicyDecisionRecord(props: {
           const stopped = event.decision.action === 'stop'
           const succeeded = !failed && !stopped
           const isLast = index === events.length - 1
+          // The colour follows the outcome, and it is picked before the
+          // markup so the markup holds no choices of its own.
+          let stateClassName = 'font-medium'
+          if (stopped) {
+            stateClassName = 'text-warning dark:text-warning font-medium'
+          } else if (failed) {
+            stateClassName = 'text-destructive font-medium'
+          }
           return (
             <li
               key={`${event.attempt}:${event.channel_id ?? 0}:${event.decision.action}:${event.decision.reason}:${event.rule ?? ''}`}
@@ -68,15 +76,7 @@ export function PolicyDecisionRecord(props: {
                 }
               />
               <div className='flex flex-wrap items-baseline gap-x-2'>
-                <span
-                  className={
-                    stopped
-                      ? 'text-warning dark:text-warning font-medium'
-                      : failed
-                        ? 'text-destructive font-medium'
-                        : 'font-medium'
-                  }
-                >
+                <span className={stateClassName}>
                   {policyLabel(t, event.decision.reason)}
                 </span>
                 {event.channel_id ? (
