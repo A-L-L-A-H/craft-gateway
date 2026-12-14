@@ -1,0 +1,25 @@
+{
+  "circles": [
+    "channels \u003c-\u003e keys",
+    "channels \u003c-\u003e task-plugins",
+    "chat \u003c-\u003e keys",
+    "dashboard \u003c-\u003e keys",
+    "keys \u003c-\u003e channels",
+    "keys \u003c-\u003e chat",
+    "keys \u003c-\u003e dashboard",
+    "model-pricing \u003c-\u003e system-settings",
+    "models \u003c-\u003e system-settings",
+    "pricing \u003c-\u003e task-plugins",
+    "security \u003c-\u003e usage-logs",
+    "system-settings \u003c-\u003e model-pricing",
+    "system-settings \u003c-\u003e models",
+    "system-settings \u003c-\u003e task-plugins",
+    "task-plugins \u003c-\u003e channels",
+    "task-plugins \u003c-\u003e pricing",
+    "task-plugins \u003c-\u003e system-settings",
+    "task-plugins \u003c-\u003e usage-logs",
+    "usage-logs \u003c-\u003e security",
+    "usage-logs \u003c-\u003e task-plugins"
+  ],
+  "note": "The pairs of features that import each other. The check fails when a new pair appears, so the features cannot start depending on each other in a circle again. Run `go run ./tools/boundary-check --write` after breaking a pair."
+}

@@ -1,6 +1,35 @@
 # Changelog
 
 All notable changes to Craft Gateway.
+## v1.10.0 — 2026-12-14
+
+### Changes
+
+#### Fixed
+
+- start the checks for a commit that carries none _(ci)_
+
+#### Changed
+
+- close the last of the lint warnings _(web)_
+- give the dialog loads one shape _(web)_
+- break the circular imports between the features _(web)_
+
+#### Documentation
+
+- record the changes in v1.6.0
+- record the changes in v1.7.0
+- record the changes in v1.8.0
+- record the changes in v1.9.0
+
+#### Housekeeping
+
+- sync dev with main
+- sync dev with the remote branch
+- sync dev with the remote branch
+- sync dev with the remote branch
+
+
 ## v1.9.0 — 2026-12-14
 
 ### Changes
