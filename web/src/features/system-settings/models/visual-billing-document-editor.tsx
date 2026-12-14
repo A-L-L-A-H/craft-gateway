@@ -35,8 +35,8 @@ import {
   formatPricingAmount,
   type PricingCurrency,
 } from '@/features/model-pricing/currency'
-import { BILLING_VARS } from '@/features/pricing/lib/billing-expr'
-import { formatBillingCondition } from '@/features/pricing/lib/billing-expression/condition-display'
+import { BILLING_VARS } from '@/lib/pricing/billing-expr'
+import { formatBillingCondition } from '@/lib/pricing/billing-expression/condition-display'
 import {
   visualConditionExpression,
   visualNodeId,
@@ -45,13 +45,13 @@ import {
   type VisualBillingIssue,
   type VisualPricingNode,
   type VisualCondition,
-} from '@/features/pricing/lib/billing-expression/visual'
+} from '@/lib/pricing/billing-expression/visual'
 import {
   CACHE_PRICING_MODES,
   getCachePriceLabels,
   getCachePricingMode,
   type CachePricingMode,
-} from '@/features/pricing/lib/cache-pricing'
+} from '@/lib/pricing/cache-pricing'
 
 import { TierPriceFields } from './tier-price-fields'
 import { VisualConditionTree } from './visual-condition-tree'

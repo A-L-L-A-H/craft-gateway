@@ -17,8 +17,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 See NOTICE for the origin of this project.
 */
+import type { ContentSettings, SystemOption } from '@/lib/types/settings'
+
 import { SettingsPage } from '../components/settings-page'
-import type { ContentSettings, SystemOption } from '../types'
 import {
   CONTENT_DEFAULT_SECTION,
   getContentSectionContent,

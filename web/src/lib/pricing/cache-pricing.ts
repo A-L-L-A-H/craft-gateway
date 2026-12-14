@@ -21,7 +21,7 @@ import {
   BILLING_PRICING_VARS,
   type BillingVar,
   type ParsedTier,
-} from './billing-expr'
+} from '@/lib/pricing/billing-expr'
 
 export type CachePricingMode = 'generic' | 'gpt' | 'claude' | 'custom'
 

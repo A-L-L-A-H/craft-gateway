@@ -21,9 +21,9 @@ import assert from 'node:assert/strict'
 
 import { describe, expect, test } from 'vitest'
 
-import { getTieredBillingSummary } from '@/features/usage-logs/lib/format'
+import { parseTiersFromExpr } from '@/lib/pricing/billing-expr'
+import { getTieredBillingSummary } from '@/lib/pricing/tiered-billing'
 
-import { parseTiersFromExpr } from '../lib/billing-expr'
 import { getBillingModeLabelKey } from '../lib/billing-mode'
 import {
   getCardExamplePrice,

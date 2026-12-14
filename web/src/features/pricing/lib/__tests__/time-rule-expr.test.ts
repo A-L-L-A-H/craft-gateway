@@ -29,7 +29,7 @@ import {
   type TimeCondition,
   type TimeFunc,
   tryParseRequestRuleExpr,
-} from '../billing-expr'
+} from '@/lib/pricing/billing-expr'
 
 function timeCondition(overrides: Partial<TimeCondition> = {}): TimeCondition {
   return {

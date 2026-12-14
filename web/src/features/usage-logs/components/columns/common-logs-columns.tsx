@@ -38,10 +38,6 @@ import {
 } from '@/components/ui/tooltip'
 import { usePricingData } from '@/features/pricing/hooks/use-pricing-data'
 import {
-  normalizeTierLabel,
-  parseTaskTiersFromExpr,
-} from '@/features/pricing/lib/billing-expr'
-import {
   formatTaskUsageUnitPrice,
   getTaskUsagePriceUnitLabelKey,
 } from '@/features/pricing/lib/dynamic-price'
@@ -51,6 +47,10 @@ import type { BillingUsageSchema } from '@/features/pricing/types'
 import { getUserAvatarFallback, getUserAvatarStyle } from '@/lib/avatar'
 import { formatBillingCurrencyFromUSD } from '@/lib/currency'
 import { formatLogQuota, formatTimestampToDate } from '@/lib/format'
+import {
+  normalizeTierLabel,
+  parseTaskTiersFromExpr,
+} from '@/lib/pricing/billing-expr'
 import { cn } from '@/lib/utils'
 import { useSystemConfigStore } from '@/stores/system-config-store'
 

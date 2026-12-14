@@ -43,15 +43,15 @@ import {
   type PricingCurrency,
 } from '@/features/model-pricing/currency'
 import { useBillingTime } from '@/features/pricing/hooks/use-billing-time'
-import { formatBillingCondition } from '@/features/pricing/lib/billing-expression/condition-display'
-import { compileBillingExpression } from '@/features/pricing/lib/billing-expression/parser'
-import { evaluateBillingExpression } from '@/features/pricing/lib/billing-expression/runtime'
+import { taskPriceLabel } from '@/features/pricing/lib/task-price-display'
+import type { BillingUsageSchema } from '@/features/pricing/types'
+import { formatBillingCondition } from '@/lib/pricing/billing-expression/condition-display'
+import { compileBillingExpression } from '@/lib/pricing/billing-expression/parser'
+import { evaluateBillingExpression } from '@/lib/pricing/billing-expression/runtime'
 import type {
   BillingSimulationContext,
   DiagnosticCode,
-} from '@/features/pricing/lib/billing-expression/types'
-import { taskPriceLabel } from '@/features/pricing/lib/task-price-display'
-import type { BillingUsageSchema } from '@/features/pricing/types'
+} from '@/lib/pricing/billing-expression/types'
 
 const DIAGNOSTIC_LABELS: Record<DiagnosticCode, string> = {
   syntax: 'Invalid expression syntax',

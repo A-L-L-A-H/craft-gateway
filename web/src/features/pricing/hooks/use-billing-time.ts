@@ -19,8 +19,8 @@ See NOTICE for the origin of this project.
 */
 import { useSyncExternalStore } from 'react'
 
-import { compileBillingExpression } from '../lib/billing-expression/parser'
-import { TIME_FUNCTIONS } from '../lib/billing-expression/types'
+import { compileBillingExpression } from '@/lib/pricing/billing-expression/parser'
+import { TIME_FUNCTIONS } from '@/lib/pricing/billing-expression/types'
 
 const listeners = new Set<() => void>()
 let timestamp = Date.now()

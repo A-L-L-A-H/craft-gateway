@@ -27,6 +27,12 @@ import * as z from 'zod'
 
 import { ConfirmDialog } from '@/components/confirm-dialog'
 import { Dialog } from '@/components/dialog'
+import {
+  SettingsControlGroup,
+  SettingsForm,
+  SettingsSwitchContent,
+  SettingsSwitchItem,
+} from '@/components/settings-form-layout'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import {
@@ -51,21 +57,15 @@ import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
 import { getServerMessage } from '@/lib/server-error-message'
 import { statusQueryOptions } from '@/lib/status-query'
+import type { PasskeyDomainChange } from '@/lib/types/settings'
 import { cn } from '@/lib/utils'
 
-import {
-  SettingsControlGroup,
-  SettingsForm,
-  SettingsSwitchContent,
-  SettingsSwitchItem,
-} from '../components/settings-form-layout'
 import { SettingsPageFormActions } from '../components/settings-page-context'
 import { SettingsSection } from '../components/settings-section'
 import {
   useUpdateOption,
   useUpdatePasskeyDomains,
 } from '../hooks/use-update-option'
-import type { PasskeyDomainChange } from '../types'
 
 const passkeyDomainKeys = [
   'passkey.rp_id',

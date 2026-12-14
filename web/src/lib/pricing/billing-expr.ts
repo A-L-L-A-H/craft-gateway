@@ -28,18 +28,18 @@ See NOTICE for the origin of this project.
  * stay intact; executable custom expressions do not imply fixed unit prices.
  */
 
-import type { BillingUsageSchema } from '../types'
+import type { BillingUsageSchema } from '@/features/pricing/types'
 import {
   readTokenTierChain,
   readTaskTierChain,
   readTimeTokenPricing,
   type TokenTier,
-} from './billing-expression/display'
-import { compileBillingExpression } from './billing-expression/parser'
+} from '@/lib/pricing/billing-expression/display'
+import { compileBillingExpression } from '@/lib/pricing/billing-expression/parser'
 import {
   splitExpressionAtTopLevel,
   unwrapExpressionParens,
-} from './billing-expression/structure'
+} from '@/lib/pricing/billing-expression/structure'
 
 // ---------------------------------------------------------------------------
 // Variable registry

@@ -29,12 +29,9 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
-import type {
-  SystemTask,
-  SystemTaskStatus,
-} from '@/features/system-settings/types'
 import { toIntlLocale } from '@/i18n/languages'
 import { formatTimestampRelative, formatTimestampToDate } from '@/lib/format'
+import type { SystemTask, SystemTaskStatus } from '@/lib/types/settings'
 import { cn } from '@/lib/utils'
 
 import { SYSTEM_TASK_TYPE_LABEL } from '../constants'

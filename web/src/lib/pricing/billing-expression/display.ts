@@ -17,7 +17,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 See NOTICE for the origin of this project.
 */
-import type { BillingUsageSchema } from '../../types'
+import type { BillingUsageSchema } from '@/features/pricing/types'
+
 import { compileBillingExpression } from './parser'
 import { evaluateBillingCondition } from './runtime'
 import {

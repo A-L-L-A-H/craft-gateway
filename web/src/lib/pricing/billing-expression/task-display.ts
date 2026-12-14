@@ -17,7 +17,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 See NOTICE for the origin of this project.
 */
-import type { BillingUsageSchema } from '../../types'
+import type { BillingUsageSchema } from '@/features/pricing/types'
+
 import type { TaskTier } from './display'
 import { compileBillingExpression } from './parser'
 import { TIME_FUNCTIONS, visitExpression, type ExpressionNode } from './types'

@@ -22,11 +22,10 @@ import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 
 import { getChannelOps } from '@/features/channels/api'
+import { policyLabel } from '@/lib/policy-label'
 import { ROLE } from '@/lib/roles'
 import { requireServerSuccess } from '@/lib/server-error-message'
 import { useAuthStore } from '@/stores/auth-store'
-
-import { policyLabel } from './policy-label'
 
 export function RelatedPolicyLink(props: { section: 'routing' | 'health' }) {
   const { t } = useTranslation()

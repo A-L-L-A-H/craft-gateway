@@ -20,28 +20,28 @@ See NOTICE for the origin of this project.
 import { createInstance } from 'i18next'
 import { assert, afterEach, describe, expect, test, vi } from 'vitest'
 
-import { getTieredBillingSummary } from '@/features/usage-logs/lib/format'
 import zh from '@/i18n/locales/zh.json'
-
-import contract from '../../../../../../pkg/billingexpr/testdata/frontend_simulation.json'
 import {
   combineBillingExpr,
   splitBillingExprAndRequestRules,
-} from '../billing-expr'
-import { formatBillingCondition } from '../billing-expression/condition-display'
-import { readTokenTierChain } from '../billing-expression/display'
-import { compileBillingExpression } from '../billing-expression/parser'
+} from '@/lib/pricing/billing-expr'
+import { formatBillingCondition } from '@/lib/pricing/billing-expression/condition-display'
+import { readTokenTierChain } from '@/lib/pricing/billing-expression/display'
+import { compileBillingExpression } from '@/lib/pricing/billing-expression/parser'
 import {
   evaluateBillingExpression,
   timeInBillingZone,
-} from '../billing-expression/runtime'
-import type { TokenVariable } from '../billing-expression/types'
+} from '@/lib/pricing/billing-expression/runtime'
+import type { TokenVariable } from '@/lib/pricing/billing-expression/types'
 import {
   parseVisualBillingDocument,
   serializeVisualBillingDocument,
   visualNodeId,
   type VisualCondition,
-} from '../billing-expression/visual'
+} from '@/lib/pricing/billing-expression/visual'
+import { getTieredBillingSummary } from '@/lib/pricing/tiered-billing'
+
+import contract from '../../../../../../pkg/billingexpr/testdata/frontend_simulation.json'
 import {
   buildEstimatorTokens,
   evalExprLocally,

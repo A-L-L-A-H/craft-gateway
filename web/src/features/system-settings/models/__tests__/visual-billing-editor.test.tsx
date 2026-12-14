@@ -23,8 +23,8 @@ import { createInstance } from 'i18next'
 import { I18nextProvider } from 'react-i18next'
 import { assert, describe, expect, test, vi } from 'vitest'
 
-import { combineBillingExpr } from '@/features/pricing/lib/billing-expr'
-import { evaluateBillingExpression } from '@/features/pricing/lib/billing-expression/runtime'
+import { combineBillingExpr } from '@/lib/pricing/billing-expr'
+import { evaluateBillingExpression } from '@/lib/pricing/billing-expression/runtime'
 
 import { BillingConditionValueInput } from '../billing-time-fields'
 import { TieredPricingEditor } from '../tiered-pricing-editor'

@@ -41,8 +41,8 @@ import {
 import type { PricingCurrency } from '@/features/model-pricing/currency'
 import { useDebounce } from '@/hooks/use-debounce'
 import { useMediaQuery } from '@/hooks/use-media-query'
+import type { DifferencesMap, PricingSyncModels } from '@/lib/types/settings'
 
-import type { DifferencesMap, PricingSyncModels } from '../types'
 import type {
   PriceAdjustment,
   AdjustedSyncPrice,

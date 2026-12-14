@@ -24,6 +24,13 @@ import type { Resolver } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import * as z from 'zod'
 
+import {
+  SettingsForm,
+  SettingsSwitchContent,
+  SettingsSwitchItem,
+  SettingsFormGrid,
+  SettingsFormGridItem,
+} from '@/components/settings-form-layout'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import {
   Form,
@@ -40,13 +47,6 @@ import { formatQuota } from '@/lib/format'
 
 import { FormDirtyIndicator } from '../components/form-dirty-indicator'
 import { FormNavigationGuard } from '../components/form-navigation-guard'
-import {
-  SettingsForm,
-  SettingsSwitchContent,
-  SettingsSwitchItem,
-  SettingsFormGrid,
-  SettingsFormGridItem,
-} from '../components/settings-form-layout'
 import { SettingsPageFormActions } from '../components/settings-page-context'
 import { SettingsSection } from '../components/settings-section'
 import { useSettingsForm } from '../hooks/use-settings-form'

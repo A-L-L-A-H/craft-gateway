@@ -25,7 +25,8 @@ import {
   combineBillingExpr,
   parseTaskTiersFromExpr,
   splitBillingExprAndRequestRules,
-} from '../lib/billing-expr'
+} from '@/lib/pricing/billing-expr'
+
 import {
   evaluateTaskUsageExamples,
   evaluateTaskVisualConfig,

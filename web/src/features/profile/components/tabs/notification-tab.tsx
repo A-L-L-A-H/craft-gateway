@@ -23,16 +23,16 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 
 import { PasswordInput } from '@/components/password-input'
+import {
+  SettingsControlChildren,
+  SettingsControlGroup,
+  SettingsSwitchField,
+} from '@/components/settings-form-layout'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import {
-  SettingsControlChildren,
-  SettingsControlGroup,
-  SettingsSwitchField,
-} from '@/features/system-settings/components/settings-form-layout'
 import { getCurrencyDisplay, getCurrencyLabel } from '@/lib/currency'
 import {
   formatQuota,

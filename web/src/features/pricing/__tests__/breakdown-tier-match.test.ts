@@ -21,7 +21,11 @@ import assert from 'node:assert/strict'
 
 import { describe, test } from 'vitest'
 
-import { parseTiersFromExpr, type ParsedTaskTier } from '../lib/billing-expr'
+import {
+  parseTiersFromExpr,
+  type ParsedTaskTier,
+} from '@/lib/pricing/billing-expr'
+
 import { isBreakdownTierMatched } from '../lib/breakdown-tier-match'
 import { getTaskMatrixDisplayTiers } from '../lib/task-matrix-display'
 import type { BillingUsageSchema } from '../types'

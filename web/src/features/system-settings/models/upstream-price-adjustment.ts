@@ -17,17 +17,16 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 See NOTICE for the origin of this project.
 */
-import { compileBillingExpression } from '@/features/pricing/lib/billing-expression/parser'
+import { compileBillingExpression } from '@/lib/pricing/billing-expression/parser'
 import {
   expressionDependencies,
   type ExpressionNode,
-} from '@/features/pricing/lib/billing-expression/types'
+} from '@/lib/pricing/billing-expression/types'
 import {
   parseVisualBillingDocument,
   serializeVisualBillingDocument,
-} from '@/features/pricing/lib/billing-expression/visual'
-
-import type { PricingSyncValues } from '../types'
+} from '@/lib/pricing/billing-expression/visual'
+import type { PricingSyncValues } from '@/lib/types/settings'
 
 export type PriceAdjustment = 'keep' | 'divide' | 'multiply'
 export type AdjustedSyncPrice =

@@ -29,12 +29,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import {
-  COMMON_TIMEZONES,
-  TIME_FUNCS,
-} from '@/features/pricing/lib/billing-expr'
-import type { VisualComparison } from '@/features/pricing/lib/billing-expression/visual'
 import { toIntlLocale } from '@/i18n/languages'
+import { COMMON_TIMEZONES, TIME_FUNCS } from '@/lib/pricing/billing-expr'
+import type { VisualComparison } from '@/lib/pricing/billing-expression/visual'
 
 import { DraftNumberInput } from './draft-number-input'
 

@@ -18,9 +18,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 See NOTICE for the origin of this project.
 */
 import { useStatus } from '@/hooks/use-status'
+import type { OperationsSettings } from '@/lib/types/settings'
 
 import { SettingsPage } from '../components/settings-page'
-import type { OperationsSettings } from '../types'
 import {
   OPERATIONS_DEFAULT_SECTION,
   getOperationsSectionContent,

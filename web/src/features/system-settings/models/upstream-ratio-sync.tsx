@@ -44,16 +44,16 @@ import {
   requireServerSuccess,
   createServerError,
 } from '@/lib/server-error-message'
-import { useSystemConfigStore } from '@/stores/system-config-store'
-
-import { fetchUpstreamRatios, getUpstreamChannels } from '../api'
 import type {
   DifferencesMap,
   PricingSyncModels,
   PricingSyncValues,
   UpstreamChannel,
   UpstreamConfig,
-} from '../types'
+} from '@/lib/types/settings'
+import { useSystemConfigStore } from '@/stores/system-config-store'
+
+import { fetchUpstreamRatios, getUpstreamChannels } from '../api'
 import { ChannelSelectorDialog } from './channel-selector-dialog'
 import {
   ConflictConfirmDialog,

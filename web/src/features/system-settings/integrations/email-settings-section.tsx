@@ -24,6 +24,13 @@ import { useTranslation } from 'react-i18next'
 
 import { PasswordInput } from '@/components/password-input'
 import {
+  SettingsControlChildren,
+  SettingsControlGroup,
+  SettingsForm,
+  SettingsSwitchContent,
+  SettingsSwitchItem,
+} from '@/components/settings-form-layout'
+import {
   Form,
   FormControl,
   FormDescription,
@@ -40,13 +47,6 @@ import { getCurrencyDisplay, getCurrencyLabel } from '@/lib/currency'
 import { parseQuotaFromDollars, quotaUnitsToDollars } from '@/lib/format'
 import { handleServerError } from '@/lib/handle-server-error'
 
-import {
-  SettingsControlChildren,
-  SettingsControlGroup,
-  SettingsForm,
-  SettingsSwitchContent,
-  SettingsSwitchItem,
-} from '../components/settings-form-layout'
 import { SettingsPageFormActions } from '../components/settings-page-context'
 import { SettingsSection } from '../components/settings-section'
 import { useResetForm } from '../hooks/use-reset-form'

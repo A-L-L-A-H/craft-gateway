@@ -21,20 +21,20 @@ import {
   resolveLocalizedText,
   type LocalizedTextValue,
 } from '@/lib/localized-text'
+import {
+  splitBillingExprAndRequestRules,
+  type ParsedTaskTier,
+  type TaskTierCondition,
+} from '@/lib/pricing/billing-expr'
+import { formatBillingCondition } from '@/lib/pricing/billing-expression/condition-display'
+import { compileBillingExpression } from '@/lib/pricing/billing-expression/parser'
+import { visitExpression } from '@/lib/pricing/billing-expression/types'
 
 import type {
   BillingUsageFieldSchema,
   BillingUsageSchema,
   PricingModel,
 } from '../types'
-import {
-  splitBillingExprAndRequestRules,
-  type ParsedTaskTier,
-  type TaskTierCondition,
-} from './billing-expr'
-import { formatBillingCondition } from './billing-expression/condition-display'
-import { compileBillingExpression } from './billing-expression/parser'
-import { visitExpression } from './billing-expression/types'
 import { getTaskPricingDisplayTiers } from './task-matrix-display'
 
 export function taskPriceLabel(

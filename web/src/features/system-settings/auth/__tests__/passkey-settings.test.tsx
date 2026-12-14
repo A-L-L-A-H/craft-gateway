@@ -37,9 +37,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import zh from '@/i18n/locales/zh.json'
 import { api } from '@/lib/api'
+import type { PasskeyDomainChange } from '@/lib/types/settings'
 
 import { SettingsPageProvider } from '../../components/settings-page-context'
-import type { PasskeyDomainChange } from '../../types'
 import { AuthSettings } from '../index'
 import { PasskeySection } from '../passkey-section'
 

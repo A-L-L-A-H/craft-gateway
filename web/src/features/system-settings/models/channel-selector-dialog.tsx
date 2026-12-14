@@ -41,8 +41,8 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { useDebounce } from '@/hooks/use-debounce'
+import type { UpstreamChannel } from '@/lib/types/settings'
 
-import type { UpstreamChannel } from '../types'
 import {
   CHANNEL_STATUS_CONFIG,
   DEFAULT_ENDPOINT,

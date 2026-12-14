@@ -57,6 +57,13 @@ import {
 } from '@/features/model-pricing/currency'
 import { useBillingTime } from '@/features/pricing/hooks/use-billing-time'
 import {
+  type ExtraTokenValues,
+  createDefaultVisualConfig,
+  evalExprLocally,
+  buildEstimatorTokens,
+  generateExprFromVisualConfig,
+} from '@/features/pricing/lib/tier-expr'
+import {
   BILLING_EXTRA_VARS,
   MATCH_CONTAINS,
   MATCH_EQ,
@@ -82,25 +89,18 @@ import {
   type RequestRuleGroup,
   type TimeCondition,
   type TimeFunc,
-} from '@/features/pricing/lib/billing-expr'
-import { compileBillingExpression } from '@/features/pricing/lib/billing-expression/parser'
+} from '@/lib/pricing/billing-expr'
+import { compileBillingExpression } from '@/lib/pricing/billing-expression/parser'
 import {
   parseVisualBillingDocument,
   serializeVisualBillingDocument,
   type VisualBillingDocument,
-} from '@/features/pricing/lib/billing-expression/visual'
+} from '@/lib/pricing/billing-expression/visual'
 import {
   CACHE_PRICING_MODES,
   getCachePriceLabels,
   getCachePricingMode,
-} from '@/features/pricing/lib/cache-pricing'
-import {
-  type ExtraTokenValues,
-  createDefaultVisualConfig,
-  evalExprLocally,
-  buildEstimatorTokens,
-  generateExprFromVisualConfig,
-} from '@/features/pricing/lib/tier-expr'
+} from '@/lib/pricing/cache-pricing'
 import { cn } from '@/lib/utils'
 
 import {

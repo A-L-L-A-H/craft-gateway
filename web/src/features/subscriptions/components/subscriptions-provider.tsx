@@ -19,11 +19,8 @@ See NOTICE for the origin of this project.
 */
 import React, { useState } from 'react'
 
-import {
-  getOptionValue,
-  useSystemOptions,
-} from '@/features/system-settings/hooks/use-system-options'
 import useDialogState from '@/hooks/use-dialog'
+import { getOptionValue, useSystemOptions } from '@/hooks/use-system-options'
 
 import type { PlanRecord, SubscriptionsDialogType } from '../types'
 

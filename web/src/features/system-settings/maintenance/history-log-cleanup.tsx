@@ -37,13 +37,13 @@ import { Progress } from '@/components/ui/progress'
 import { formatTimestampToDate } from '@/lib/format'
 import { handleServerError } from '@/lib/handle-server-error'
 import { createServerError } from '@/lib/server-error-message'
+import type { LogCleanupTask } from '@/lib/types/settings'
 
 import {
   getCurrentLogCleanupTask,
   getSystemTask,
   startLogCleanupTask,
 } from '../api'
-import type { LogCleanupTask } from '../types'
 
 const HOURS_IN_DAY = 24
 

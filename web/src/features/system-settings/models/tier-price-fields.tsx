@@ -38,13 +38,13 @@ import {
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import type { PricingCurrency } from '@/features/model-pricing/currency'
 import { PricingAmountInput } from '@/features/model-pricing/pricing-amount-input'
-import { BILLING_EXTRA_VARS } from '@/features/pricing/lib/billing-expr'
-import type { VisualPrice } from '@/features/pricing/lib/billing-expression/visual'
+import { BILLING_EXTRA_VARS } from '@/lib/pricing/billing-expr'
+import type { VisualPrice } from '@/lib/pricing/billing-expression/visual'
 import {
   CACHE_PRICING_MODES,
   getCachePriceLabels,
   type CachePricingMode,
-} from '@/features/pricing/lib/cache-pricing'
+} from '@/lib/pricing/cache-pricing'
 import { cn } from '@/lib/utils'
 
 const PRICE_VARS = BILLING_EXTRA_VARS.map((variable) => ({

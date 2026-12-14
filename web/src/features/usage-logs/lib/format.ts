@@ -24,11 +24,11 @@ import {
   parseTiersFromExpr,
   splitBillingExprAndRequestRules,
   type ParsedTier,
-} from '@/features/pricing/lib/billing-expr'
+} from '@/lib/pricing/billing-expr'
 import {
   getCachePriceLabels,
   getTierCachePricingMode,
-} from '@/features/pricing/lib/cache-pricing'
+} from '@/lib/pricing/cache-pricing'
 import { translateServerText } from '@/lib/server-error-message'
 
 import type { UsageLog } from '../data/schema'

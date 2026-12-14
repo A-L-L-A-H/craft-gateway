@@ -45,19 +45,16 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { compareModelUsage } from '@/features/pricing/lib/filters'
 import { updateSystemOption } from '@/features/system-settings/api'
 import {
-  getOptionValue,
-  useSystemOptions,
-} from '@/features/system-settings/hooks/use-system-options'
-import type { UpdateOptionRequest } from '@/features/system-settings/types'
-import {
   SEGMENTED_SWITCH_CLASS,
   SEGMENTED_SWITCH_ITEM_CLASS,
 } from '@/features/task-plugins/components/plugin-kind-switch'
+import { getOptionValue, useSystemOptions } from '@/hooks/use-system-options'
 import { toIntlLocale } from '@/i18n/languages'
 import { formatCompactNumber } from '@/lib/format'
 import { handleServerError } from '@/lib/handle-server-error'
 import { getLobeIcon } from '@/lib/lobe-icon'
 import { requireServerSuccess } from '@/lib/server-error-message'
+import type { UpdateOptionRequest } from '@/lib/types/settings'
 
 import { getModelSquareUsage } from '../../api'
 import { modelsQueryKeys } from '../../lib'

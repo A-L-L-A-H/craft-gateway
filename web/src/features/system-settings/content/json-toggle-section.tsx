@@ -25,6 +25,11 @@ import * as z from 'zod'
 
 import { JsonCodeEditor } from '@/components/json-code-editor'
 import {
+  SettingsForm,
+  SettingsSwitchContent,
+  SettingsSwitchItem,
+} from '@/components/settings-form-layout'
+import {
   Form,
   FormControl,
   FormDescription,
@@ -36,11 +41,6 @@ import {
 import { Switch } from '@/components/ui/switch'
 
 import { SettingsAccordion } from '../components/settings-accordion'
-import {
-  SettingsForm,
-  SettingsSwitchContent,
-  SettingsSwitchItem,
-} from '../components/settings-form-layout'
 import { SettingsPageFormActions } from '../components/settings-page-context'
 import { useUpdateOption } from '../hooks/use-update-option'
 import { formatJsonForEditor, normalizeJsonString } from './utils'

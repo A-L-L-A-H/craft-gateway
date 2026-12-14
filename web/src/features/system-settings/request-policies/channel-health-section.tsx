@@ -25,6 +25,14 @@ import { toast } from 'sonner'
 import * as z from 'zod'
 
 import {
+  SettingsControlChildren,
+  SettingsControlGroup,
+  SettingsForm,
+  SettingsFormGrid,
+  SettingsSwitchContent,
+  SettingsSwitchItem,
+} from '@/components/settings-form-layout'
+import {
   Form,
   FormControl,
   FormDescription,
@@ -48,14 +56,6 @@ import { Textarea } from '@/components/ui/textarea'
 import { handleServerError } from '@/lib/handle-server-error'
 import { parseHttpStatusCodeRules } from '@/lib/http-status-code-rules'
 
-import {
-  SettingsControlChildren,
-  SettingsControlGroup,
-  SettingsForm,
-  SettingsFormGrid,
-  SettingsSwitchContent,
-  SettingsSwitchItem,
-} from '../components/settings-form-layout'
 import { SettingsPageFormActions } from '../components/settings-page-context'
 import { SettingsSection } from '../components/settings-section'
 import { useResetForm } from '../hooks/use-reset-form'
