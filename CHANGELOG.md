@@ -1,6 +1,19 @@
 # Changelog
 
 All notable changes to Craft Gateway.
+## v1.7.0 — 2026-12-14
+
+### Changes
+
+#### Fixed
+
+- start the checks for a commit that carries none _(ci)_
+
+#### Documentation
+
+- record the changes in v1.6.0
+
+
 ## v1.6.0 — 2026-12-14
 
 ### Changes
