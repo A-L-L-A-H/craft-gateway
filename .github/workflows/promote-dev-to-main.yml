@@ -132,9 +132,10 @@ jobs:
               // that run the code.
               const relevant = runs.check_runs.filter(
                 (c) =>
-                  c.name !== 'Open, merge and delete' &&
-                  c.name !== 'Open, merge and clean up' &&
-                  c.name !== 'Promote'
+                  c.name === 'Backend vet, build, and test' ||
+                  c.name === 'Frontend typecheck and test' ||
+                  c.name === 'Backend vet, build and test' ||
+                  c.name === 'Frontend lint, typecheck, build, and test'
               )
               pending = relevant.filter((c) => c.status !== 'completed')
                 .length

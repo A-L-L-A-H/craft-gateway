@@ -132,7 +132,11 @@ jobs:
               // of the gate. The checks that decide the merge are the ones
               // that run the code.
               const relevant = runs.check_runs.filter(
-                (c) => c.name !== 'Promote'
+                (c) =>
+                  c.name === 'Backend vet, build, and test' ||
+                  c.name === 'Frontend typecheck and test' ||
+                  c.name === 'Backend vet, build and test' ||
+                  c.name === 'Frontend lint, typecheck, build, and test'
               )
               pending = relevant.filter((c) => c.status !== 'completed')
                 .length
