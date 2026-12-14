@@ -41,16 +41,26 @@ jobs:
         id: range
         run: |
           # The previous tag is where the last release notes end.
-          LAST=$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || echo '')
-          if [ -n "$LAST" ]; then
-            echo "from=$LAST" >> "$GITHUB_OUTPUT"
-            echo "to=HEAD" >> "$GITHUB_OUTPUT"
+          # The release has already tagged this version by the time the
+          # notes are written, so the notes cover everything up to that
+          # tag — not from it, which would be an empty range. The tag
+          # before it is where the last set of notes ended.
+          CURRENT=$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || echo '')
+          if [ -n "$CURRENT" ]; then
+            PREVIOUS=$(git tag --list 'v[0-9]*' --sort=-v:refname | sed -n '2p')
           else
-            # With no tag yet, the changelog covers the last hundred commits.
-            echo "from=$(git rev-list --max-count=100 HEAD | tail -1)" >> "$GITHUB_OUTPUT"
-            echo "to=HEAD" >> "$GITHUB_OUTPUT"
+            CURRENT=""
+            PREVIOUS=""
           fi
-          echo "range: $LAST..HEAD"
+          if [ -n "$PREVIOUS" ]; then
+            echo "from=$PREVIOUS" >> "$GITHUB_OUTPUT"
+            echo "to=${CURRENT:-HEAD}" >> "$GITHUB_OUTPUT"
+          else
+            # With no earlier tag, the changelog covers the last hundred commits.
+            echo "from=$(git rev-list --max-count=100 HEAD | tail -1)" >> "$GITHUB_OUTPUT"
+            echo "to=${CURRENT:-HEAD}" >> "$GITHUB_OUTPUT"
+          fi
+          echo "range: $PREVIOUS..${CURRENT:-HEAD}"
 
       - name: Build the notes
         id: notes
